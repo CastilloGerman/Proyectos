@@ -26,27 +26,27 @@ import { AuthService } from '../../../core/auth/auth.service';
 import { Cliente } from '../../../core/models/cliente.model';
 import { Material, MaterialRequest } from '../../../core/models/material.model';
 import { Presupuesto, PresupuestoItemRequest } from '../../../core/models/presupuesto.model';
-import { PresupuestoIaBorradorResponse, PresupuestoIaRequestError } from '../../../core/models/presupuesto-ia.model';
+import { PresupuestoIaBorradorResponse } from '../../../core/models/presupuesto-ia.model';
 import { ClienteService } from '../../../core/services/cliente.service';
 import { MaterialService } from '../../../core/services/material.service';
 import { PresupuestoService } from '../../../core/services/presupuesto.service';
-import { PresupuestoIaService } from '../../../core/services/presupuesto-ia.service';
 import { calcularPresupuestoCostes } from '../../../core/utils/presupuesto-costes.util';
+import {
+  esCantidadPrecioValido,
+  esSugerenciaPresupuestoIaSegura,
+  evaluarPendientesPresupuestoIa,
+  parsePresupuestoDecimal,
+} from '../../../core/utils/presupuesto-ia-review.util';
 import { EnviarPresupuestoComponent } from '../enviar-presupuesto/enviar-presupuesto.component';
+import { HintBannerComponent } from '../../../shared/hint-banner/hint-banner.component';
+import { PresupuestoIaPanelComponent } from '../../../shared/presupuesto-ia-panel/presupuesto-ia-panel.component';
 
 const BORRADOR_LEGACY_KEY = 'presupuesto_rapido_borrador_v1';
 const BORRADOR_KEY_PREFIX = 'presupuesto_rapido_borrador';
 const BORRADOR_VERSION = 2;
 const BORRADOR_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
-function parseDecimal(value: unknown): number | null {
-  if (typeof value === 'number') return Number.isFinite(value) ? value : null;
-  if (typeof value !== 'string') return null;
-  const raw = value.trim();
-  if (!/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(raw)) return null;
-  const parsed = Number(raw.replace(',', '.'));
-  return Number.isFinite(parsed) ? parsed : null;
-}
+const parseDecimal = parsePresupuestoDecimal;
 
 function decimalMin(minimum: number) {
   return (control: { value: unknown }) => {
@@ -74,6 +74,8 @@ function decimalMin(minimum: number) {
     FormsModule,
     TranslateModule,
     EnviarPresupuestoComponent,
+    HintBannerComponent,
+    PresupuestoIaPanelComponent,
   ],
   template: `
     <div class="rapido-wrap">
@@ -123,25 +125,23 @@ function decimalMin(minimum: number) {
               }
             </section>
 
-            <section class="section ia-section" aria-labelledby="ia-title">
-              <h2 id="ia-title" class="section-title">{{ 'budQuick.ai.title' | translate }}</h2>
-              <mat-form-field appearance="outline" class="full">
-                <mat-label>{{ 'budQuick.ai.descriptionLabel' | translate }}</mat-label>
-                <textarea matInput [(ngModel)]="textoObraIa" [ngModelOptions]="{standalone: true}"
-                  maxlength="8000" rows="4" aria-describedby="ia-char-count ia-status"></textarea>
-              </mat-form-field>
-              <div class="ai-actions">
-                <span id="ia-char-count" class="char-count">{{ 'budQuick.ai.charCount' | translate:{count: textoObraIa.length} }}</span>
-                <button type="button" mat-raised-button color="primary" class="ai-generate"
-                  (click)="generarConIa()" [disabled]="iaLoading || iaDesactivada || !textoObraIa.trim() || textoObraIa.length > 8000 || !auth.canMutate()"
-                  [attr.aria-disabled]="iaLoading || iaDesactivada || !textoObraIa.trim() || textoObraIa.length > 8000 || !auth.canMutate()">
-                  <mat-icon>{{ iaLoading ? 'sync' : 'auto_awesome' }}</mat-icon>
-                  {{ (iaLoading ? 'budQuick.ai.generating' : 'budQuick.ai.generate') | translate }}
-                </button>
-              </div>
-              <p #iaStatus id="ia-status" class="ai-status" [class.error-message]="!!iaErrorMessage"
-                [hidden]="!iaStatusMessage" [attr.role]="iaErrorMessage ? 'alert' : 'status'"
-                aria-live="polite" aria-atomic="true" tabindex="-1">{{ iaStatusMessage }}</p>
+            <app-hint-banner
+              storageKey="hint_presupuesto_ia_rapido_v1"
+              [title]="'budQuick.aiHelp.title' | translate"
+              [steps]="[
+                { icon: 'edit_note', text: ('budQuick.aiHelp.step1' | translate) },
+                { icon: 'auto_awesome', text: ('budQuick.aiHelp.step2' | translate) },
+                { icon: 'fact_check', text: ('budQuick.aiHelp.step3' | translate) }
+              ]"
+              [note]="'budQuick.aiHelp.note' | translate"
+            />
+            <app-presupuesto-ia-panel
+              [canGenerate]="auth.canMutate()"
+              [clientId]="form.controls.clienteId.value"
+              [hasExistingItems]="hayTrabajoEditado()"
+              (borradorGenerado)="cargarBorradorIa($event)"
+            />
+            <section class="client-suggestion-section">
               @if (clienteSugerido) {
                 <div class="client-suggestion" aria-live="polite">
                   <p><strong>{{ 'budQuick.ai.clientSuggestion' | translate }}</strong> {{ clienteSugerido.nombre }}</p>
@@ -437,17 +437,12 @@ export class PresupuestoRapidoComponent implements OnInit {
   clienteModo: 'existente' | 'nuevo' = 'existente';
   nombreClienteNuevo = '';
   presupuestoCreado: Presupuesto | null = null;
-  textoObraIa = '';
-  iaLoading = false;
-  iaDesactivada = false;
-  iaStatusMessage = '';
-  iaErrorMessage = '';
   creandoClienteSugerido = false;
   clienteSugerido: { nombre: string; telefono: string } | null = null;
   clientesCoincidentes: Cliente[] = [];
   confirmacionSegurasAbierta = false;
   resumenConfirmacionSeguras: Array<{ lineId: number; description: string; materialName: string; price: number }> = [];
-  @ViewChild('iaStatus') private iaStatusElement?: ElementRef<HTMLElement>;
+  @ViewChild(PresupuestoIaPanelComponent) private iaPanel?: PresupuestoIaPanelComponent;
   @ViewChild('safeConfirmationDialog') private safeConfirmationDialog?: ElementRef<HTMLDialogElement>;
   @ViewChild('safeConfirmTrigger') private safeConfirmTrigger?: ElementRef<HTMLButtonElement>;
 
@@ -457,7 +452,6 @@ export class PresupuestoRapidoComponent implements OnInit {
     private presupuestoService: PresupuestoService,
     private clienteService: ClienteService,
     private materialService: MaterialService,
-    private presupuestoIaService: PresupuestoIaService,
     private snackBar: MatSnackBar,
     private translate: TranslateService,
   ) {
@@ -601,6 +595,13 @@ export class PresupuestoRapidoComponent implements OnInit {
     }).total;
   }
 
+  get textoObraIa(): string { return this.iaPanel?.texto ?? ''; }
+  set textoObraIa(value: string) { if (this.iaPanel) this.iaPanel.texto = value; }
+  get iaLoading(): boolean { return this.iaPanel?.loading ?? false; }
+  get iaDesactivada(): boolean { return this.iaPanel?.desactivada ?? false; }
+  get iaStatusMessage(): string { return this.iaPanel?.statusMessage ?? ''; }
+  get iaErrorMessage(): string { return this.iaPanel?.errorMessage ?? ''; }
+
   puedeCrear(): boolean {
     if (this.form.controls.clienteId.value == null || this.loading || this.presupuestoCreado) return false;
     const pending = this.pendientesIa();
@@ -622,37 +623,40 @@ export class PresupuestoRapidoComponent implements OnInit {
   }
 
   private validNumericLine(quantity: unknown, price: unknown): boolean {
-    const parsedQuantity = parseDecimal(quantity);
-    const parsedPrice = parseDecimal(price);
-    return parsedQuantity != null && parsedQuantity >= 0.001 && parsedPrice != null && parsedPrice >= 0;
+    return esCantidadPrecioValido(quantity, price);
   }
 
   pendientesIa(): { precio: number; cantidad: number; revision: number } {
-    let precio = 0;
-    let cantidad = 0;
-    let revision = 0;
-    for (const control of this.manualItems.controls) {
+    return evaluarPendientesPresupuestoIa(this.manualItems.controls.map((control) => {
       const values = control.getRawValue();
-      if (!values.iaSugerida) continue;
-      if (!values.iaRevisada) revision++;
-      const parsedPrice = parseDecimal(values.precioUnitario);
-      const parsedQuantity = parseDecimal(values.cantidad);
-      if (values.faltaPrecio || parsedPrice == null || parsedPrice <= 0) precio++;
-      if (values.cantidadDudosa || parsedQuantity == null || parsedQuantity <= 0) cantidad++;
-    }
-    return { precio, cantidad, revision };
+      return {
+        iaSugerida: values.iaSugerida,
+        iaRevisada: values.iaRevisada,
+        confianza: values.confianza,
+        materialId: values.materialId,
+        materialEnCatalogo: this.materiales.some((material) => material.id === values.materialId),
+        faltaPrecio: values.faltaPrecio,
+        cantidadDudosa: values.cantidadDudosa,
+        cantidad: values.cantidad,
+        precioUnitario: values.precioUnitario,
+      };
+    }));
   }
 
   cantidadSegurasPorConfirmar(): number {
     return this.manualItems.controls.filter((control) => {
       const values = control.getRawValue();
-      const materialId = values.materialId;
-      return values.iaSugerida && !values.iaRevisada &&
-        values.confianza === 'alta' &&
-        typeof materialId === 'number' && this.materiales.some((material) => material.id === materialId) &&
-        !values.faltaPrecio && !values.cantidadDudosa &&
-        (parseDecimal(values.precioUnitario) ?? 0) > 0 &&
-        this.validNumericLine(values.cantidad, values.precioUnitario);
+      return esSugerenciaPresupuestoIaSegura({
+        iaSugerida: values.iaSugerida,
+        iaRevisada: values.iaRevisada,
+        confianza: values.confianza,
+        materialId: values.materialId,
+        materialEnCatalogo: this.materiales.some((material) => material.id === values.materialId),
+        faltaPrecio: values.faltaPrecio,
+        cantidadDudosa: values.cantidadDudosa,
+        cantidad: values.cantidad,
+        precioUnitario: values.precioUnitario,
+      });
     }).length;
   }
 
@@ -714,13 +718,17 @@ export class PresupuestoRapidoComponent implements OnInit {
 
   private esSeguraParaConfirmacion(control: AbstractControl): boolean {
     const values = control.getRawValue();
-    const materialId = values.materialId;
-    return values.iaSugerida && !values.iaRevisada &&
-      values.confianza === 'alta' &&
-      typeof materialId === 'number' && this.materiales.some((material) => material.id === materialId) &&
-      !values.faltaPrecio && !values.cantidadDudosa &&
-      (parseDecimal(values.precioUnitario) ?? 0) > 0 &&
-      this.validNumericLine(values.cantidad, values.precioUnitario);
+    return esSugerenciaPresupuestoIaSegura({
+      iaSugerida: values.iaSugerida,
+      iaRevisada: values.iaRevisada,
+      confianza: values.confianza,
+      materialId: values.materialId,
+      materialEnCatalogo: this.materiales.some((material) => material.id === values.materialId),
+      faltaPrecio: values.faltaPrecio,
+      cantidadDudosa: values.cantidadDudosa,
+      cantidad: values.cantidad,
+      precioUnitario: values.precioUnitario,
+    });
   }
 
   requiereRevisionVisual(line: AbstractControl): boolean {
@@ -729,36 +737,14 @@ export class PresupuestoRapidoComponent implements OnInit {
   }
 
   generarConIa(): void {
-    const texto = this.textoObraIa.trim();
-    if (!texto || texto.length > 8000 || this.iaLoading || this.iaDesactivada || !this.auth.canMutate()) return;
-    if (this.hayTrabajoEditado()) {
-      const confirm = window.confirm(this.translate.instant('budQuick.ai.confirmOverwrite'));
-      if (!confirm) return;
-    }
-
-    this.iaLoading = true;
-    this.iaErrorMessage = '';
-    this.iaStatusMessage = this.translate.instant('budQuick.ai.progress');
-    const clienteId = this.form.controls.clienteId.value;
-    this.presupuestoIaService.generarBorrador({ texto, ...(clienteId == null ? {} : { clienteId }) })
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: (draft) => {
-          this.cargarBorradorIa(draft);
-          this.iaStatusMessage = this.translate.instant('budQuick.ai.draftReady');
-          this.enfocarEstadoIa();
-        },
-        error: (error: unknown) => {
-          this.iaLoading = false;
-          this.iaErrorMessage = this.mensajeErrorIa(error);
-          this.iaStatusMessage = this.iaErrorMessage;
-          this.enfocarEstadoIa();
-        },
-        complete: () => this.iaLoading = false,
-      });
+    if (!this.iaPanel) return;
+    this.iaPanel.clientId = this.form.controls.clienteId.value;
+    this.iaPanel.canGenerate = this.auth.canMutate();
+    this.iaPanel.hasExistingItems = this.hayTrabajoEditado();
+    this.iaPanel.generar();
   }
 
-  private cargarBorradorIa(draft: PresupuestoIaBorradorResponse): void {
+  cargarBorradorIa(draft: PresupuestoIaBorradorResponse): void {
     this.materialItems.clear();
     this.materialItems.push(this.createMaterialLine());
     this.manualItems.clear();
@@ -793,7 +779,6 @@ export class PresupuestoRapidoComponent implements OnInit {
     }
     if (draft.notaAdicional != null) this.form.controls.notaAdicional.setValue(draft.notaAdicional);
     this.proponerCliente(draft);
-    this.iaLoading = false;
   }
 
   private proponerCliente(draft: PresupuestoIaBorradorResponse): void {
@@ -880,35 +865,12 @@ export class PresupuestoRapidoComponent implements OnInit {
     this.manualItems.at(index).get('iaRevisada')?.setValue(true);
   }
 
-  private hayTrabajoEditado(): boolean {
+  hayTrabajoEditado(): boolean {
     const manualWork = this.manualItems.controls.some((control) => {
       const values = control.getRawValue();
       return !!String(values.tareaManual ?? '').trim();
     });
     return manualWork || this.materialItems.controls.some((control) => !!control.get('materialId')?.value);
-  }
-
-  private mensajeErrorIa(error: unknown): string {
-    const kind = error instanceof PresupuestoIaRequestError ? error.kind : 'unknown';
-    if (kind === 'disabled') this.iaDesactivada = true;
-    const keys: Record<string, string> = {
-      disabled: 'disabled',
-      'quota-hourly': 'quotaHourly',
-      'quota-daily': 'quotaDaily',
-      'quota-attempts': 'quotaAttempts',
-      'quota-provider': 'quotaProvider',
-      provider: 'providerError',
-      'too-long': 'tooLong',
-      forbidden: 'forbidden',
-      unauthorized: 'unauthorized',
-      'invalid-request': 'invalidRequest',
-      unknown: 'genericError',
-    };
-    return this.translate.instant(`budQuick.ai.${keys[kind] ?? 'genericError'}`);
-  }
-
-  private enfocarEstadoIa(): void {
-    setTimeout(() => this.iaStatusElement?.nativeElement.focus(), 0);
   }
 
   private normalizarTelefono(value: string | null | undefined): string {

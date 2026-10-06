@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, DestroyRef, OnDestroy, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, ElementRef, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
 import { forkJoin } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
@@ -31,7 +31,15 @@ import { CalculadoraM2Component, CalculadoraResult } from '../calculadora-m2/cal
 import { HintBannerComponent } from '../../../shared/hint-banner/hint-banner.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { calcularPresupuestoCostes } from '../../../core/utils/presupuesto-costes.util';
+import {
+  esSugerenciaPresupuestoIaSegura,
+  evaluarPendientesPresupuestoIa,
+  parsePresupuestoDecimal,
+} from '../../../core/utils/presupuesto-ia-review.util';
+import { PresupuestoIaBorradorResponse } from '../../../core/models/presupuesto-ia.model';
+import { PresupuestoIaRevisionDatos } from '../../../core/utils/presupuesto-ia-review.util';
 import { EnviarPresupuestoComponent } from '../enviar-presupuesto/enviar-presupuesto.component';
+import { PresupuestoIaPanelComponent } from '../../../shared/presupuesto-ia-panel/presupuesto-ia-panel.component';
 
 @Component({
     selector: 'app-presupuesto-form',
@@ -56,6 +64,7 @@ import { EnviarPresupuestoComponent } from '../enviar-presupuesto/enviar-presupu
         TranslateModule,
         HintBannerComponent,
         EnviarPresupuestoComponent,
+        PresupuestoIaPanelComponent,
     ],
     template: `
     <div class="presupuesto-form">
@@ -83,6 +92,52 @@ import { EnviarPresupuestoComponent } from '../enviar-presupuesto/enviar-presupu
                 { icon: 'picture_as_pdf', text: 'Al guardar se genera el PDF automáticamente. Cuando el cliente acepte, cambia el estado a «Aceptado» para activar el flujo de anticipo y factura.' }
               ]"
             />
+          }
+          <app-hint-banner
+            storageKey="hint_presupuesto_ia_form_v1"
+            [title]="'budQuick.aiHelp.title' | translate"
+            [steps]="[
+              { icon: 'edit_note', text: ('budQuick.aiHelp.step1' | translate) },
+              { icon: 'auto_awesome', text: ('budQuick.aiHelp.step2' | translate) },
+              { icon: 'fact_check', text: ('budQuick.aiHelp.step3' | translate) }
+            ]"
+            [note]="'budQuick.aiHelp.note' | translate"
+          />
+          <app-presupuesto-ia-panel
+            [canGenerate]="auth.canMutate()"
+            [clientId]="form.get('clienteId')?.value ?? null"
+            [hasExistingItems]="hayTrabajoEditado()"
+            [warningMessage]="avisoPresupuestoExistenteIa()"
+            [focusOnInit]="focusAiOnInit"
+            (borradorGenerado)="cargarBorradorIa($event)"
+          />
+          @if (clienteSugerido) {
+            <section class="client-suggestion" aria-live="polite">
+              <p><strong>{{ 'budQuick.ai.clientSuggestion' | translate }}</strong> {{ clienteSugerido.nombre }}</p>
+              @if (clienteSugerido.telefono) { <p>{{ clienteSugerido.telefono }}</p> }
+              @for (clienteMatch of clientesCoincidentes; track clienteMatch.id) {
+                <button type="button" mat-stroked-button class="suggestion-action" (click)="usarClienteSugerido(clienteMatch)">
+                  {{ 'budQuick.ai.useClient' | translate }}: {{ clienteMatch.nombre }}
+                </button>
+              }
+              @if (clienteSugerido.nombre) {
+                <button type="button" mat-stroked-button class="suggestion-action" (click)="crearClienteSugerido()"
+                  [disabled]="!auth.canMutate() || creandoClienteSugerido">
+                  {{ 'budQuick.ai.createProvisional' | translate }}
+                </button>
+              }
+            </section>
+          }
+          @if (pendientesIa().precio || pendientesIa().cantidad || pendientesIa().revision) {
+            <div class="pending-ai-summary" role="status" aria-live="polite" aria-atomic="true">
+              {{ 'budQuick.ai.pendingSummary' | translate:{price: pendientesIa().precio, quantity: pendientesIa().cantidad, review: pendientesIa().revision} }}
+            </div>
+          }
+          @if (cantidadSegurasPorConfirmar() > 0) {
+            <button #safeConfirmTrigger mat-stroked-button type="button" class="confirm-ai-btn confirm-safe-btn"
+              (click)="abrirConfirmacionSeguras()">
+              {{ 'budQuick.ai.confirmSafe' | translate:{count: cantidadSegurasPorConfirmar()} }}
+            </button>
           }
           @if (!isEdit) {
             <div class="section anticipo-section anticipo-cartel-solo">
@@ -165,10 +220,23 @@ import { EnviarPresupuestoComponent } from '../enviar-presupuesto/enviar-presupu
                 </div>
               }
               <div formArrayName="materialItems">
-                @for (item of materialItems.controls; track item; let i = $index) {
+                @for (item of materialItems.controls; track item.get('iaLineId')?.value; let i = $index) {
                   <div [formGroupName]="i" class="item-row material-row">
                     @if (showVisibilityColumn) {
                       <mat-checkbox formControlName="visiblePdf" [matTooltip]="'budgetForm.tooltipVisiblePdf' | translate" class="visibility-check"></mat-checkbox>
+                    }
+                    @if (item.get('iaSugerida')?.value) {
+                      <div class="ai-line-status" aria-live="polite">
+                        <span class="ai-label"><mat-icon aria-hidden="true">auto_awesome</mat-icon>
+                          {{ (item.get('iaRevisada')?.value ? 'budQuick.ai.reviewed' : 'budQuick.ai.suggested') | translate }}
+                        </span>
+                        @if (item.get('faltaPrecio')?.value) {
+                          <span class="review-label"><mat-icon aria-hidden="true">warning_amber</mat-icon>{{ 'budQuick.ai.missingPrice' | translate }}</span>
+                        }
+                        @if (item.get('cantidadDudosa')?.value) {
+                          <span class="review-label"><mat-icon aria-hidden="true">warning_amber</mat-icon>{{ 'budQuick.ai.missingQuantity' | translate }}</span>
+                        }
+                      </div>
                     }
                     <mat-form-field appearance="outline" class="material-select">
                       <mat-label>{{ 'factForm.material' | translate }}</mat-label>
@@ -185,7 +253,7 @@ import { EnviarPresupuestoComponent } from '../enviar-presupuesto/enviar-presupu
                     </mat-form-field>
                     <mat-form-field appearance="outline" class="qty-with-calc">
                       <mat-label>{{ 'factForm.qty' | translate }}</mat-label>
-                      <input matInput type="number" formControlName="cantidad" min="0.001" step="0.01">
+                      <input matInput type="number" formControlName="cantidad" min="0.001" step="0.01" (input)="actualizarCantidadIa(materialItems, i)">
                       <button
                         matSuffix
                         mat-icon-button
@@ -199,12 +267,17 @@ import { EnviarPresupuestoComponent } from '../enviar-presupuesto/enviar-presupu
                     </mat-form-field>
                     <mat-form-field appearance="outline">
                       <mat-label>{{ 'factForm.unitPrice' | translate }}</mat-label>
-                      <input matInput type="number" formControlName="precioUnitario" min="0" step="0.01">
+                      <input matInput type="number" formControlName="precioUnitario" min="0" step="0.01" (input)="actualizarPrecioIa(materialItems, i)">
                     </mat-form-field>
                     <mat-checkbox formControlName="aplicaIva">{{ 'factForm.vatShort' | translate }}</mat-checkbox>
                     <button type="button" mat-icon-button color="warn" (click)="removeMaterialItem(i)" [matTooltip]="'cliList.tooltipDelete' | translate">
                       <mat-icon>delete</mat-icon>
                     </button>
+                    @if (item.get('iaSugerida')?.value && !item.get('iaRevisada')?.value) {
+                      <button type="button" mat-stroked-button class="confirm-ai-btn" (click)="confirmarSugerenciaIa(materialItems, i)">
+                        {{ 'budQuick.ai.confirmSuggestion' | translate }}
+                      </button>
+                    }
                   </div>
                 }
               </div>
@@ -218,10 +291,23 @@ import { EnviarPresupuestoComponent } from '../enviar-presupuesto/enviar-presupu
             <div class="section tareas-section">
               <h3>{{ 'budgetForm.manualTasksTitle' | translate }}</h3>
               <div formArrayName="manualItems">
-                @for (item of manualItems.controls; track item; let i = $index) {
+                @for (item of manualItems.controls; track item.get('iaLineId')?.value; let i = $index) {
                   <div [formGroupName]="i" class="item-row manual-row">
                     @if (showVisibilityColumn) {
                       <mat-checkbox formControlName="visiblePdf" [matTooltip]="'budgetForm.tooltipVisiblePdf' | translate" class="visibility-check"></mat-checkbox>
+                    }
+                    @if (item.get('iaSugerida')?.value) {
+                      <div class="ai-line-status" aria-live="polite">
+                        <span class="ai-label"><mat-icon aria-hidden="true">auto_awesome</mat-icon>
+                          {{ (item.get('iaRevisada')?.value ? 'budQuick.ai.reviewed' : 'budQuick.ai.suggested') | translate }}
+                        </span>
+                        @if (item.get('faltaPrecio')?.value) {
+                          <span class="review-label"><mat-icon aria-hidden="true">warning_amber</mat-icon>{{ 'budQuick.ai.missingPrice' | translate }}</span>
+                        }
+                        @if (item.get('cantidadDudosa')?.value) {
+                          <span class="review-label"><mat-icon aria-hidden="true">warning_amber</mat-icon>{{ 'budQuick.ai.missingQuantity' | translate }}</span>
+                        }
+                      </div>
                     }
                     <mat-form-field appearance="outline" class="desc-wide">
                       <mat-label>{{ 'factForm.description' | translate }}</mat-label>
@@ -229,7 +315,7 @@ import { EnviarPresupuestoComponent } from '../enviar-presupuesto/enviar-presupu
                     </mat-form-field>
                     <mat-form-field appearance="outline" class="qty-with-calc">
                       <mat-label>{{ 'factForm.qty' | translate }}</mat-label>
-                      <input matInput type="number" formControlName="cantidad" min="0.001" step="0.01">
+                      <input matInput type="number" formControlName="cantidad" min="0.001" step="0.01" (input)="actualizarCantidadIa(manualItems, i)">
                       <button
                         matSuffix
                         mat-icon-button
@@ -243,12 +329,17 @@ import { EnviarPresupuestoComponent } from '../enviar-presupuesto/enviar-presupu
                     </mat-form-field>
                     <mat-form-field appearance="outline">
                       <mat-label>{{ 'factForm.unitPrice' | translate }}</mat-label>
-                      <input matInput type="number" formControlName="precioUnitario" min="0" step="0.01">
+                      <input matInput type="number" formControlName="precioUnitario" min="0" step="0.01" (input)="actualizarPrecioIa(manualItems, i)">
                     </mat-form-field>
                     <mat-checkbox formControlName="aplicaIva">{{ 'factForm.vatShort' | translate }}</mat-checkbox>
                     <button type="button" mat-icon-button color="warn" (click)="removeManualItem(i)" [matTooltip]="'cliList.tooltipDelete' | translate">
                       <mat-icon>delete</mat-icon>
                     </button>
+                    @if (item.get('iaSugerida')?.value && !item.get('iaRevisada')?.value) {
+                      <button type="button" mat-stroked-button class="confirm-ai-btn" (click)="confirmarSugerenciaIa(manualItems, i)">
+                        {{ 'budQuick.ai.confirmSuggestion' | translate }}
+                      </button>
+                    }
                   </div>
                 }
               </div>
@@ -399,6 +490,27 @@ import { EnviarPresupuestoComponent } from '../enviar-presupuesto/enviar-presupu
               </button>
             </div>
           </form>
+          @if (confirmacionSegurasAbierta) {
+            <dialog #safeConfirmationDialog class="safe-confirmation-dialog"
+              aria-modal="true" aria-labelledby="safe-confirmation-title" aria-describedby="safe-confirmation-description"
+              tabindex="-1" (cancel)="cancelarConfirmacionSeguras()">
+              <h2 id="safe-confirmation-title">{{ 'budQuick.ai.safeDialogTitle' | translate }}</h2>
+              <p id="safe-confirmation-description">{{ 'budQuick.ai.safeDialogDescription' | translate }}</p>
+              <ul>
+                @for (item of resumenConfirmacionSeguras; track item.lineId) {
+                  <li><strong>{{ item.description }}</strong> → {{ item.materialName }} → {{ item.price | number:'1.2-2' }} €</li>
+                }
+              </ul>
+              <div class="safe-confirmation-actions">
+                <button mat-stroked-button type="button" class="safe-dialog-button" (click)="cancelarConfirmacionSeguras()">
+                  {{ 'budQuick.ai.cancelSafe' | translate }}
+                </button>
+                <button mat-raised-button color="primary" type="button" class="safe-dialog-button" (click)="confirmarTodasSeguras()">
+                  {{ 'budQuick.ai.confirmAllSafe' | translate }}
+                </button>
+              </div>
+            </dialog>
+          }
           }
         </mat-card-content>
       </mat-card>
@@ -582,11 +694,24 @@ import { EnviarPresupuestoComponent } from '../enviar-presupuesto/enviar-presupu
     .creacion-completada { display: grid; justify-items: start; gap: 12px; padding: 8px 0; }
     .creacion-completada > mat-icon { color: #168447; font-size: 40px; width: 40px; height: 40px; }
     .creacion-completada h2, .creacion-completada p { margin: 0; }
+    .client-suggestion, .pending-ai-summary { margin: 12px 0; padding: 12px; border-radius: 8px; background: rgba(30, 58, 138, .06); }
+    .suggestion-action { min-height: 44px; margin: 4px; }
+    .ai-line-status { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; font-size: 13px; }
+    .ai-label, .review-label { display: inline-flex; align-items: center; gap: 5px; }
+    .review-label { color: #a16207; }
+    .confirm-ai-btn { min-height: 44px; }
+    .safe-confirmation-dialog { width: min(600px, calc(100vw - 32px)); max-height: min(80vh, 720px); padding: 20px; border: 0; border-radius: 12px; box-shadow: 0 16px 48px rgba(15, 23, 42, .28); }
+    .safe-confirmation-dialog::backdrop { background: rgba(15, 23, 42, .55); }
+    .safe-confirmation-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+    .safe-dialog-button { min-height: 48px; }
   `]
 })
 export class PresupuestoFormComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly cdr = inject(ChangeDetectorRef);
+  private nextIaLineId = 0;
+  @ViewChild('safeConfirmationDialog') private safeConfirmationDialog?: ElementRef<HTMLDialogElement>;
+  @ViewChild('safeConfirmTrigger') private safeConfirmTrigger?: ElementRef<HTMLButtonElement>;
 
   form: FormGroup;
   /** Catálogo de condiciones (solo claves + textos desde API). */
@@ -602,6 +727,12 @@ export class PresupuestoFormComponent implements OnInit {
   /** existente: desplegable; nuevo: solo nombre y alta rápida. */
   clienteModo: 'existente' | 'nuevo' = 'existente';
   nombreClienteNuevo = '';
+  focusAiOnInit = false;
+  clienteSugerido: { nombre: string; telefono: string } | null = null;
+  clientesCoincidentes: Cliente[] = [];
+  creandoClienteSugerido = false;
+  confirmacionSegurasAbierta = false;
+  resumenConfirmacionSeguras: Array<{ lineId: number; description: string; materialName: string; price: number }> = [];
 
   /** Resumen API del flujo de anticipo (solo presupuesto Aceptado en edición). */
   resumenAnticipo: AnticipoResumen | null = null;
@@ -626,7 +757,19 @@ export class PresupuestoFormComponent implements OnInit {
 
   /** El botón no depende de filas vacías: la validación fuerte está en onSubmit. */
   botonCrearDeshabilitado(): boolean {
-    return !this.auth.canMutate() || this.form.pending;
+    const pending = this.pendientesIa();
+    return !this.auth.canMutate() || this.form.pending || pending.precio > 0 || pending.cantidad > 0 || pending.revision > 0;
+  }
+
+  avisoPresupuestoExistenteIa(): string {
+    if (!this.isEdit) return '';
+    if (this.presupuestoActual?.enviadoAt) {
+      return this.translate.instant('budQuick.aiPanel.sentWarning');
+    }
+    if ((this.form.get('estado')?.value ?? 'Pendiente').toString().trim() !== 'Pendiente') {
+      return this.translate.instant('budQuick.aiPanel.nonPendingWarning');
+    }
+    return '';
   }
 
   /**
@@ -694,6 +837,7 @@ export class PresupuestoFormComponent implements OnInit {
       next: (data) => (this.topMateriales = data),
       error: () => {}, // Opcional: top materiales
     });
+    this.focusAiOnInit = this.route.snapshot.queryParamMap.get('ia') === '1';
     const id = this.route.snapshot.paramMap.get('id');
     if (id && id !== 'nuevo') {
       this.isEdit = true;
@@ -972,6 +1116,13 @@ export class PresupuestoFormComponent implements OnInit {
       descuentoFijo: [values.descuentoFijo],
       visiblePdf: [values.visiblePdf],
       isManualTask: [values.isManualTask],
+      iaLineId: [this.nextIaLineId++],
+      materialNombre: [''],
+      iaSugerida: [false],
+      iaRevisada: [false],
+      confianza: ['alta'],
+      faltaPrecio: [false],
+      cantidadDudosa: [false],
     });
   }
 
@@ -1074,14 +1225,22 @@ export class PresupuestoFormComponent implements OnInit {
 
     const indices: number[] = [];
     for (let i = 0; i < this.materialItems.length; i++) {
-      if (this.materialItems.at(i).get('materialId')?.value === materialId) {
+      if (
+        this.materialItems.at(i).get('materialId')?.value === materialId &&
+        !this.materialItems.at(i).get('iaSugerida')?.value &&
+        !this.materialItems.at(index).get('iaSugerida')?.value
+      ) {
         indices.push(i);
       }
     }
     if (indices.length <= 1) {
+      const selected = this.materialItems.at(index);
       this.materialItems.at(index).patchValue({
         tareaManual: material.nombre,
         precioUnitario: material.precioUnitario,
+        ...(selected.get('iaSugerida')?.value
+          ? { materialNombre: material.nombre, faltaPrecio: material.precioUnitario <= 0 }
+          : {}),
       });
       return;
     }
@@ -1096,6 +1255,8 @@ export class PresupuestoFormComponent implements OnInit {
       tareaManual: material.nombre,
       precioUnitario: material.precioUnitario,
       cantidad: totalCantidad,
+      materialNombre: material.nombre,
+      faltaPrecio: material.precioUnitario <= 0,
     });
     for (const i of indices
       .filter((idx) => idx !== keep)
@@ -1131,7 +1292,229 @@ export class PresupuestoFormComponent implements OnInit {
     });
   }
 
+  private getIaRevisionDatos(): PresupuestoIaRevisionDatos[] {
+    return this.getAllItems().map(({ ctrl }) => ctrl).filter((ctrl) => ctrl.get('iaSugerida')?.value)
+      .map((ctrl) => {
+        const values = ctrl.getRawValue();
+        return {
+          iaSugerida: values.iaSugerida === true,
+          iaRevisada: values.iaRevisada === true,
+          confianza: values.confianza,
+          materialId: values.materialId,
+          materialEnCatalogo: this.materiales.some((material) => material.id === values.materialId),
+          faltaPrecio: values.faltaPrecio === true,
+          cantidadDudosa: values.cantidadDudosa === true,
+          cantidad: values.cantidad,
+          precioUnitario: values.precioUnitario,
+        };
+      });
+  }
+
+  pendientesIa(): { precio: number; cantidad: number; revision: number } {
+    return evaluarPendientesPresupuestoIa(this.getIaRevisionDatos());
+  }
+
+  cantidadSegurasPorConfirmar(): number {
+    return this.getIaRevisionDatos().filter(esSugerenciaPresupuestoIaSegura).length;
+  }
+
+  private esSeguraParaConfirmacion(control: AbstractControl): boolean {
+    const values = control.getRawValue();
+    return esSugerenciaPresupuestoIaSegura({
+      iaSugerida: values.iaSugerida === true,
+      iaRevisada: values.iaRevisada === true,
+      confianza: values.confianza,
+      materialId: values.materialId,
+      materialEnCatalogo: this.materiales.some((material) => material.id === values.materialId),
+      faltaPrecio: values.faltaPrecio === true,
+      cantidadDudosa: values.cantidadDudosa === true,
+      cantidad: values.cantidad,
+      precioUnitario: values.precioUnitario,
+    });
+  }
+
+  abrirConfirmacionSeguras(): void {
+    this.resumenConfirmacionSeguras = this.getAllItems().map(({ ctrl }) => ctrl)
+      .filter((ctrl) => this.esSeguraParaConfirmacion(ctrl))
+      .map((ctrl) => {
+        const values = ctrl.getRawValue();
+        const material = this.materiales.find((candidate) => candidate.id === values.materialId);
+        return {
+          lineId: values.iaLineId as number,
+          description: String(values.tareaManual ?? ''),
+          materialName: String(values.materialNombre || material?.nombre || ''),
+          price: parsePresupuestoDecimal(values.precioUnitario) ?? 0,
+        };
+      });
+    if (!this.resumenConfirmacionSeguras.length) return;
+    this.confirmacionSegurasAbierta = true;
+    setTimeout(() => {
+      const dialog = this.safeConfirmationDialog?.nativeElement;
+      if (!dialog) return;
+      if (!dialog.open) {
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+        else dialog.setAttribute('open', '');
+      }
+      dialog.focus();
+    }, 0);
+  }
+
+  confirmarTodasSeguras(): void {
+    for (const summary of this.resumenConfirmacionSeguras) {
+      const control = this.getAllItems().map(({ ctrl }) => ctrl)
+        .find((candidate) => candidate.get('iaLineId')?.value === summary.lineId);
+      if (control && this.esSeguraParaConfirmacion(control)) control.get('iaRevisada')?.setValue(true);
+    }
+    this.cerrarDialogoSeguras();
+  }
+
+  cancelarConfirmacionSeguras(): void {
+    this.cerrarDialogoSeguras();
+  }
+
+  private cerrarDialogoSeguras(): void {
+    const dialog = this.safeConfirmationDialog?.nativeElement;
+    if (dialog?.open) {
+      if (typeof dialog.close === 'function') dialog.close();
+      else dialog.removeAttribute('open');
+    }
+    this.confirmacionSegurasAbierta = false;
+    this.resumenConfirmacionSeguras = [];
+    setTimeout(() => this.safeConfirmTrigger?.nativeElement?.focus(), 0);
+  }
+
+  confirmarSugerenciaIa(items: FormArray, index: number): void {
+    items.at(index).get('iaRevisada')?.setValue(true);
+  }
+
+  actualizarPrecioIa(items: FormArray, index: number): void {
+    const control = items.at(index);
+    if (!control.get('iaSugerida')?.value) return;
+    const price = parsePresupuestoDecimal(control.get('precioUnitario')?.value);
+    control.patchValue({ faltaPrecio: price == null || price <= 0 }, { emitEvent: false });
+  }
+
+  actualizarCantidadIa(items: FormArray, index: number): void {
+    const control = items.at(index);
+    if (!control.get('iaSugerida')?.value) return;
+    const quantity = parsePresupuestoDecimal(control.get('cantidad')?.value);
+    control.patchValue({ cantidadDudosa: quantity == null || quantity <= 0 }, { emitEvent: false });
+  }
+
+  hayTrabajoEditado(): boolean {
+    return this.getAllItems().some(({ ctrl }) => {
+      const values = ctrl.getRawValue();
+      return values.materialId != null || String(values.tareaManual ?? '').trim().length > 0;
+    });
+  }
+
+  cargarBorradorIa(draft: PresupuestoIaBorradorResponse): void {
+    this.materialItems.clear();
+    this.manualItems.clear();
+    for (const item of draft.items) {
+      const isManualTask = item.materialId == null;
+      const group = this.createItemGroup({
+        materialId: item.materialId,
+        tareaManual: item.tareaManual,
+        cantidad: item.cantidad ?? 1,
+        precioUnitario: item.precioUnitario ?? 0,
+        aplicaIva: item.aplicaIva,
+        descuentoPorcentaje: item.descuentoPorcentaje,
+        descuentoFijo: item.descuentoFijo,
+        visiblePdf: item.visiblePdf,
+        isManualTask,
+      });
+      group.patchValue({
+        materialNombre: item.materialNombre ?? '',
+        iaSugerida: true,
+        iaRevisada: false,
+        confianza: item.confianza,
+        faltaPrecio: item.faltaPrecio || item.precioUnitario <= 0,
+        cantidadDudosa: item.cantidadDudosa || item.cantidad == null || item.cantidad <= 0,
+      });
+      (isManualTask ? this.manualItems : this.materialItems).push(group);
+    }
+    if (!draft.items.length) this.addMaterialItem();
+
+    if (draft.notaAdicional != null) {
+      const conditions = this.form.get('condiciones')?.value as CondicionesPresupuestoFormValue | undefined;
+      this.form.get('condiciones')?.setValue({
+        condicionesActivas: conditions?.condicionesActivas ?? [],
+        notaAdicional: draft.notaAdicional,
+      });
+    }
+    this.proponerCliente(draft);
+  }
+
+  private proponerCliente(draft: PresupuestoIaBorradorResponse): void {
+    const nombre = String(draft.clienteNombre ?? '').trim();
+    const telefono = String(draft.clienteTelefono ?? '').trim();
+    if (!nombre && !telefono) {
+      this.clienteSugerido = null;
+      this.clientesCoincidentes = [];
+      return;
+    }
+    this.clienteSugerido = { nombre, telefono };
+    const normalizedPhone = this.normalizarTelefono(telefono);
+    const normalizedName = this.normalizarNombre(nombre);
+    this.clientesCoincidentes = this.clientes.filter((client) => {
+      const samePhone = !!normalizedPhone && this.normalizarTelefono(client.telefono) === normalizedPhone;
+      const clientName = this.normalizarNombre(client.nombre);
+      const sameName = !!normalizedName && (clientName === normalizedName ||
+        (normalizedName.length >= 3 && clientName.includes(normalizedName)) ||
+        (clientName.length >= 3 && normalizedName.includes(clientName)));
+      return samePhone || sameName;
+    });
+  }
+
+  usarClienteSugerido(cliente: Cliente): void {
+    this.form.patchValue({ clienteId: cliente.id });
+    this.clienteModo = 'existente';
+    this.clienteSugerido = null;
+    this.clientesCoincidentes = [];
+  }
+
+  crearClienteSugerido(): void {
+    const suggestion = this.clienteSugerido;
+    if (!suggestion?.nombre || !this.auth.canMutate() || this.creandoClienteSugerido) return;
+    this.creandoClienteSugerido = true;
+    this.clienteService.create({
+      nombre: suggestion.nombre,
+      telefono: suggestion.telefono || undefined,
+    }).subscribe({
+      next: (cliente) => {
+        this.clientes = [...this.clientes, cliente].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+        this.usarClienteSugerido(cliente);
+        this.creandoClienteSugerido = false;
+      },
+      error: (error) => {
+        this.creandoClienteSugerido = false;
+        const raw = error.error?.message || error.error?.detail;
+        const message = typeof raw === 'string' && raw.trim()
+          ? raw.trim()
+          : this.translate.instant('budQuick.clientCreateError');
+        this.snackBar.open(message, this.translate.instant('common.close'), { duration: 5000 });
+      },
+    });
+  }
+
+  private normalizarTelefono(value: string | null | undefined): string {
+    return String(value ?? '').replace(/\D/g, '');
+  }
+
+  private normalizarNombre(value: string | null | undefined): string {
+    return String(value ?? '').trim().toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
   onSubmit(): void {
+    const pending = this.pendientesIa();
+    if (pending.precio > 0 || pending.cantidad > 0 || pending.revision > 0) {
+      this.form.markAllAsTouched();
+      this.snackBar.open(this.translate.instant('budQuick.aiPendingBlock'), this.translate.instant('common.close'), {
+        duration: 5000,
+      });
+      return;
+    }
     const allItems = this.getAllItems();
     const validItems = allItems.filter(({ ctrl }) => {
       const v = ctrl.value;

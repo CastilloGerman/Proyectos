@@ -28,6 +28,7 @@ export interface HintStep {
           <span class="step-text">{{ step.text }}</span>
         </li>
       </ol>
+      <p class="hint-note" *ngIf="note">{{ note }}</p>
     </div>
   `,
   styles: [`
@@ -124,6 +125,13 @@ export interface HintStep {
       line-height: 1.4;
     }
 
+    .hint-note {
+      margin: 10px 0 0 54px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--app-text-secondary, #64748b);
+    }
+
     :host-context(html.app-dark-theme) .hint-banner {
       background: rgba(107, 63, 160, 0.14);
       border-color: rgba(107, 63, 160, 0.38);
@@ -149,6 +157,7 @@ export class HintBannerComponent implements OnInit {
   @Input() title: string = '¿Cómo funciona?';
   /** Máximo 3 pasos */
   @Input() steps: HintStep[] = [];
+  @Input() note = '';
 
   visible = false;
 

@@ -393,6 +393,7 @@
     "title": "Devis",
     "tooltipPdfTexts": "Textes de pied de page PDF",
     "newBudget": "Nouveau devis",
+    "createWithAi": "Créer avec l’IA",
     "filterSearch": "Rechercher",
     "filterSearchPlaceholder": "Client…",
     "filterStatus": "État",
@@ -728,7 +729,37 @@
     "signOk": "Signature enregistrée",
     "continuePdf": "Ouvrir le PDF",
     "uploadingPhoto": "Envoi de la photo…",
-    "uploadingSign": "Envoi de la signature…"
+    "uploadingSign": "Envoi de la signature…",
+    "aiPanel": {
+      "title": "Décrivez le chantier",
+      "descriptionLabel": "Décrivez les travaux, les mesures et les matériaux mentionnés",
+      "charCount": "{{count}} / 8 000 caractères",
+      "generate": "Générer avec l’IA",
+      "generating": "Préparation du brouillon…",
+      "progress": "L’IA organise les lignes. Rien ne sera enregistré avant votre vérification.",
+      "draftReady": "Brouillon prêt à vérifier. Contrôlez les lignes, les quantités et les matériaux.",
+      "disabled": "La génération par IA est indisponible pour le moment. Vous pouvez continuer avec le formulaire manuel.",
+      "providerError": "Le brouillon n’a pas pu être généré en raison d’un problème temporaire. Votre texte a été conservé ; réessayez.",
+      "quotaHourly": "Vous avez atteint la limite de demandes par heure. Réessayez plus tard.",
+      "quotaDaily": "Vous avez atteint la limite quotidienne de brouillons. Réessayez demain.",
+      "quotaAttempts": "Vous avez atteint la limite de tentatives d’IA par heure. Réessayez plus tard.",
+      "quotaProvider": "Le fournisseur d’IA a atteint son quota. Réessayez plus tard.",
+      "tooLong": "La description dépasse la limite de 8 000 caractères.",
+      "forbidden": "Votre offre ne permet pas de créer des devis pour le moment.",
+      "unauthorized": "Votre session a expiré. Reconnectez-vous.",
+      "invalidRequest": "Vérifiez le texte et réessayez.",
+      "genericError": "Le brouillon n’a pas pu être généré. Votre texte a été conservé ; réessayez.",
+      "sentWarning": "Ce devis a déjà été envoyé au client. Si vous continuez, ses lignes enregistrées seront remplacées.",
+      "nonPendingWarning": "Ce devis n’est plus en attente. Si vous continuez, ses lignes enregistrées seront remplacées."
+    },
+    "aiHelp": {
+      "title": "Comment fonctionne « Créer avec l’IA » ?",
+      "step1": "Décrivez le chantier avec vos mots : mesures, travaux et matériaux.",
+      "step2": "Votre texte sera traité par l’IA, qui en fait un brouillon avec ses lignes.",
+      "step3": "Vérifiez les prix et les quantités avant d’enregistrer : l’IA n’invente pas de prix, ils viennent de votre catalogue.",
+      "note": "Évitez d’inclure des données personnelles inutiles (pièces d’identité, adresses, téléphones)."
+    },
+    "aiPendingBlock": "Vérifiez les prix, les quantités et les suggestions de l’IA avant d’enregistrer."
   },
   "acctCfg": {
     "title": "Paramètres du compte",

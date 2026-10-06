@@ -115,11 +115,13 @@ class GeminiClientTest {
     }
 
     @Test
-    void mapsProviderBadRequestTo400() {
+    void mapsProviderBadRequestToBadGateway() {
         server.expect(requestTo(URL)).andRespond(withStatus(HttpStatus.BAD_REQUEST));
         AiServiceException ex = assertThrows(AiServiceException.class,
                 () -> client.generate("sistema", "usuario", null, null, schema, Result.class));
-        assertEquals(HttpStatus.BAD_REQUEST, ex.getStatus());
+        assertEquals(HttpStatus.BAD_GATEWAY, ex.getStatus());
+        assertEquals("El servicio de IA no pudo procesar la solicitud. Inténtalo de nuevo más tarde.",
+                ex.getMessage());
         server.verify();
     }
 

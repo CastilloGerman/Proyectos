@@ -393,6 +393,7 @@
     "title": "Estimates",
     "tooltipPdfTexts": "PDF footer texts",
     "newBudget": "New estimate",
+    "createWithAi": "Create with AI",
     "filterSearch": "Search",
     "filterSearchPlaceholder": "Customer…",
     "filterStatus": "Status",
@@ -728,7 +729,37 @@
     "signOk": "Signature saved",
     "continuePdf": "Open PDF",
     "uploadingPhoto": "Uploading photo…",
-    "uploadingSign": "Uploading signature…"
+    "uploadingSign": "Uploading signature…",
+    "aiPanel": {
+      "title": "Describe the job",
+      "descriptionLabel": "Write what needs to be done, the measurements and the materials mentioned",
+      "charCount": "{{count}} / 8,000 characters",
+      "generate": "Generate with AI",
+      "generating": "Preparing draft…",
+      "progress": "AI is organizing the line items. Nothing will be saved until you review it.",
+      "draftReady": "Draft ready to review. Check the line items, quantities and materials.",
+      "disabled": "AI generation is unavailable right now. You can continue using the manual form.",
+      "providerError": "The draft could not be generated due to a temporary issue. Your text has been kept; try again.",
+      "quotaHourly": "You have reached the hourly request limit. Try again later.",
+      "quotaDaily": "You have reached the daily draft limit. Try again tomorrow.",
+      "quotaAttempts": "You have reached the hourly AI attempt limit. Try again later.",
+      "quotaProvider": "The AI provider has reached its quota. Try again later.",
+      "tooLong": "The description exceeds the 8,000-character limit.",
+      "forbidden": "Your plan does not allow creating estimates right now.",
+      "unauthorized": "Your session has expired. Sign in again.",
+      "invalidRequest": "Check the text and try again.",
+      "genericError": "The draft could not be generated. Your text has been kept; try again.",
+      "sentWarning": "This estimate has already been sent to the customer. If you continue, its saved line items will be replaced.",
+      "nonPendingWarning": "This estimate is no longer pending. If you continue, its saved line items will be replaced."
+    },
+    "aiHelp": {
+      "title": "How does \"Create with AI\" work?",
+      "step1": "Describe the job in your own words: measurements, work and materials.",
+      "step2": "Your text will be processed by AI, which turns it into a draft with line items.",
+      "step3": "Check prices and quantities before saving: AI doesn't make up prices, they come from your catalogue.",
+      "note": "Avoid including unnecessary personal data (ID numbers, addresses, phone numbers)."
+    },
+    "aiPendingBlock": "Review AI suggestions, prices and quantities before saving."
   },
   "acctCfg": {
     "title": "Account settings",
