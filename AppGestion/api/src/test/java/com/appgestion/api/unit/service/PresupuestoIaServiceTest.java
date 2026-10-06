@@ -353,6 +353,7 @@ class PresupuestoIaServiceTest {
                 .get("precioUnitario") == null);
         assertTrue(schema.getValue().path("properties").path("partidas").path("items").path("properties")
                 .get("precio") == null);
+        assertFalse(schema.getValue().path("properties").path("partidas").has("maxItems"));
     }
 
     @Test

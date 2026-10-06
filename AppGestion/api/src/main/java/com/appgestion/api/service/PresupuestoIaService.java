@@ -223,7 +223,7 @@ public class PresupuestoIaService {
                         "clienteNombre":{"type":"STRING","nullable":true},
                         "clienteTelefono":{"type":"STRING","nullable":true},
                         "transcripcion":{"type":"STRING"},
-                        "partidas":{"type":"ARRAY","maxItems":50,"items":{"type":"OBJECT","properties":{
+                        "partidas":{"type":"ARRAY","items":{"type":"OBJECT","properties":{
                           "descripcion":{"type":"STRING"},
                           "cantidad":{"type":"NUMBER","nullable":true},
                           "unidad":{"type":"STRING","nullable":true,"enum":["m2","ml","ud","h","global"]},
