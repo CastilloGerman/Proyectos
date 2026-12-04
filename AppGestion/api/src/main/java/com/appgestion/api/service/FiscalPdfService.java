@@ -2,16 +2,16 @@ package com.appgestion.api.service;
 
 import com.appgestion.api.dto.response.Modelo303ResumenResponse;
 import com.appgestion.api.fiscal.CifraModelo303;
-import com.lowagie.text.Document;
-import com.lowagie.text.DocumentException;
-import com.lowagie.text.Element;
-import com.lowagie.text.Font;
-import com.lowagie.text.FontFactory;
-import com.lowagie.text.PageSize;
-import com.lowagie.text.Paragraph;
-import com.lowagie.text.Phrase;
-import com.lowagie.text.pdf.PdfPTable;
-import com.lowagie.text.pdf.PdfWriter;
+import org.openpdf.text.Document;
+import org.openpdf.text.DocumentException;
+import org.openpdf.text.Element;
+import org.openpdf.text.Font;
+import org.openpdf.text.FontFactory;
+import org.openpdf.text.PageSize;
+import org.openpdf.text.Paragraph;
+import org.openpdf.text.Phrase;
+import org.openpdf.text.pdf.PdfPTable;
+import org.openpdf.text.pdf.PdfWriter;
 import org.springframework.stereotype.Service;
 
 import java.awt.Color;
@@ -133,10 +133,10 @@ public class FiscalPdfService {
     }
 
     private static void addHeaderRow(PdfPTable table, String a, String b, Font font) throws DocumentException {
-        com.lowagie.text.pdf.PdfPCell c1 = new com.lowagie.text.pdf.PdfPCell(new Phrase(a, font));
+        org.openpdf.text.pdf.PdfPCell c1 = new org.openpdf.text.pdf.PdfPCell(new Phrase(a, font));
         c1.setBackgroundColor(new Color(30, 58, 138));
         c1.setPadding(8);
-        com.lowagie.text.pdf.PdfPCell c2 = new com.lowagie.text.pdf.PdfPCell(new Phrase(b, font));
+        org.openpdf.text.pdf.PdfPCell c2 = new org.openpdf.text.pdf.PdfPCell(new Phrase(b, font));
         c2.setBackgroundColor(new Color(30, 58, 138));
         c2.setPadding(8);
         table.addCell(c1);
@@ -144,9 +144,9 @@ public class FiscalPdfService {
     }
 
     private static void addBodyRow(PdfPTable table, String label, String value, Font font) {
-        com.lowagie.text.pdf.PdfPCell c1 = new com.lowagie.text.pdf.PdfPCell(new Phrase(label, font));
+        org.openpdf.text.pdf.PdfPCell c1 = new org.openpdf.text.pdf.PdfPCell(new Phrase(label, font));
         c1.setPadding(6);
-        com.lowagie.text.pdf.PdfPCell c2 = new com.lowagie.text.pdf.PdfPCell(new Phrase(value, font));
+        org.openpdf.text.pdf.PdfPCell c2 = new org.openpdf.text.pdf.PdfPCell(new Phrase(value, font));
         c2.setPadding(6);
         c2.setHorizontalAlignment(Element.ALIGN_RIGHT);
         table.addCell(c1);

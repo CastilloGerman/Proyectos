@@ -4,8 +4,8 @@ import com.appgestion.api.constant.TaxConstants;
 import com.appgestion.api.domain.entity.Empresa;
 import com.appgestion.api.domain.entity.Presupuesto;
 import com.appgestion.api.domain.entity.PresupuestoItem;
-import com.lowagie.text.*;
-import com.lowagie.text.pdf.*;
+import org.openpdf.text.*;
+import org.openpdf.text.pdf.*;
 import org.springframework.stereotype.Service;
 
 import java.awt.Color;
