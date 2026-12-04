@@ -11,7 +11,6 @@ import org.openpdf.text.PageSize;
 import org.openpdf.text.Paragraph;
 import org.openpdf.text.Phrase;
 import org.openpdf.text.pdf.PdfPTable;
-import org.openpdf.text.pdf.PdfWriter;
 import org.springframework.stereotype.Service;
 
 import java.awt.Color;
@@ -32,7 +31,7 @@ public class FiscalPdfService {
     public byte[] generarPdfModelo303(Modelo303ResumenResponse r) {
         try (ByteArrayOutputStream baos = new ByteArrayOutputStream();
              Document document = new Document(PageSize.A4, 40, 40, 50, 50)) {
-            PdfWriter.getInstance(document, baos);
+            PdfWriterFactory.crear(document, baos);
             document.open();
 
             Font titleFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 18, new Color(30, 58, 138));

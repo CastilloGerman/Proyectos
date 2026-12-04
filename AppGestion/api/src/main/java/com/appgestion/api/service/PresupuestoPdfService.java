@@ -44,7 +44,7 @@ public class PresupuestoPdfService {
     private byte[] generarPdfInterno(Presupuesto presupuesto, Long usuarioId, String notasPiePresupuestoOverride) {
         try (ByteArrayOutputStream baos = new ByteArrayOutputStream();
              Document document = new Document(PageSize.A4, 40, 40, 50, 50)) {
-            PdfWriter.getInstance(document, baos);
+            PdfWriterFactory.crear(document, baos);
             document.open();
             agregarContenido(document, presupuesto, usuarioId, notasPiePresupuestoOverride);
             document.close();

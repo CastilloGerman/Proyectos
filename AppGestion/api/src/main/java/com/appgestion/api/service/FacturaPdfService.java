@@ -48,7 +48,7 @@ public class FacturaPdfService {
     private byte[] generarPdfInterno(Factura factura, Long usuarioId, String notasPieFacturaOverride) {
         try (ByteArrayOutputStream baos = new ByteArrayOutputStream();
              Document document = new Document(PageSize.A4, 40, 40, 50, 50)) {
-            PdfWriter writer = PdfWriter.getInstance(document, baos);
+            PdfWriter writer = PdfWriterFactory.crear(document, baos);
             if (Boolean.TRUE.equals(factura.getAnulada())) {
                 writer.setPageEvent(new MarcaAnuladaPdfPageEvent());
             }
