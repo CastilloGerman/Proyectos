@@ -184,7 +184,8 @@ Revisión orientativa antes del go-live (complementa §1–2). No sustituye un p
 
 ## 4. Base de datos (PostgreSQL)
 
-- Se recomienda **PostgreSQL 17** (LTS actual del proyecto en documentación); versiones anteriores pueden funcionar si el driver y las migraciones son compatibles.
+- Se recomienda **PostgreSQL 18** (producción actual: **Neon 18.7 aarch64**); versiones anteriores pueden funcionar si el driver y las migraciones son compatibles.
+- **PostgreSQL 18 cambia la ruta de datos de la imagen oficial:** `PGDATA` es `/var/lib/postgresql/18/docker` y el volumen declarado es `/var/lib/postgresql`. En 17 y anteriores era `/var/lib/postgresql/data`. Si se añade un `docker-compose` con volumen persistente, montarlo en `/var/lib/postgresql`, no en la ruta antigua. Este repositorio no incluye `docker-compose`; Testcontainers usa un contenedor efímero sin volumen persistente.
 - La API debe poder conectar a PostgreSQL desde el entorno de ejecución.
 - Ejecuta las migraciones **Flyway** antes o en el arranque coherente con tu estrategia; con `validate`, el esquema debe coincidir con las migraciones aplicadas.
 - Haz **backup** de la BD antes de migrar en producción.

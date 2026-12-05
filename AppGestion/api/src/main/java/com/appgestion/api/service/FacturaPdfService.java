@@ -4,8 +4,8 @@ import com.appgestion.api.fiscal.TipoIva;
 import com.appgestion.api.domain.entity.*;
 import com.appgestion.api.domain.enums.TipoFactura;
 import com.appgestion.api.util.IbanValidator;
-import com.lowagie.text.*;
-import com.lowagie.text.pdf.*;
+import org.openpdf.text.*;
+import org.openpdf.text.pdf.*;
 import org.springframework.stereotype.Service;
 
 import java.awt.Color;
@@ -48,7 +48,7 @@ public class FacturaPdfService {
     private byte[] generarPdfInterno(Factura factura, Long usuarioId, String notasPieFacturaOverride) {
         try (ByteArrayOutputStream baos = new ByteArrayOutputStream();
              Document document = new Document(PageSize.A4, 40, 40, 50, 50)) {
-            PdfWriter writer = PdfWriter.getInstance(document, baos);
+            PdfWriter writer = PdfWriterFactory.crear(document, baos);
             if (Boolean.TRUE.equals(factura.getAnulada())) {
                 writer.setPageEvent(new MarcaAnuladaPdfPageEvent());
             }

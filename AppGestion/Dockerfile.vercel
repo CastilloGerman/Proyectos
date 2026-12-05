@@ -1,5 +1,7 @@
-# ── Etapa 1: Build con Maven wrapper ──
-FROM maven:3.9-eclipse-temurin-21-alpine AS build
+# ── Etapa 1: Build con Maven 3.10.2 + Java 21 ──
+# Tag exacto verificado en Docker Hub el 2026-12-04 (digest sha256:78ee9a821e803c2d2f85d9e7c78a1c0bf462c0a2c81beb3d1f36118a102521ed).
+# Sin Docker local no se puede construir la imagen; validar en el preview de Vercel.
+FROM maven:3.10.2-eclipse-temurin-21-alpine AS build
 WORKDIR /build
 
 # Copiar pom padre + hijo para resolver dependencias primero (caché de capas)

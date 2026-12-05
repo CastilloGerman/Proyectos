@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { TranslateService } from '@ngx-translate/core';
@@ -45,6 +45,11 @@ describe('LanguageService', () => {
         } as unknown as Storage,
       );
       vi.stubGlobal('navigator', { languages: ['ro-RO'] });
+    });
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      TestBed.resetTestingModule();
     });
 
     it('preloads all locale files, registers translations, then applies resolved language', async () => {

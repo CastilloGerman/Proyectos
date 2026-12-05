@@ -1,8 +1,17 @@
 # SEC-34: actualizaciones automáticas de dependencias (parches de seguridad incluidos).
+#
+# Seguridad: `ignore.versions` también bloquea security updates; `ignore.update-types`
+# solo afecta a version updates. Por eso todos los bloqueos P1/P2 usan update-types:
+# así se evita silenciar parches de seguridad. Referencia oficial:
+# https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#ignore--
+# Confirmación del equipo de Dependabot: https://github.com/github/docs/issues/24966
+#
+# Los bloqueos son temporales: cada uno lleva su TODO para retirarlo al abrir la fase.
 version: 2
 updates:
   - package-ecosystem: "maven"
-    directory: "/AppGestion/api"
+    # Raíz del proyecto Maven: incluye el parent de Spring Boot y el módulo api.
+    directory: "/AppGestion"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
@@ -15,6 +24,25 @@ updates:
         applies-to: version-updates
         patterns:
           - "org.springframework*"
+    ignore:
+      # P1: Spring Boot 4.2 se planifica aparte; los parches 4.1.x siguen permitidos.
+      # TODO(P1): quitar al abrir P1.
+      - dependency-name: "org.springframework.boot:*"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      # OpenPDF 4.x exige Java 25; 3.0.x ya está en uso (P0.1). Los parches 3.0.x siguen permitidos.
+      # TODO(JDK25): reevaluar al migrar el proyecto a JDK 25.
+      - dependency-name: "com.github.librepdf:openpdf"
+        update-types: ["version-update:semver-major"]
+      # P1: Testcontainers 2.x cambia coordenadas e imports.
+      # TODO(P1): quitar al abrir P1.
+      - dependency-name: "org.testcontainers:*"
+        update-types: ["version-update:semver-major"]
+      # P2: saltos mayores de Stripe y Bucket4j requieren migración funcional.
+      # TODO(P2): quitar al abrir P2.
+      - dependency-name: "com.stripe:stripe-java"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "com.bucket4j:*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "npm"
     directory: "/AppGestion/frontend"
     schedule:
@@ -31,20 +59,34 @@ updates:
           - "@angular/*"
     ignore:
       # @angular/build@21 exige typescript >=5.9 <6.0
+      # TODO(P1): quitar al abrir P1.
       - dependency-name: "typescript"
-        versions: [">=6.0.0"]
+        update-types: ["version-update:semver-major"]
+      # TODO(P1): quitar al abrir P1.
       - dependency-name: "@angular/*"
         update-types: ["version-update:semver-major"]
+      # TODO(P1): quitar al abrir P1.
       - dependency-name: "@angular-devkit/*"
         update-types: ["version-update:semver-major"]
       # architect y build-webpack van en 0.21xx; 0.22xx acompaña a Angular 22
       # y no cuenta como semver-major.
+      # TODO(P1): quitar al abrir P1.
       - dependency-name: "@angular-devkit/architect"
-        versions: [">=0.2200.0"]
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
       - dependency-name: "@angular-devkit/build-webpack"
-        versions: [">=0.2200.0"]
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
       # El runtime es Node 24.x. Un major de @types/node (25, 26, …) no coincide.
       - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # P1: ngx-translate 18 elimina TranslateModule y exige migración de código.
+      # TODO(P1): quitar al abrir P1.
+      - dependency-name: "@ngx-translate/*"
+        update-types: ["version-update:semver-major"]
+      # P1: Vitest 5 y jsdom 30+ acompañan a Angular 22 / no están validados en 21.
+      # TODO(P1): quitar al abrir P1.
+      - dependency-name: "vitest"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "jsdom"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: "docker"
     directory: "/AppGestion"
