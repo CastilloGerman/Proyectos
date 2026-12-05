@@ -262,22 +262,24 @@ import { EnviarFacturaComponent } from '../enviar-factura/enviar-factura.compone
                   </button>
                 </div>
               </div>
-              <div class="payment-link-section">
-                <h3>{{ 'factForm.stripeTitle' | translate }}</h3>
-                <p class="hint-cobros">{{ 'factForm.stripeHint' | translate }}</p>
-                @if (paymentLinkUrl) {
-                  <div class="link-row">
-                    <code class="payment-url">{{ paymentLinkUrl }}</code>
-                    <button type="button" mat-stroked-button (click)="copyPaymentLink()">
-                      <mat-icon>content_copy</mat-icon>
-                      {{ 'factForm.copyLink' | translate }}
-                    </button>
-                  </div>
-                }
-                <button type="button" mat-raised-button color="accent" (click)="createPaymentLink()" [disabled]="paymentLinkLoading">
-                  {{ paymentLinkLoading ? ('factForm.generating' | translate) : (paymentLinkUrl ? ('factForm.renewLink' | translate) : ('factForm.genLink' | translate)) }}
-                </button>
-              </div>
+              @if (paymentLinkEnabled) {
+                <div class="payment-link-section">
+                  <h3>{{ 'factForm.stripeTitle' | translate }}</h3>
+                  <p class="hint-cobros">{{ 'factForm.stripeHint' | translate }}</p>
+                  @if (paymentLinkUrl) {
+                    <div class="link-row">
+                      <code class="payment-url">{{ paymentLinkUrl }}</code>
+                      <button type="button" mat-stroked-button (click)="copyPaymentLink()">
+                        <mat-icon>content_copy</mat-icon>
+                        {{ 'factForm.copyLink' | translate }}
+                      </button>
+                    </div>
+                  }
+                  <button type="button" mat-raised-button color="accent" (click)="createPaymentLink()" [disabled]="paymentLinkLoading">
+                    {{ paymentLinkLoading ? ('factForm.generating' | translate) : (paymentLinkUrl ? ('factForm.renewLink' | translate) : ('factForm.genLink' | translate)) }}
+                  </button>
+                </div>
+              }
             }
 
             <div class="actions">
@@ -477,6 +479,8 @@ export class FacturaFormComponent implements OnInit {
   avisosDescuento: string[] = [];
   cobros: FacturaCobro[] = [];
   paymentLinkUrl: string | null = null;
+  /** Lo decide el servidor en cada factura; sin el dato, la sección queda oculta. */
+  paymentLinkEnabled = false;
   private facturaTotalSnapshot = 0;
   private montoCobradoSnapshot = 0;
   cobroSaving = false;
@@ -743,7 +747,8 @@ export class FacturaFormComponent implements OnInit {
 
   private applyFacturaCobrosSnapshot(f: Factura): void {
     this.cobros = f.cobros ?? [];
-    this.paymentLinkUrl = f.paymentLinkUrl ?? null;
+    this.paymentLinkEnabled = f.paymentLinkEnabled === true;
+    this.paymentLinkUrl = this.paymentLinkEnabled ? (f.paymentLinkUrl ?? null) : null;
     this.facturaTotalSnapshot = f.total ?? 0;
     this.montoCobradoSnapshot = f.montoCobrado ?? 0;
   }

@@ -208,6 +208,11 @@ app:
     log-email-links: ${APP_DEV_LOG_EMAIL_LINKS:false}
     # Opcional: solo estos emails (coma). Vacío = cualquier usuario autenticado si la función está activa.
     grant-premium-email-allowlist: ${APP_DEV_GRANT_PREMIUM_EMAIL_ALLOWLIST:}
+  facturas:
+    # Enlace de pago de facturas (Stripe Checkout en la cuenta de la app). La app no cobra en nombre de los
+    # autónomos: desactivado por defecto. Apagado, POST /facturas/{id}/payment-link responde 410 y no se muestran
+    # enlaces ya guardados (se conservan en BD).
+    payment-link-enabled: ${APP_FACTURAS_PAYMENT_LINK_ENABLED:false}
   audit:
     access:
       # Último octeto IPv4 a 0 (o equivalente IPv6); recomendado en UE.

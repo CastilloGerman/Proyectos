@@ -5,6 +5,7 @@ import com.appgestion.api.repository.ProcessedStripeEventRepository;
 import com.appgestion.api.service.stripe.StripeSubscriptionFetcher;
 import com.appgestion.api.service.stripe.StripeWebhookEventParser;
 import com.appgestion.api.service.stripe.StripeWebhookProcessingResult;
+import com.appgestion.api.util.LogSanitizer;
 import com.stripe.exception.SignatureVerificationException;
 import com.stripe.exception.StripeException;
 import com.stripe.model.Event;
@@ -24,6 +25,7 @@ public class DefaultStripeWebhookService implements StripeWebhookService {
     private static final Logger log = LoggerFactory.getLogger(DefaultStripeWebhookService.class);
 
     private static final String METADATA_USUARIO_ID = "usuario_id";
+    private static final String METADATA_FACTURA_ID = "factura_id";
 
     private static final String EVENT_CHECKOUT_SESSION_COMPLETED = "checkout.session.completed";
     private static final String EVENT_CUSTOMER_SUBSCRIPTION_CREATED = "customer.subscription.created";
@@ -85,7 +87,7 @@ public class DefaultStripeWebhookService implements StripeWebhookService {
 
         StripeObject dataObject = event.getDataObjectDeserializer().getObject().orElse(null);
         if (dataObject != null) {
-            dispatch(event.getType(), dataObject);
+            dispatch(event.getId(), event.getType(), dataObject);
         } else {
             log.warn("Stripe webhook {} ({}): objeto no deserializable (version de API distinta?); se marca como procesado sin efecto",
                     event.getId(), event.getType());
@@ -94,9 +96,9 @@ public class DefaultStripeWebhookService implements StripeWebhookService {
         return StripeWebhookProcessingResult.ok();
     }
 
-    private void dispatch(String type, StripeObject dataObject) {
+    private void dispatch(String eventId, String type, StripeObject dataObject) {
         switch (type) {
-            case EVENT_CHECKOUT_SESSION_COMPLETED -> handleCheckoutSessionCompleted((Session) dataObject);
+            case EVENT_CHECKOUT_SESSION_COMPLETED -> handleCheckoutSessionCompleted(eventId, (Session) dataObject);
             case EVENT_CUSTOMER_SUBSCRIPTION_CREATED, EVENT_CUSTOMER_SUBSCRIPTION_UPDATED ->
                     handleSubscriptionUpsert((Subscription) dataObject);
             case EVENT_CUSTOMER_SUBSCRIPTION_DELETED -> handleSubscriptionDeleted((Subscription) dataObject);
@@ -107,9 +109,15 @@ public class DefaultStripeWebhookService implements StripeWebhookService {
         }
     }
 
-    private void handleCheckoutSessionCompleted(Session session) {
+    private void handleCheckoutSessionCompleted(String eventId, Session session) {
         String usuarioIdStr = session.getMetadata() != null ? session.getMetadata().get(METADATA_USUARIO_ID) : null;
         if (usuarioIdStr == null) {
+            String facturaId = session.getMetadata() != null ? session.getMetadata().get(METADATA_FACTURA_ID) : null;
+            if (facturaId != null) {
+                // Enlace de pago de factura (función desactivada): el cobro entró en la cuenta de la app.
+                log.warn("checkout.session.completed de enlace de pago de factura (sin efecto): evento={} sesion={} factura_id={} importe_centimos={}",
+                        eventId, session.getId(), LogSanitizer.clean(facturaId), session.getAmountTotal());
+            }
             return;
         }
 

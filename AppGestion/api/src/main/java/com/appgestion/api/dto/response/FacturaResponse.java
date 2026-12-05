@@ -26,7 +26,10 @@ public record FacturaResponse(
         Double montoCobrado,
         String notas,
         List<FacturaItemResponse> items,
+        /** Null si la función de enlace de pago está desactivada, aunque haya un enlace guardado. */
         String paymentLinkUrl,
+        /** Refleja {@code app.facturas.payment-link-enabled}; el formulario oculta la sección si es false. */
+        boolean paymentLinkEnabled,
         String tipoFactura,
         Long facturaAnticipoId,
         String numeroFacturaAnticipo,

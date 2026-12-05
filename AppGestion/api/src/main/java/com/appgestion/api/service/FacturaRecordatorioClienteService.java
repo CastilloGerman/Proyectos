@@ -1,5 +1,6 @@
 package com.appgestion.api.service;
 
+import com.appgestion.api.config.AppFacturasProperties;
 import com.appgestion.api.constant.FacturaEstadoPago;
 import com.appgestion.api.domain.entity.Empresa;
 import com.appgestion.api.domain.entity.Factura;
@@ -40,16 +41,19 @@ public class FacturaRecordatorioClienteService {
     private final EmpresaRepository empresaRepository;
     private final EmailService emailService;
     private final FacturaPdfService facturaPdfService;
+    private final AppFacturasProperties appFacturasProperties;
 
     public FacturaRecordatorioClienteService(
             FacturaRepository facturaRepository,
             EmpresaRepository empresaRepository,
             EmailService emailService,
-            FacturaPdfService facturaPdfService) {
+            FacturaPdfService facturaPdfService,
+            AppFacturasProperties appFacturasProperties) {
         this.facturaRepository = facturaRepository;
         this.empresaRepository = empresaRepository;
         this.emailService = emailService;
         this.facturaPdfService = facturaPdfService;
+        this.appFacturasProperties = appFacturasProperties;
     }
 
     @Transactional
@@ -236,7 +240,7 @@ public class FacturaRecordatorioClienteService {
                 cuerpo.append("<p>La factura <strong>vence hoy</strong>.</p>");
             }
         }
-        if (StringUtils.hasText(f.getPaymentLinkUrl())) {
+        if (appFacturasProperties.isPaymentLinkEnabled() && StringUtils.hasText(f.getPaymentLinkUrl())) {
             cuerpo.append("<p>Puede utilizar el siguiente enlace para realizar el pago: ")
                     .append("<a href=\"").append(f.getPaymentLinkUrl()).append("\">Pagar</a></p>");
         }

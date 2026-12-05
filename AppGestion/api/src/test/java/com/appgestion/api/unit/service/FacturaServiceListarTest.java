@@ -1,5 +1,6 @@
 package com.appgestion.api.unit.service;
 
+import com.appgestion.api.config.AppFacturasProperties;
 import com.appgestion.api.domain.entity.Cliente;
 import com.appgestion.api.domain.entity.Factura;
 import com.appgestion.api.domain.entity.FacturaItem;
@@ -52,7 +53,7 @@ class FacturaServiceListarTest {
                 org.mockito.Mockito.mock(FacturaPdfService.class),
                 org.mockito.Mockito.mock(FacturaNumeroService.class),
                 org.mockito.Mockito.mock(FacturaCobroRepository.class),
-                new FacturaResponseMapper(),
+                new FacturaResponseMapper(new AppFacturasProperties()),
                 org.mockito.Mockito.mock(FacturaEmailService.class),
                 org.mockito.Mockito.mock(FacturaCobroService.class),
                 org.mockito.Mockito.mock(FacturaPaymentLinkService.class),

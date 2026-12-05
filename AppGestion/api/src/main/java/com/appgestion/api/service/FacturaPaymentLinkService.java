@@ -1,5 +1,6 @@
 package com.appgestion.api.service;
 
+import com.appgestion.api.config.AppFacturasProperties;
 import com.appgestion.api.domain.entity.Factura;
 import com.appgestion.api.dto.response.FacturaResponse;
 import com.appgestion.api.repository.FacturaCobroRepository;
@@ -21,19 +22,25 @@ public class FacturaPaymentLinkService {
     private final FacturaCobroRepository facturaCobroRepository;
     private final StripeService stripeService;
     private final FacturaResponseMapper facturaResponseMapper;
+    private final AppFacturasProperties appFacturasProperties;
 
     public FacturaPaymentLinkService(FacturaRepository facturaRepository,
                                      FacturaCobroRepository facturaCobroRepository,
                                      StripeService stripeService,
-                                     FacturaResponseMapper facturaResponseMapper) {
+                                     FacturaResponseMapper facturaResponseMapper,
+                                     AppFacturasProperties appFacturasProperties) {
         this.facturaRepository = facturaRepository;
         this.facturaCobroRepository = facturaCobroRepository;
         this.stripeService = stripeService;
         this.facturaResponseMapper = facturaResponseMapper;
+        this.appFacturasProperties = appFacturasProperties;
     }
 
     @Transactional
     public FacturaResponse generarPaymentLink(Long facturaId, Long usuarioId) {
+        if (!appFacturasProperties.isPaymentLinkEnabled()) {
+            throw new ResponseStatusException(HttpStatus.GONE, "El enlace de pago de facturas no está disponible.");
+        }
         Factura factura = facturaRepository.findByIdAndUsuarioId(facturaId, usuarioId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Factura no encontrada"));
         if (Boolean.TRUE.equals(factura.getAnulada())) {
