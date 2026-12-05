@@ -31,27 +31,11 @@ class DesgloseIvaRepercutidoTest {
                 new LineaEntrada(new BigDecimal("0.03"), 21),
                 new LineaEntrada(new BigDecimal("0.03"), 21)
         );
-        CalculoFactura.Resultado factura = CalculoFactura.calcular(entradas, true, null);
+        CalculoFactura.Resultado factura = CalculoFactura.calcular(entradas, true);
         Desglose desglose = DesgloseIvaRepercutido.calcular(lineasDe(factura), factura.iva());
 
         assertThat(desglose.ajusteRedondeo().signum()).isNegative();
         assertThat(desglose.ajusteRedondeo()).isEqualByComparingTo("-0.01");
-        assertCuadra(desglose, factura.iva());
-    }
-
-    @Test
-    void anticipoNoEntraEnElDesglose() {
-        CalculoFactura.Resultado factura = CalculoFactura.calcular(
-                List.of(new LineaEntrada(new BigDecimal("100.00"), 21)),
-                true,
-                new BigDecimal("30.00")
-        );
-        Desglose desglose = DesgloseIvaRepercutido.calcular(lineasDe(factura), factura.iva());
-
-        assertThat(factura.total()).isEqualByComparingTo("91.00");
-        assertThat(desglose.ajusteRedondeo()).isEqualByComparingTo("0.00");
-        assertThat(desglose.filas()).singleElement().satisfies(fila ->
-                assertThat(fila.cuota()).isEqualByComparingTo("21.00"));
         assertCuadra(desglose, factura.iva());
     }
 
@@ -60,7 +44,7 @@ class DesgloseIvaRepercutidoTest {
         for (int i = 0; i < 10; i++) {
             lineas.add(new LineaEntrada(new BigDecimal("10.01"), 21));
         }
-        return CalculoFactura.calcular(lineas, true, null);
+        return CalculoFactura.calcular(lineas, true);
     }
 
     private static List<Linea> lineasDe(CalculoFactura.Resultado factura) {

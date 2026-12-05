@@ -2,12 +2,14 @@ package com.appgestion.api.integration.pdf;
 
 import com.appgestion.api.AppGestionApiApplication;
 import com.appgestion.api.constant.PresupuestoEstado;
+import com.appgestion.api.domain.entity.Factura;
 import com.appgestion.api.integration.facturacion.FacturaIntegrationTestSupport;
 import com.appgestion.api.integration.facturacion.FacturacionAuth;
 import com.appgestion.api.integration.presupuesto.PresupuestoIntegrationAuth;
 import com.appgestion.api.integration.presupuesto.PresupuestoIntegrationTestSupport;
 import com.appgestion.api.repository.ClienteRepository;
 import com.appgestion.api.repository.EmpresaRepository;
+import com.appgestion.api.repository.FacturaRepository;
 import com.appgestion.api.repository.OrganizationRepository;
 import com.appgestion.api.repository.UsuarioRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -28,6 +30,7 @@ import org.springframework.web.context.WebApplicationContext;
 
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.util.regex.Pattern;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
@@ -53,6 +56,8 @@ class PdfFacturaContenidoTest {
     private ClienteRepository clienteRepository;
     @Autowired
     private EmpresaRepository empresaRepository;
+    @Autowired
+    private FacturaRepository facturaRepository;
     @Autowired
     private ObjectMapper objectMapper;
 
@@ -204,7 +209,42 @@ class PdfFacturaContenidoTest {
     }
 
     @Test
-    void pdfFacturaFinalConAnticipo_contieneLineaDescuentoAnticipo() throws Exception {
+    void pdfFacturaFinalConAnticipo_totalEsBaseMasIva_yAnticipoSoloInformativo() throws Exception {
+        FacturaFinal ff = crearFacturaFinalConAnticipo300();
+
+        String text = descargarTextoFacturaPdfConAuthPresupuestos(ff.id());
+
+        assertThat(text).doesNotContain("(-) Anticipo facturado");
+        assertThat(text).doesNotContain("Total a pagar");
+        assertThat(text).containsPattern("TOTAL \\(EUR\\):\\s?910[.,]00 €");
+        assertThat(text).containsPattern("Anticipo de 300[.,]00 € \\(IVA incluido\\) ya facturado mediante "
+                + Pattern.quote(ff.referenciaAnticipo()));
+        assertThat(text).contains("Esta factura incluye solo el importe restante.");
+    }
+
+    /** Factura final emitida antes de la corrección (total guardado = base + IVA − anticipo): el PDF no cambia. */
+    @Test
+    void pdfFacturaFinalAntigua_conservaElDescuentoDelAnticipoYElTotalGuardado() throws Exception {
+        FacturaFinal ff = crearFacturaFinalConAnticipo300();
+        Factura guardada = facturaRepository.findById(ff.id()).orElseThrow();
+        guardada.setCalculoVersion(Factura.CALCULO_VERSION_ANTIGUA);
+        guardada.setTotal(610.0);
+        facturaRepository.saveAndFlush(guardada);
+
+        String text = descargarTextoFacturaPdfConAuthPresupuestos(ff.id());
+
+        assertThat(text).containsPattern("Subtotal \\(remanente\\):\\s?910[.,]00 €");
+        assertThat(text).containsPattern("\\(-\\) Anticipo facturado " + Pattern.quote(ff.referenciaAnticipo())
+                + ":\\s?- 300[.,]00 €");
+        assertThat(text).containsPattern("Total a pagar:\\s?610[.,]00 €");
+        assertThat(text).contains("Anticipo facturado mediante " + ff.referenciaAnticipo());
+        assertThat(text).doesNotContain("Esta factura incluye solo el importe restante.");
+    }
+
+    private record FacturaFinal(long id, String referenciaAnticipo) {
+    }
+
+    private FacturaFinal crearFacturaFinalConAnticipo300() throws Exception {
         String presBody = PresupuestoIntegrationTestSupport.presupuestoJson(
                 presScenario.clienteCompletoId(), PresupuestoEstado.ACEPTADO, 1000.0, 1.0);
         String presJson = mockMvc.perform(post("/presupuestos")
@@ -239,13 +279,7 @@ class PdfFacturaContenidoTest {
                 .andReturn()
                 .getResponse()
                 .getContentAsString();
-        long facturaFinalId = objectMapper.readTree(ffJson).get("id").asLong();
-
-        String text = descargarTextoFacturaPdfConAuthPresupuestos(facturaFinalId);
-
-        assertThat(text).contains("(-) Anticipo facturado");
-        assertThat(text).contains(referenciaAnticipo);
-        assertThat(text).contains("-");
+        return new FacturaFinal(objectMapper.readTree(ffJson).get("id").asLong(), referenciaAnticipo);
     }
 
     private long crearFacturaBasica(long clienteId, LocalDate fechaExpedicion) throws Exception {

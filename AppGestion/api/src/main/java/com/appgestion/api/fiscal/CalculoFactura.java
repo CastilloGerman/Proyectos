@@ -40,11 +40,7 @@ public final class CalculoFactura {
     private CalculoFactura() {
     }
 
-    /**
-     * @param anticipoDescontado importe a restar del total a pagar. No modifica base ni IVA.
-     *                           Null si la factura no descuenta un anticipo.
-     */
-    public static Resultado calcular(List<LineaEntrada> lineas, boolean ivaHabilitado, BigDecimal anticipoDescontado) {
+    public static Resultado calcular(List<LineaEntrada> lineas, boolean ivaHabilitado) {
         List<LineaEntrada> safe = lineas == null ? List.of() : lineas;
         int n = safe.size();
         int[] tipos = new int[n];
@@ -91,10 +87,7 @@ public final class CalculoFactura {
         }
         iva = iva.setScale(SCALE, ROUNDING);
 
-        BigDecimal bruto = subtotal.add(iva).setScale(SCALE, ROUNDING);
-        BigDecimal total = anticipoDescontado == null
-                ? bruto
-                : bruto.subtract(money(anticipoDescontado)).setScale(SCALE, ROUNDING);
+        BigDecimal total = subtotal.add(iva).setScale(SCALE, ROUNDING);
 
         List<Integer> tiposOut = new ArrayList<>(n);
         List<BigDecimal> cuotasOut = new ArrayList<>(n);

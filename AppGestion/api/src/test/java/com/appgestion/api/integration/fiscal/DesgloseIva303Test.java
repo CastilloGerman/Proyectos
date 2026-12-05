@@ -99,7 +99,7 @@ class DesgloseIva303Test {
     }
 
     @Test
-    void anticipo_elDescuentoNoRestaElIvaYElDesgloseCuadraEnAmbosCriterios() throws Exception {
+    void anticipo_laFacturaFinalNoVuelveARestarloYElDesgloseCuadraEnAmbosCriterios() throws Exception {
         String presBody = PresupuestoIntegrationTestSupport.presupuestoJson(
                 presupuestos.clienteCompletoId(), PresupuestoEstado.ACEPTADO, 1000.0, 1.0);
         String presJson = mockMvc.perform(post("/presupuestos")
@@ -129,7 +129,7 @@ class DesgloseIva303Test {
         JsonNode facturaFinal = objectMapper.readTree(finalJson);
         BigDecimal ivaFinal = money(facturaFinal, "iva");
         BigDecimal bruto = money(facturaFinal, "subtotal").add(ivaFinal);
-        assertThat(money(facturaFinal, "total")).isLessThan(bruto);
+        assertThat(money(facturaFinal, "total")).isEqualByComparingTo(bruto);
 
         int trimestreFinal = (LocalDate.now().getMonthValue() - 1) / 3 + 1;
         int anioFinal = LocalDate.now().getYear();
@@ -155,6 +155,80 @@ class DesgloseIva303Test {
         assertCuadra(finalDevengo);
         assertCuadra(finalSoloPagadas);
         assertCuadra(finalCaja);
+    }
+
+    /**
+     * 303 y 347 leen base e IVA guardados, no el total. Anticipo y final aportan cada uno los suyos,
+     * igual antes y después de dejar de restar el anticipo en el total: esa resta no entraba en estos modelos.
+     * Presupuesto 4.000 + IVA 840, anticipo 1.210 (base 1.000, IVA 210), final remanente base 3.000 e IVA 630.
+     */
+    @Test
+    void anticipoYFinalEnElMismoAno_elIvaDelAnticipoEntraUnaVezEn303YEn347() throws Exception {
+        LocalDate hoy = LocalDate.now();
+        long clienteId = presupuestos.clienteCompletoId();
+        String presBody = PresupuestoIntegrationTestSupport.presupuestoJson(
+                clienteId, PresupuestoEstado.ACEPTADO, 4000.0, 1.0);
+        String presJson = mockMvc.perform(post("/presupuestos")
+                        .with(PresupuestoIntegrationAuth.asUsuarioPresupuestos(userDetailsService))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(presBody))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        long presId = objectMapper.readTree(presJson).get("id").asLong();
+
+        mockMvc.perform(post("/presupuestos/{id}/anticipo", presId)
+                        .with(PresupuestoIntegrationAuth.asUsuarioPresupuestos(userDetailsService))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"importeAnticipo\": 1210, \"fechaAnticipo\": \"%s\"}".formatted(hoy)))
+                .andExpect(status().isOk());
+
+        JsonNode anticipo = objectMapper.readTree(mockMvc.perform(post("/presupuestos/{id}/factura-anticipo", presId)
+                        .with(PresupuestoIntegrationAuth.asUsuarioPresupuestos(userDetailsService)))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString());
+        JsonNode facturaFinal = objectMapper.readTree(mockMvc.perform(post("/presupuestos/{id}/factura-final", presId)
+                        .with(PresupuestoIntegrationAuth.asUsuarioPresupuestos(userDetailsService)))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString());
+
+        BigDecimal baseAnticipo = money(anticipo, "subtotal");
+        BigDecimal ivaAnticipo = money(anticipo, "iva");
+        BigDecimal baseFinal = money(facturaFinal, "subtotal");
+        BigDecimal ivaFinal = money(facturaFinal, "iva");
+        assertThat(money(facturaFinal, "total")).isEqualByComparingTo(baseFinal.add(ivaFinal));
+        assertThat(baseAnticipo.add(baseFinal)).isEqualByComparingTo("4000.00");
+        assertThat(ivaAnticipo.add(ivaFinal)).isEqualByComparingTo("840.00");
+
+        int trimestre = (hoy.getMonthValue() - 1) / 3 + 1;
+        JsonNode devengo = modelo303Presupuestos(hoy.getYear(), trimestre, "DEVENGO", false);
+        JsonNode soloPagadas = modelo303Presupuestos(hoy.getYear(), trimestre, "DEVENGO", true);
+        JsonNode caja = modelo303Presupuestos(hoy.getYear(), trimestre, "CAJA", false);
+
+        assertThat(devengo.get("numeroFacturas").asLong()).isEqualTo(2);
+        assertThat(money(devengo, "baseImponibleTotal")).isEqualByComparingTo("4000.00");
+        assertThat(money(devengo, "ivaRepercutido")).isEqualByComparingTo("840.00");
+        assertThat(money(devengo, "ivaRepercutido"))
+                .isNotEqualByComparingTo(ivaAnticipo.add(ivaAnticipo).add(ivaFinal));
+        assertCuadra(devengo);
+
+        assertThat(money(soloPagadas, "baseImponibleTotal")).isEqualByComparingTo(baseAnticipo);
+        assertThat(money(soloPagadas, "ivaRepercutido")).isEqualByComparingTo(ivaAnticipo);
+        assertThat(money(caja, "baseImponibleTotal")).isEqualByComparingTo(baseAnticipo);
+        assertThat(money(caja, "ivaRepercutido")).isEqualByComparingTo(ivaAnticipo);
+
+        String modelo347 = mockMvc.perform(get("/fiscal/modelo347")
+                        .param("year", String.valueOf(hoy.getYear()))
+                        .with(PresupuestoIntegrationAuth.asUsuarioPresupuestos(userDetailsService)))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        JsonNode cliente347 = null;
+        for (JsonNode cliente : objectMapper.readTree(modelo347).get("clientes")) {
+            if (cliente.get("clienteId").asLong() == clienteId) {
+                cliente347 = cliente;
+            }
+        }
+        assertThat(cliente347).isNotNull();
+        assertThat(money(cliente347, "baseImponibleAnual")).isEqualByComparingTo("4000.00");
     }
 
     private JsonNode crearFactura(long clienteId, LocalDate fecha, String precio, int tipo) throws Exception {

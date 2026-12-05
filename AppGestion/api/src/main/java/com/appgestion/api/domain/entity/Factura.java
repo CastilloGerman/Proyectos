@@ -118,6 +118,17 @@ public class Factura {
     @Column(name = "importe_anticipo_descontado", precision = 10, scale = 2)
     private BigDecimal importeAnticipoDescontado;
 
+    /**
+     * 1 = factura final ya emitida con la fórmula antigua (total = base + IVA − anticipo).
+     * 2 = fórmula actual (total = base + IVA). La migración V49 marca las existentes;
+     * las nuevas se guardan como 2. El cálculo no vuelve a adivinarlo por los importes.
+     */
+    public static final int CALCULO_VERSION_ANTIGUA = 1;
+    public static final int CALCULO_VERSION_ACTUAL = 2;
+
+    @Column(name = "calculo_version", nullable = false)
+    private int calculoVersion = CALCULO_VERSION_ACTUAL;
+
     @Column(length = 1000)
     private String notas;
 
@@ -227,4 +238,7 @@ public class Factura {
 
     public BigDecimal getImporteAnticipoDescontado() { return importeAnticipoDescontado; }
     public void setImporteAnticipoDescontado(BigDecimal importeAnticipoDescontado) { this.importeAnticipoDescontado = importeAnticipoDescontado; }
+
+    public int getCalculoVersion() { return calculoVersion; }
+    public void setCalculoVersion(int calculoVersion) { this.calculoVersion = calculoVersion; }
 }

@@ -3,9 +3,11 @@ package com.appgestion.api.integration.presupuesto;
 import com.appgestion.api.AppGestionApiApplication;
 import com.appgestion.api.constant.FacturaEstadoPago;
 import com.appgestion.api.constant.PresupuestoEstado;
+import com.appgestion.api.domain.entity.Factura;
 import com.appgestion.api.domain.enums.TipoFactura;
 import com.appgestion.api.repository.ClienteRepository;
 import com.appgestion.api.repository.EmpresaRepository;
+import com.appgestion.api.repository.FacturaRepository;
 import com.appgestion.api.repository.OrganizationRepository;
 import com.appgestion.api.repository.UsuarioRepository;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -56,6 +58,8 @@ class AnticipoFlujoCompletoTest {
     private ClienteRepository clienteRepository;
     @Autowired
     private EmpresaRepository empresaRepository;
+    @Autowired
+    private FacturaRepository facturaRepository;
     @Autowired
     private ObjectMapper objectMapper;
 
@@ -134,8 +138,11 @@ class AnticipoFlujoCompletoTest {
         double totalFinal = root.get("total").asDouble();
         double ivaFinal = root.get("iva").asDouble();
 
-        // Remanente bruto = total presupuesto − anticipo; total de la factura final = remanente − anticipo ya cobrado (pendiente de pago).
-        assertThat(totalFinal + 300.0).isCloseTo(totalPres - 300.0, Offset.offset(0.02));
+        // La factura final ya lleva solo el remanente: su total es total presupuesto − anticipo (1210 − 300 = 910).
+        assertThat(totalFinal).isCloseTo(totalPres - 300.0, Offset.offset(0.02));
+        assertThat(totalFinal).isCloseTo(910.0, Offset.offset(0.001));
+        assertThat(totalFinal).isCloseTo(root.get("subtotal").asDouble() + ivaFinal, Offset.offset(0.001));
+        assertThat(root.get("importeAnticipoDescontado").asDouble()).isCloseTo(300.0, Offset.offset(0.001));
 
         LocalDate hoy = LocalDate.now();
         int year = hoy.getYear();
@@ -193,32 +200,7 @@ class AnticipoFlujoCompletoTest {
         assertThat(precio.setScale(4, RoundingMode.HALF_UP))
                 .isNotEqualByComparingTo(precio.setScale(2, RoundingMode.HALF_UP));
 
-        ObjectNode body = objectMapper.createObjectNode();
-        body.put("clienteId", factura.get("clienteId").asLong());
-        body.put("presupuestoId", factura.get("presupuestoId").asLong());
-        body.put("numeroFactura", factura.get("numeroFactura").asText());
-        body.put("fechaExpedicion", factura.get("fechaExpedicion").asText());
-        body.put("metodoPago", factura.path("metodoPago").asText("Transferencia"));
-        body.put("estadoPago", factura.path("estadoPago").asText("No Pagada"));
-        body.put("notas", "Nota sin tocar el anticipo");
-        body.put("ivaHabilitado", true);
-        ArrayNode items = body.putArray("items");
-        ObjectNode item = items.addObject();
-        item.put("id", linea.get("id").asLong());
-        item.put("tareaManual", linea.path("descripcion").asText());
-        item.put("cantidad", linea.get("cantidad").decimalValue());
-        item.put("precioUnitario", precio);
-        item.put("aplicaIva", true);
-        item.put("tipoIva", linea.path("tipoIva").asInt(21));
-
-        JsonNode actualizado = objectMapper.readTree(mockMvc.perform(put("/facturas/{id}", factura.get("id").asLong())
-                        .with(PresupuestoIntegrationAuth.asUsuarioPresupuestos(userDetailsService))
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(body)))
-                .andExpect(status().isOk())
-                .andReturn()
-                .getResponse()
-                .getContentAsString());
+        JsonNode actualizado = editarSoloNotas(factura, "Nota sin tocar el anticipo");
 
         assertThat(actualizado.get("notas").asText()).isEqualTo("Nota sin tocar el anticipo");
         assertThat(actualizado.get("items").get(0).get("subtotal").decimalValue())
@@ -226,5 +208,143 @@ class AnticipoFlujoCompletoTest {
         assertThat(actualizado.get("subtotal").decimalValue()).isEqualByComparingTo(factura.get("subtotal").decimalValue());
         assertThat(actualizado.get("iva").decimalValue()).isEqualByComparingTo(factura.get("iva").decimalValue());
         assertThat(actualizado.get("total").decimalValue()).isEqualByComparingTo(factura.get("total").decimalValue());
+    }
+
+    /**
+     * Las facturas finales emitidas antes de la corrección guardaron total = base + IVA − anticipo.
+     * Editarlas no debe cambiar ese total ya emitido.
+     */
+    @Test
+    void editarFacturaFinalAntigua_conservaElTotalEmitido() throws Exception {
+        String presJson = mockMvc.perform(post("/presupuestos")
+                        .with(PresupuestoIntegrationAuth.asUsuarioPresupuestos(userDetailsService))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(PresupuestoIntegrationTestSupport.presupuestoJson(
+                                scenario.clienteCompletoId(), PresupuestoEstado.ACEPTADO, 1000.0, 1.0)))
+                .andExpect(status().isCreated())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+        long presId = objectMapper.readTree(presJson).get("id").asLong();
+        mockMvc.perform(post("/presupuestos/{id}/anticipo", presId)
+                        .with(PresupuestoIntegrationAuth.asUsuarioPresupuestos(userDetailsService))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"importeAnticipo\": 300, \"fechaAnticipo\": \"%s\"}".formatted(LocalDate.now())))
+                .andExpect(status().isOk());
+        JsonNode factura = objectMapper.readTree(mockMvc.perform(post("/presupuestos/{id}/factura-final", presId)
+                        .with(PresupuestoIntegrationAuth.asUsuarioPresupuestos(userDetailsService)))
+                .andExpect(status().isCreated())
+                .andReturn()
+                .getResponse()
+                .getContentAsString());
+
+        Factura guardada = facturaRepository.findById(factura.get("id").asLong()).orElseThrow();
+        guardada.setCalculoVersion(Factura.CALCULO_VERSION_ANTIGUA);
+        guardada.setTotal(BigDecimal.valueOf(guardada.getSubtotal())
+                .add(BigDecimal.valueOf(guardada.getIva()))
+                .subtract(new BigDecimal("300.00"))
+                .doubleValue());
+        facturaRepository.saveAndFlush(guardada);
+
+        JsonNode actualizado = editarSoloNotas(factura, "Nota en factura antigua");
+
+        assertThat(actualizado.get("subtotal").decimalValue()).isEqualByComparingTo("752.07");
+        assertThat(actualizado.get("iva").decimalValue()).isEqualByComparingTo("157.93");
+        assertThat(actualizado.get("total").decimalValue()).isEqualByComparingTo("610.00");
+    }
+
+    /**
+     * La marca de versión se conserva aunque el total guardado ya no encaje en la fórmula
+     * (por ejemplo, porque alguien lo editó). Al cambiar una línea se sigue restando el anticipo.
+     */
+    @Test
+    void editarLineaDeFacturaFinalAntigua_sigueRestandoElAnticipo() throws Exception {
+        JsonNode factura = emitirFinalDeMilConAnticipo300();
+        Factura guardada = facturaRepository.findById(factura.get("id").asLong()).orElseThrow();
+        guardada.setCalculoVersion(Factura.CALCULO_VERSION_ANTIGUA);
+        guardada.setTotal(700.0);
+        facturaRepository.saveAndFlush(guardada);
+
+        JsonNode actualizado = editarPrecio(factura, "1000.00");
+
+        assertThat(actualizado.get("subtotal").decimalValue()).isEqualByComparingTo("1000.00");
+        assertThat(actualizado.get("iva").decimalValue()).isEqualByComparingTo("210.00");
+        assertThat(actualizado.get("total").decimalValue()).isEqualByComparingTo("910.00");
+    }
+
+    /** Sin la marca, un total que parece antiguo se recalcula como base + IVA. */
+    @Test
+    void editarFacturaFinalSinMarcaAntigua_noRestaElAnticipoAunqueElTotalEncaje() throws Exception {
+        JsonNode factura = emitirFinalDeMilConAnticipo300();
+        Factura guardada = facturaRepository.findById(factura.get("id").asLong()).orElseThrow();
+        guardada.setCalculoVersion(Factura.CALCULO_VERSION_ACTUAL);
+        guardada.setTotal(610.0);
+        facturaRepository.saveAndFlush(guardada);
+
+        JsonNode actualizado = editarSoloNotas(factura, "Sigue en la fórmula actual");
+
+        assertThat(actualizado.get("total").decimalValue()).isEqualByComparingTo("910.00");
+    }
+
+    private JsonNode emitirFinalDeMilConAnticipo300() throws Exception {
+        String presJson = mockMvc.perform(post("/presupuestos")
+                        .with(PresupuestoIntegrationAuth.asUsuarioPresupuestos(userDetailsService))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(PresupuestoIntegrationTestSupport.presupuestoJson(
+                                scenario.clienteCompletoId(), PresupuestoEstado.ACEPTADO, 1000.0, 1.0)))
+                .andExpect(status().isCreated())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+        long presId = objectMapper.readTree(presJson).get("id").asLong();
+        mockMvc.perform(post("/presupuestos/{id}/anticipo", presId)
+                        .with(PresupuestoIntegrationAuth.asUsuarioPresupuestos(userDetailsService))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"importeAnticipo\": 300, \"fechaAnticipo\": \"%s\"}".formatted(LocalDate.now())))
+                .andExpect(status().isOk());
+        return objectMapper.readTree(mockMvc.perform(post("/presupuestos/{id}/factura-final", presId)
+                        .with(PresupuestoIntegrationAuth.asUsuarioPresupuestos(userDetailsService)))
+                .andExpect(status().isCreated())
+                .andReturn()
+                .getResponse()
+                .getContentAsString());
+    }
+
+    private JsonNode editarPrecio(JsonNode factura, String precioUnitario) throws Exception {
+        return editar(factura, factura.path("notas").asText(""), new BigDecimal(precioUnitario));
+    }
+
+    private JsonNode editarSoloNotas(JsonNode factura, String notas) throws Exception {
+        return editar(factura, notas, factura.get("items").get(0).get("precioUnitario").decimalValue());
+    }
+
+    private JsonNode editar(JsonNode factura, String notas, BigDecimal precioUnitario) throws Exception {
+        JsonNode linea = factura.get("items").get(0);
+        ObjectNode body = objectMapper.createObjectNode();
+        body.put("clienteId", factura.get("clienteId").asLong());
+        body.put("presupuestoId", factura.get("presupuestoId").asLong());
+        body.put("numeroFactura", factura.get("numeroFactura").asText());
+        body.put("fechaExpedicion", factura.get("fechaExpedicion").asText());
+        body.put("metodoPago", factura.path("metodoPago").asText("Transferencia"));
+        body.put("estadoPago", factura.path("estadoPago").asText("No Pagada"));
+        body.put("notas", notas);
+        body.put("ivaHabilitado", true);
+        ArrayNode items = body.putArray("items");
+        ObjectNode item = items.addObject();
+        item.put("id", linea.get("id").asLong());
+        item.put("tareaManual", linea.path("descripcion").asText());
+        item.put("cantidad", linea.get("cantidad").decimalValue());
+        item.put("precioUnitario", precioUnitario);
+        item.put("aplicaIva", true);
+        item.put("tipoIva", linea.path("tipoIva").asInt(21));
+
+        return objectMapper.readTree(mockMvc.perform(put("/facturas/{id}", factura.get("id").asLong())
+                        .with(PresupuestoIntegrationAuth.asUsuarioPresupuestos(userDetailsService))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(body)))
+                .andExpect(status().isOk())
+                .andReturn()
+                .getResponse()
+                .getContentAsString());
     }
 }
