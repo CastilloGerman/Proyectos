@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SignaturePadComponent } from './signature-pad.component';
 
 describe('SignaturePadComponent', () => {
@@ -38,6 +38,11 @@ describe('SignaturePadComponent', () => {
     fixture = TestBed.createComponent(SignaturePadComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    TestBed.resetTestingModule();
   });
 
   function stroke(): void {

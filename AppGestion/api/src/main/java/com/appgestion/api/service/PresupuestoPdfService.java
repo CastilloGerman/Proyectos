@@ -4,8 +4,8 @@ import com.appgestion.api.constant.TaxConstants;
 import com.appgestion.api.domain.entity.Empresa;
 import com.appgestion.api.domain.entity.Presupuesto;
 import com.appgestion.api.domain.entity.PresupuestoItem;
-import com.lowagie.text.*;
-import com.lowagie.text.pdf.*;
+import org.openpdf.text.*;
+import org.openpdf.text.pdf.*;
 import org.springframework.stereotype.Service;
 
 import java.awt.Color;
@@ -44,7 +44,7 @@ public class PresupuestoPdfService {
     private byte[] generarPdfInterno(Presupuesto presupuesto, Long usuarioId, String notasPiePresupuestoOverride) {
         try (ByteArrayOutputStream baos = new ByteArrayOutputStream();
              Document document = new Document(PageSize.A4, 40, 40, 50, 50)) {
-            PdfWriter.getInstance(document, baos);
+            PdfWriterFactory.crear(document, baos);
             document.open();
             agregarContenido(document, presupuesto, usuarioId, notasPiePresupuestoOverride);
             document.close();

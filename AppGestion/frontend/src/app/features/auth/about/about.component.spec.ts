@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AboutComponent } from './about.component';
 
 class MockIntersectionObserver {
@@ -31,6 +31,11 @@ describe('AboutComponent', () => {
 
     fixture = TestBed.createComponent(AboutComponent);
     fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    TestBed.resetTestingModule();
   });
 
   it('renders the Spanish about copy instead of raw i18n keys', () => {
