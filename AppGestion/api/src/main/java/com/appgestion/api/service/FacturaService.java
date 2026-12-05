@@ -136,6 +136,7 @@ public class FacturaService {
         if (request.presupuestoId() != null) {
             presupuesto = presupuestoRepository.findByIdAndUsuarioId(request.presupuestoId(), usuario.getId())
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Presupuesto no encontrado"));
+            validarReglasNegocioPresupuestoParaFacturaNormal(presupuesto, request.presupuestoId(), usuario.getId());
             presupuesto.setEstado(PresupuestoEstado.ACEPTADO);
         }
 
@@ -186,10 +187,15 @@ public class FacturaService {
         Cliente cliente = clienteRepository.findByIdAndUsuarioId(request.clienteId(), usuarioId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado"));
 
+        Long presupuestoVinculadoId = factura.getPresupuesto() != null ? factura.getPresupuesto().getId() : null;
+
         Presupuesto presupuesto = null;
         if (request.presupuestoId() != null) {
             presupuesto = presupuestoRepository.findByIdAndUsuarioId(request.presupuestoId(), usuarioId)
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Presupuesto no encontrado"));
+            if (!request.presupuestoId().equals(presupuestoVinculadoId)) {
+                validarReglasNegocioPresupuestoParaFacturaNormal(presupuesto, request.presupuestoId(), usuarioId);
+            }
             presupuesto.setEstado(PresupuestoEstado.ACEPTADO);
         }
 
@@ -408,7 +414,7 @@ public class FacturaService {
     private void validarReglasNegocioPresupuestoParaFacturaNormal(Presupuesto presupuesto, Long presupuestoId, Long usuarioId) {
         if (Boolean.TRUE.equals(presupuesto.getTieneAnticipo())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "Este presupuesto usa anticipo fiscal. Genera la factura final con POST /presupuestos/{id}/factura-final.");
+                    "Este presupuesto tiene un anticipo; usa la factura final desde el presupuesto");
         }
         if (!facturaRepository.findVentasPrincipalesPorPresupuesto(
                 presupuestoId, usuarioId, TipoFactura.NORMAL, TipoFactura.FINAL_CON_ANTICIPO).isEmpty()) {
