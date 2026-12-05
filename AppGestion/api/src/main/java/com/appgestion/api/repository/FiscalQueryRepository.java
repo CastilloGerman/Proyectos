@@ -13,6 +13,11 @@ import java.util.List;
  */
 public interface FiscalQueryRepository extends Repository<Factura, Long> {
 
+    /**
+     * Modelo 303 por devengo. Lee {@code subtotal} e {@code iva}, nunca {@code total}.
+     * En una final con anticipo esos dos importes son solo el remanente; el IVA del anticipo
+     * está en la factura de anticipo. La corrección del total no cambia estas sumas.
+     */
     @Query(value = """
             SELECT CAST(COALESCE(SUM(f.subtotal), 0) AS numeric),
                    CAST(COALESCE(SUM(f.iva), 0) AS numeric),
@@ -30,6 +35,7 @@ public interface FiscalQueryRepository extends Repository<Factura, Long> {
             @Param("estadoPagada") String estadoPagada
     );
 
+    /** Igual que el devengo: suma {@code subtotal} e {@code iva}, no {@code total}. Solo facturas pagadas. */
     @Query(value = """
             SELECT CAST(COALESCE(SUM(f.subtotal), 0) AS numeric),
                    CAST(COALESCE(SUM(f.iva), 0) AS numeric),
@@ -51,6 +57,10 @@ public interface FiscalQueryRepository extends Repository<Factura, Long> {
             @Param("estadoPagada") String estadoPagada
     );
 
+    /**
+     * Modelo 347. Lee solo {@code subtotal} (base), nunca el IVA ni el {@code total}.
+     * Anticipo y final aportan cada uno su base, una vez.
+     */
     @Query(value = """
             SELECT c.id, c.nombre, c.dni, CAST(COALESCE(SUM(f.subtotal), 0) AS numeric)
             FROM facturas f

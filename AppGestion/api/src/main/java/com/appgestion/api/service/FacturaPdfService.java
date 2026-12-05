@@ -197,13 +197,7 @@ public class FacturaPdfService {
         document.add(totalesTable);
 
         if (factura.getTipoFactura() == TipoFactura.FINAL_CON_ANTICIPO && factura.getFacturaAnticipoReferencia() != null) {
-            Factura fa = factura.getFacturaAnticipoReferencia();
-            String fechaAnt = fa.getFechaExpedicion() != null ? fa.getFechaExpedicion().format(DATE_FORMAT) : "";
-            Paragraph pieAnt = new Paragraph(
-                    "Anticipo facturado mediante " + (fa.getNumeroFactura() != null ? fa.getNumeroFactura() : "")
-                            + (fechaAnt.isEmpty() ? "" : " con fecha " + fechaAnt) + ".",
-                    smallFont
-            );
+            Paragraph pieAnt = new Paragraph(textoAnticipoFacturado(factura), smallFont);
             pieAnt.setSpacingBefore(6);
             document.add(pieAnt);
         }
@@ -397,8 +391,7 @@ public class FacturaPdfService {
         Font boldFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 11, Color.DARK_GRAY);
         Font redFont = FontFactory.getFont(FontFactory.HELVETICA, 9, new Color(120, 53, 15));
 
-        if (factura.getTipoFactura() == TipoFactura.FINAL_CON_ANTICIPO
-                && factura.getImporteAnticipoDescontado() != null
+        if (FacturaFinalAnticipo.esFormulaAntigua(factura)
                 && factura.getFacturaAnticipoReferencia() != null) {
             double brutoRemanente = subtotal + iva;
             totalesTable.addCell(new Phrase("Subtotal (remanente):", cellFont));
@@ -417,6 +410,22 @@ public class FacturaPdfService {
         }
 
         return totalesTable;
+    }
+
+    private static String textoAnticipoFacturado(Factura factura) {
+        Factura fa = factura.getFacturaAnticipoReferencia();
+        String numero = fa.getNumeroFactura() != null ? fa.getNumeroFactura() : "";
+        String fechaAnt = fa.getFechaExpedicion() != null ? fa.getFechaExpedicion().format(DATE_FORMAT) : "";
+        String mediante = numero + (fechaAnt.isEmpty() ? "" : " con fecha " + fechaAnt);
+        if (FacturaFinalAnticipo.esFormulaAntigua(factura)) {
+            return "Anticipo facturado mediante " + mediante + ".";
+        }
+        Double importe = factura.getImporteAnticipoDescontado() != null
+                ? Double.valueOf(factura.getImporteAnticipoDescontado().doubleValue())
+                : fa.getTotal();
+        String importeTxt = importe != null ? String.format(" de %.2f € (IVA incluido)", importe) : "";
+        return "Anticipo" + importeTxt + " ya facturado mediante " + mediante
+                + ". Esta factura incluye solo el importe restante.";
     }
 
     private static String buildCpProvinciaPais(String cp, String provincia, String pais) {

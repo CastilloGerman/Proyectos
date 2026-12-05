@@ -17,8 +17,8 @@ class CalculoFacturaTest {
 
     @Test
     void facturaAl21_coincideConLaFormulaAnterior() {
-        Resultado nuevo = CalculoFactura.calcular(List.of(linea("100.00", 21)), true, null);
-        Resultado anterior = formulaAnterior(List.of(linea("100.00", 21)), true, null);
+        Resultado nuevo = CalculoFactura.calcular(List.of(linea("100.00", 21)), true);
+        Resultado anterior = formulaAnterior(List.of(linea("100.00", 21)), true);
 
         assertIguales(nuevo, anterior);
         assertThat(nuevo.iva()).isEqualByComparingTo("21.00");
@@ -27,8 +27,8 @@ class CalculoFacturaTest {
 
     @Test
     void facturaExenta_coincideConLaFormulaAnterior() {
-        Resultado nuevo = CalculoFactura.calcular(List.of(linea("80.00", 0)), true, null);
-        Resultado anterior = formulaAnterior(List.of(linea("80.00", 0)), true, null);
+        Resultado nuevo = CalculoFactura.calcular(List.of(linea("80.00", 0)), true);
+        Resultado anterior = formulaAnterior(List.of(linea("80.00", 0)), true);
 
         assertIguales(nuevo, anterior);
         assertThat(nuevo.iva()).isEqualByComparingTo("0.00");
@@ -38,8 +38,8 @@ class CalculoFacturaTest {
 
     @Test
     void ivaDesactivado_dejaCuotaCeroAunqueLaLineaPidiera21() {
-        Resultado nuevo = CalculoFactura.calcular(List.of(linea("100.00", 21)), false, null);
-        Resultado anterior = formulaAnterior(List.of(linea("100.00", 21)), false, null);
+        Resultado nuevo = CalculoFactura.calcular(List.of(linea("100.00", 21)), false);
+        Resultado anterior = formulaAnterior(List.of(linea("100.00", 21)), false);
 
         assertIguales(nuevo, anterior);
         assertThat(nuevo.tipos()).containsExactly(TipoIva.CERO);
@@ -50,8 +50,8 @@ class CalculoFacturaTest {
         List<LineaEntrada> lineas = List.of(linea("50.00", 21), linea("30.00", 0));
 
         assertIguales(
-                CalculoFactura.calcular(lineas, true, null),
-                formulaAnterior(lineas, true, null)
+                CalculoFactura.calcular(lineas, true),
+                formulaAnterior(lineas, true)
         );
     }
 
@@ -61,8 +61,8 @@ class CalculoFacturaTest {
         for (int i = 0; i < 10; i++) {
             lineas.add(linea("10.01", 21));
         }
-        Resultado nuevo = CalculoFactura.calcular(lineas, true, null);
-        Resultado anterior = formulaAnterior(lineas, true, null);
+        Resultado nuevo = CalculoFactura.calcular(lineas, true);
+        Resultado anterior = formulaAnterior(lineas, true);
 
         assertIguales(nuevo, anterior);
         assertThat(nuevo.subtotal()).isEqualByComparingTo("100.10");
@@ -73,20 +73,8 @@ class CalculoFacturaTest {
     }
 
     @Test
-    void anticipo_restaSoloDelTotal() {
-        List<LineaEntrada> lineas = List.of(linea("100.00", 21));
-        BigDecimal anticipo = new BigDecimal("30.00");
-        Resultado nuevo = CalculoFactura.calcular(lineas, true, anticipo);
-        Resultado anterior = formulaAnterior(lineas, true, anticipo);
-
-        assertIguales(nuevo, anterior);
-        assertThat(nuevo.iva()).isEqualByComparingTo("21.00");
-        assertThat(nuevo.total()).isEqualByComparingTo("91.00");
-    }
-
-    @Test
     void tipo10_redondeaElGrupoAparte() {
-        Resultado resultado = CalculoFactura.calcular(List.of(linea("100.00", 10)), true, null);
+        Resultado resultado = CalculoFactura.calcular(List.of(linea("100.00", 10)), true);
 
         assertThat(resultado.iva()).isEqualByComparingTo("10.00");
         assertThat(resultado.total()).isEqualByComparingTo("110.00");
@@ -96,7 +84,7 @@ class CalculoFacturaTest {
     @Test
     void tresLineasDe003_lasCuotasDeLineaSuperanLaCabecera() {
         List<LineaEntrada> lineas = List.of(linea("0.03", 21), linea("0.03", 21), linea("0.03", 21));
-        Resultado resultado = CalculoFactura.calcular(lineas, true, null);
+        Resultado resultado = CalculoFactura.calcular(lineas, true);
         BigDecimal sumaLineas = resultado.cuotas().stream().reduce(BigDecimal.ZERO, BigDecimal::add);
 
         assertThat(resultado.iva()).isEqualByComparingTo("0.02");
@@ -107,7 +95,7 @@ class CalculoFacturaTest {
      * Copia del cálculo anterior a agrupar por tipo: una sola cuota sobre la base
      * gravada al 21 % y reparto proporcional. Solo sirve para la regresión de un tipo.
      */
-    private static Resultado formulaAnterior(List<LineaEntrada> lineas, boolean ivaHabilitado, BigDecimal anticipo) {
+    private static Resultado formulaAnterior(List<LineaEntrada> lineas, boolean ivaHabilitado) {
         BigDecimal subtotal = BigDecimal.ZERO;
         BigDecimal baseIva = BigDecimal.ZERO;
         for (LineaEntrada linea : lineas) {
@@ -122,9 +110,6 @@ class CalculoFacturaTest {
                 ? baseIva.multiply(new BigDecimal("0.21")).setScale(2, RoundingMode.HALF_UP)
                 : BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
         BigDecimal total = subtotal.add(cuota).setScale(2, RoundingMode.HALF_UP);
-        if (anticipo != null) {
-            total = total.subtract(anticipo).setScale(2, RoundingMode.HALF_UP);
-        }
         List<Integer> tipos = new ArrayList<>();
         List<BigDecimal> cuotas = new ArrayList<>();
         for (LineaEntrada linea : lineas) {

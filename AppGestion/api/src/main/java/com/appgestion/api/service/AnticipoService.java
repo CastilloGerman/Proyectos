@@ -24,7 +24,8 @@ import java.util.Optional;
 
 /**
  * Flujo contable de anticipos: registro, factura de anticipo (IVA en trimestre del cobro)
- * y factura final con base/IVA remanentes y descuento del anticipo ya facturado.
+ * y factura final con base/IVA remanentes. Su total es base + IVA; el anticipo ya facturado
+ * queda como referencia informativa ({@code importeAnticipoDescontado}), sin restarse otra vez.
  */
 @Service
 public class AnticipoService {
@@ -192,6 +193,7 @@ public class AnticipoService {
         f.setCliente(cliente);
         f.setPresupuesto(p);
         f.setTipoFactura(TipoFactura.FINAL_CON_ANTICIPO);
+        f.setCalculoVersion(Factura.CALCULO_VERSION_ACTUAL);
         f.setFacturaAnticipoReferencia(fa);
         f.setImporteAnticipoDescontado(importeAnt);
         f.setFechaExpedicion(fechaExpFinal);
@@ -235,9 +237,6 @@ public class AnticipoService {
         BigDecimal baseTotal = BigDecimal.valueOf(Optional.ofNullable(p.getSubtotal()).orElse(0.0)).setScale(SCALE, ROUNDING);
         BigDecimal ivaTotal = BigDecimal.valueOf(Optional.ofNullable(p.getIva()).orElse(0.0)).setScale(SCALE, ROUNDING);
 
-        BigDecimal basePend;
-        BigDecimal ivaPend;
-        BigDecimal importePend;
         if (Boolean.TRUE.equals(p.getAnticipoFacturado())) {
             Optional<Factura> faOpt = facturaRepository.findByPresupuesto_IdAndUsuario_IdAndTipoFactura(
                     presupuestoId, usuarioId, TipoFactura.ANTICIPO);
@@ -246,14 +245,10 @@ public class AnticipoService {
                 baseAnt = BigDecimal.valueOf(Optional.ofNullable(fa.getSubtotal()).orElse(0.0)).setScale(SCALE, ROUNDING);
                 ivaAnt = BigDecimal.valueOf(Optional.ofNullable(fa.getIva()).orElse(0.0)).setScale(SCALE, ROUNDING);
             }
-            basePend = baseTotal.subtract(baseAnt).max(BigDecimal.ZERO).setScale(SCALE, ROUNDING);
-            ivaPend = ivaTotal.subtract(ivaAnt).max(BigDecimal.ZERO).setScale(SCALE, ROUNDING);
-            importePend = basePend.add(ivaPend).subtract(importeAnt).setScale(SCALE, ROUNDING);
-        } else {
-            basePend = baseTotal.subtract(baseAnt).max(BigDecimal.ZERO).setScale(SCALE, ROUNDING);
-            ivaPend = ivaTotal.subtract(ivaAnt).max(BigDecimal.ZERO).setScale(SCALE, ROUNDING);
-            importePend = basePend.add(ivaPend).setScale(SCALE, ROUNDING);
         }
+        BigDecimal basePend = baseTotal.subtract(baseAnt).max(BigDecimal.ZERO).setScale(SCALE, ROUNDING);
+        BigDecimal ivaPend = ivaTotal.subtract(ivaAnt).max(BigDecimal.ZERO).setScale(SCALE, ROUNDING);
+        BigDecimal importePend = basePend.add(ivaPend).setScale(SCALE, ROUNDING);
 
         return new AnticipoResumenDTO(
                 totalPres, importeAnt, baseAnt, ivaAnt, importePend, basePend, ivaPend,

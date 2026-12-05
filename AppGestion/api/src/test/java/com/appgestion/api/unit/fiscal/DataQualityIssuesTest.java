@@ -84,7 +84,7 @@ class DataQualityIssuesTest {
         for (int i = 0; i < 10; i++) {
             lineas.add(new CalculoFactura.LineaEntrada(new BigDecimal("10.01"), 21));
         }
-        CalculoFactura.Resultado totales = CalculoFactura.calcular(lineas, true, null);
+        CalculoFactura.Resultado totales = CalculoFactura.calcular(lineas, true);
         BigDecimal sumaCuotas = totales.cuotas().stream().reduce(BigDecimal.ZERO, BigDecimal::add);
 
         assertThat(totales.iva()).isEqualByComparingTo("21.02");
@@ -103,7 +103,7 @@ class DataQualityIssuesTest {
                 new CalculoFactura.LineaEntrada(new BigDecimal("10.01"), 21),
                 new CalculoFactura.LineaEntrada(new BigDecimal("10.01"), 10)
         );
-        CalculoFactura.Resultado totales = CalculoFactura.calcular(lineas, true, null);
+        CalculoFactura.Resultado totales = CalculoFactura.calcular(lineas, true);
         BigDecimal sumaCuotas = totales.cuotas().stream().reduce(BigDecimal.ZERO, BigDecimal::add);
         InvoiceSnapshot factura = new InvoiceSnapshot(
                 13L, "F-13", 1L, totales.subtotal(), totales.iva(), totales.subtotal(), sumaCuotas, 2);
