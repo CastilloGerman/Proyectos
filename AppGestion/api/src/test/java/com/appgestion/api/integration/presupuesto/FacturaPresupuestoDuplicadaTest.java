@@ -24,6 +24,7 @@ import org.springframework.web.context.WebApplicationContext;
 
 import java.time.LocalDate;
 
+import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -181,6 +182,30 @@ class FacturaPresupuestoDuplicadaTest {
                             .content(cuerpoReenvio(antes, otro, true)))
                     .andExpect(status().isBadRequest());
         }
+    }
+
+    @Test
+    void editarFacturaNormal_sinPresupuesto_laDesvinculaYNoTocaElEstado() throws Exception {
+        long presId = crearPresupuesto(PresupuestoEstado.ACEPTADO);
+        long facturaId = facturarPresupuesto(presId);
+        mockMvc.perform(patch("/presupuestos/{id}/estado", presId)
+                        .with(PresupuestoIntegrationAuth.asUsuarioPresupuestos(userDetailsService))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"estado\":\"En ejecución\"}"))
+                .andExpect(status().isOk());
+
+        String antes = leerFactura(facturaId);
+        mockMvc.perform(put("/facturas/{id}", facturaId)
+                        .with(PresupuestoIntegrationAuth.asUsuarioPresupuestos(userDetailsService))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(cuerpoReenvio(antes, null, false)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.presupuestoId").value(nullValue()));
+
+        mockMvc.perform(get("/presupuestos/{id}", presId)
+                        .with(PresupuestoIntegrationAuth.asUsuarioPresupuestos(userDetailsService)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.estado").value(PresupuestoEstado.EN_EJECUCION));
     }
 
     private void registrarAnticipo(long presId, int importe) throws Exception {
