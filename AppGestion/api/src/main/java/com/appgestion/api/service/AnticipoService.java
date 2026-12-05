@@ -193,7 +193,6 @@ public class AnticipoService {
         f.setCliente(cliente);
         f.setPresupuesto(p);
         f.setTipoFactura(TipoFactura.FINAL_CON_ANTICIPO);
-        f.setCalculoVersion(Factura.CALCULO_VERSION_ACTUAL);
         f.setFacturaAnticipoReferencia(fa);
         f.setImporteAnticipoDescontado(importeAnt);
         f.setFechaExpedicion(fechaExpFinal);
