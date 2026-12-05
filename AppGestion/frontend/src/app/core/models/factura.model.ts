@@ -59,8 +59,10 @@ export interface Factura {
   montoCobrado?: number;
   notas?: string;
   items: FacturaItem[];
-  /** URL de pago (Stripe Checkout) si se generó. */
+  /** URL de pago (Stripe Checkout) si se generó. Null si la función está desactivada en el servidor. */
   paymentLinkUrl?: string | null;
+  /** Función de enlace de pago activa en el servidor (app.facturas.payment-link-enabled). */
+  paymentLinkEnabled?: boolean;
   /** NORMAL | ANTICIPO | FINAL_CON_ANTICIPO */
   tipoFactura?: string;
   facturaAnticipoId?: number | null;

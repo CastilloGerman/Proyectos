@@ -1,5 +1,6 @@
 package com.appgestion.api.service;
 
+import com.appgestion.api.config.AppFacturasProperties;
 import com.appgestion.api.domain.entity.Factura;
 import com.appgestion.api.domain.entity.FacturaCobro;
 import com.appgestion.api.domain.enums.TipoFactura;
@@ -12,6 +13,12 @@ import java.util.List;
 
 @Component
 public class FacturaResponseMapper {
+
+    private final AppFacturasProperties appFacturasProperties;
+
+    public FacturaResponseMapper(AppFacturasProperties appFacturasProperties) {
+        this.appFacturasProperties = appFacturasProperties;
+    }
 
     public FacturaResponse toResponse(Factura factura, List<FacturaCobro> cobrosList) {
         return toResponse(factura, cobrosList, List.of(), true);
@@ -52,6 +59,7 @@ public class FacturaResponseMapper {
         String numeroFacturaAnticipo = ref != null ? ref.getNumeroFactura() : null;
         Double importeAnticipoDescontado = factura.getImporteAnticipoDescontado() != null
                 ? factura.getImporteAnticipoDescontado().doubleValue() : null;
+        boolean paymentLinkEnabled = appFacturasProperties.isPaymentLinkEnabled();
 
         return new FacturaResponse(
                 factura.getId(),
@@ -75,7 +83,8 @@ public class FacturaResponseMapper {
                 factura.getMontoCobrado(),
                 factura.getNotas(),
                 items,
-                factura.getPaymentLinkUrl(),
+                paymentLinkEnabled ? factura.getPaymentLinkUrl() : null,
+                paymentLinkEnabled,
                 tf.name(),
                 facturaAnticipoId,
                 numeroFacturaAnticipo,
