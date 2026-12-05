@@ -2,14 +2,12 @@ package com.appgestion.api.integration.pdf;
 
 import com.appgestion.api.AppGestionApiApplication;
 import com.appgestion.api.constant.PresupuestoEstado;
-import com.appgestion.api.domain.entity.Factura;
 import com.appgestion.api.integration.facturacion.FacturaIntegrationTestSupport;
 import com.appgestion.api.integration.facturacion.FacturacionAuth;
 import com.appgestion.api.integration.presupuesto.PresupuestoIntegrationAuth;
 import com.appgestion.api.integration.presupuesto.PresupuestoIntegrationTestSupport;
 import com.appgestion.api.repository.ClienteRepository;
 import com.appgestion.api.repository.EmpresaRepository;
-import com.appgestion.api.repository.FacturaRepository;
 import com.appgestion.api.repository.OrganizationRepository;
 import com.appgestion.api.repository.UsuarioRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -56,8 +54,6 @@ class PdfFacturaContenidoTest {
     private ClienteRepository clienteRepository;
     @Autowired
     private EmpresaRepository empresaRepository;
-    @Autowired
-    private FacturaRepository facturaRepository;
     @Autowired
     private ObjectMapper objectMapper;
 
@@ -220,25 +216,6 @@ class PdfFacturaContenidoTest {
         assertThat(text).containsPattern("Anticipo de 300[.,]00 € \\(IVA incluido\\) ya facturado mediante "
                 + Pattern.quote(ff.referenciaAnticipo()));
         assertThat(text).contains("Esta factura incluye solo el importe restante.");
-    }
-
-    /** Factura final emitida antes de la corrección (total guardado = base + IVA − anticipo): el PDF no cambia. */
-    @Test
-    void pdfFacturaFinalAntigua_conservaElDescuentoDelAnticipoYElTotalGuardado() throws Exception {
-        FacturaFinal ff = crearFacturaFinalConAnticipo300();
-        Factura guardada = facturaRepository.findById(ff.id()).orElseThrow();
-        guardada.setCalculoVersion(Factura.CALCULO_VERSION_ANTIGUA);
-        guardada.setTotal(610.0);
-        facturaRepository.saveAndFlush(guardada);
-
-        String text = descargarTextoFacturaPdfConAuthPresupuestos(ff.id());
-
-        assertThat(text).containsPattern("Subtotal \\(remanente\\):\\s?910[.,]00 €");
-        assertThat(text).containsPattern("\\(-\\) Anticipo facturado " + Pattern.quote(ff.referenciaAnticipo())
-                + ":\\s?- 300[.,]00 €");
-        assertThat(text).containsPattern("Total a pagar:\\s?610[.,]00 €");
-        assertThat(text).contains("Anticipo facturado mediante " + ff.referenciaAnticipo());
-        assertThat(text).doesNotContain("Esta factura incluye solo el importe restante.");
     }
 
     private record FacturaFinal(long id, String referenciaAnticipo) {

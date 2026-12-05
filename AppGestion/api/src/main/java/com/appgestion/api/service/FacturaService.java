@@ -752,16 +752,10 @@ public class FacturaService {
                     TipoIva.resolver(item.getTipoIva(), item.getAplicaIva())
             ));
         }
-        boolean formulaAntigua = FacturaFinalAnticipo.esFormulaAntigua(factura);
         CalculoFactura.Resultado totales = CalculoFactura.calcular(entradas, ivaHabilitado);
-        BigDecimal total = totales.total();
-        if (formulaAntigua && factura.getImporteAnticipoDescontado() != null) {
-            total = total.subtract(factura.getImporteAnticipoDescontado())
-                    .setScale(CalculoFactura.SCALE, CalculoFactura.ROUNDING);
-        }
         factura.setSubtotal(totales.subtotal().doubleValue());
         factura.setIva(totales.iva().doubleValue());
-        factura.setTotal(total.doubleValue());
+        factura.setTotal(totales.total().doubleValue());
 
         List<FacturaItem> items = factura.getItems();
         for (int i = 0; i < items.size(); i++) {

@@ -389,25 +389,8 @@ public class FacturaPdfService {
             totalesTable.addCell(new Phrase(String.format("%.2f €", iva), cellFont));
         }
         Font boldFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 11, Color.DARK_GRAY);
-        Font redFont = FontFactory.getFont(FontFactory.HELVETICA, 9, new Color(120, 53, 15));
-
-        if (FacturaFinalAnticipo.esFormulaAntigua(factura)
-                && factura.getFacturaAnticipoReferencia() != null) {
-            double brutoRemanente = subtotal + iva;
-            totalesTable.addCell(new Phrase("Subtotal (remanente):", cellFont));
-            totalesTable.addCell(new Phrase(String.format("%.2f €", brutoRemanente), cellFont));
-            Factura fa = factura.getFacturaAnticipoReferencia();
-            String ref = fa.getNumeroFactura() != null ? fa.getNumeroFactura() : "";
-            double desc = factura.getImporteAnticipoDescontado().doubleValue();
-            totalesTable.addCell(new Phrase("(-) Anticipo facturado " + ref + ":", redFont));
-            totalesTable.addCell(new Phrase(String.format("- %.2f €", desc), redFont));
-            Font totalPagarFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 12, Color.DARK_GRAY);
-            totalesTable.addCell(new Phrase("Total a pagar:", totalPagarFont));
-            totalesTable.addCell(new Phrase(String.format("%.2f €", total), totalPagarFont));
-        } else {
-            totalesTable.addCell(new Phrase("TOTAL (" + (factura.getMoneda() != null ? factura.getMoneda() : "EUR") + "):", boldFont));
-            totalesTable.addCell(new Phrase(String.format("%.2f €", total), boldFont));
-        }
+        totalesTable.addCell(new Phrase("TOTAL (" + (factura.getMoneda() != null ? factura.getMoneda() : "EUR") + "):", boldFont));
+        totalesTable.addCell(new Phrase(String.format("%.2f €", total), boldFont));
 
         return totalesTable;
     }
@@ -417,9 +400,6 @@ public class FacturaPdfService {
         String numero = fa.getNumeroFactura() != null ? fa.getNumeroFactura() : "";
         String fechaAnt = fa.getFechaExpedicion() != null ? fa.getFechaExpedicion().format(DATE_FORMAT) : "";
         String mediante = numero + (fechaAnt.isEmpty() ? "" : " con fecha " + fechaAnt);
-        if (FacturaFinalAnticipo.esFormulaAntigua(factura)) {
-            return "Anticipo facturado mediante " + mediante + ".";
-        }
         Double importe = factura.getImporteAnticipoDescontado() != null
                 ? Double.valueOf(factura.getImporteAnticipoDescontado().doubleValue())
                 : fa.getTotal();
