@@ -25,55 +25,39 @@ import { EstadoBadgeComponent } from '../../shared/estado-badge/estado-badge.com
 import { FacturaParcialImporteDialogComponent } from '../../shared/factura-parcial-importe-dialog/factura-parcial-importe-dialog.component';
 import { catchError, finalize, of } from 'rxjs';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { computeFacturaStats as estadisticasFactura, type FacturaStats, type SaludCobros } from './dashboard-factura-stats';
+import {
+  computeGastoTrimestreStats as estadisticasGastoTrimestre,
+  gastoTotal as totalDeGasto,
+  parseLocalDate as fechaLocalGasto,
+  type GastoTrimestreStats,
+} from './dashboard-gasto-trimestre';
+import {
+  computeIngresosChartData as seriesIngresos,
+  countFacturasInMonth as contarFacturasEnMes,
+  type IngresoPorMes,
+} from './dashboard-ingresos-series';
+import { computePresupuestoStats as estadisticasPresupuesto, type PresupuestoStats } from './dashboard-presupuesto-stats';
+import { computeTopClientes as rankTopClientes, type TopCliente } from './dashboard-top-clientes';
+import {
+  chartHitRectWidth as hitAnchoGrafico,
+  chartHitRectX as hitXGrafico,
+  chartLabelX as etiquetaXGrafico,
+  chartMaxValue as maximoGrafico,
+  chartStepX as pasoGrafico,
+  chartTotal as totalGrafico,
+  chartWidth as anchoGrafico,
+  chartYearOptions as aniosGrafico,
+  chartYTicks as marcasGrafico,
+  ingresosAreaPath as areaGrafico,
+  ingresosLinePath as trazoGrafico,
+  monthDrillMonthIndex as indiceMesDrill,
+  ultimoMesBarRect as rectUltimoMes,
+} from './dashboard-chart-geometry';
 
-interface PresupuestoStats {
-  pendientes: number;
-  aceptados: number;
-  enEjecucion: number;
-  rechazados: number;
-  totalValor: number;
-}
+export type { IngresoPorMes } from './dashboard-ingresos-series';
 
-interface FacturaStats {
-  pagadas: number;
-  noPagadas: number;
-  parciales: number;
-  totalFacturado: number;
-  totalCobrado: number;
-  totalPendiente: number;
-}
-
-interface SaludCobros {
-  vencidas: number;
-  importeVencido: number;
-  proximasAVencer: number;
-  importeProximas: number;
-  ratioCobro: number;
-}
-
-interface GastoTrimestreStats {
-  year: number;
-  trimestre: number;
-  count: number;
-  totalBase: number;
-  totalIva: number;
-  totalConIva: number;
-}
-
-/** Ingresos por mes para el gráfico (nombre del mes/año y total facturado). */
-export interface IngresoPorMes {
-  name: string;
-  value: number;
-  /** Clave YYYY-MM para detalle / interacción. */
-  key?: string;
-}
-
-/** Cliente ranqueado por número de operaciones (presupuestos + facturas). */
-export interface TopCliente {
-  clienteId: number;
-  clienteNombre: string;
-  count: number;
-}
+export type { TopCliente } from './dashboard-top-clientes';
 
 @Component({
     selector: 'app-dashboard',
@@ -159,27 +143,17 @@ export class DashboardComponent implements OnInit, AfterViewInit {
   private readonly estadosPresupuestoCatalogo = ['Pendiente', 'Aceptado', 'Rechazado', 'En ejecución'];
   private readonly estadosPagoFacturaCatalogo = ['No Pagada', 'Parcial', 'Pagada'];
 
-  /** Origen X del gráfico (espacio para eje Y y etiquetas). */
-  private readonly chartPadLeft = 70;
-  private readonly chartPadRight = 42;
-  private readonly chartTopY = 20;
-  private readonly chartBottomY = 180;
-
   /** Ancho útil para el área (viewBox 620). */
   get chartWidth(): number {
-    return 620 - this.chartPadLeft - this.chartPadRight;
+    return anchoGrafico();
   }
 
   get chartStepX(): number {
-    const n = this.ingresosPorMes.length;
-    if (this.chartIngresosMode === 'ultimoMes') {
-      return 0;
-    }
-    return n <= 1 ? this.chartWidth : this.chartWidth / (n - 1);
+    return pasoGrafico(this.ingresosPorMes.length, this.chartIngresosMode);
   }
 
   get chartTotal(): number {
-    return this.ingresosPorMes.reduce((s, d) => s + d.value, 0);
+    return totalGrafico(this.ingresosPorMes.map((d) => d.value));
   }
 
   get monthDrillInvoiceLine(): string {
@@ -221,153 +195,35 @@ export class DashboardComponent implements OnInit, AfterViewInit {
   }
 
   get chartYearOptions(): number[] {
-    const y = new Date().getFullYear();
-    return [y - 4, y - 3, y - 2, y - 1, y, y + 1];
+    return aniosGrafico(new Date());
   }
 
   get monthDrillMonthIndex(): number | null {
-    if (!this.monthDrill?.key) return null;
-    const idx = this.ingresosPorMes.findIndex((d) => d.key === this.monthDrill!.key);
-    return idx >= 0 ? idx : null;
+    return indiceMesDrill(this.monthDrill?.key, this.ingresosPorMes.map((d) => d.key));
   }
 
   get ultimoMesBarRect(): { x: number; y: number; width: number; height: number } | null {
-    if (this.chartIngresosMode !== 'ultimoMes' || this.ingresosPorMes.length !== 1) return null;
-    const d = this.ingresosPorMes[0];
-    const maxVal = this.chartMaxValue;
-    const rangeY = this.chartBottomY - this.chartTopY;
-    const h = (d.value / maxVal) * rangeY;
-    const barW = 140;
-    const cx = this.chartPadLeft + this.chartWidth / 2;
-    return {
-      x: cx - barW / 2,
-      y: this.chartBottomY - h,
-      width: barW,
-      height: h,
-    };
+    return rectUltimoMes(this.chartIngresosMode, this.ingresosPorMes.map((d) => d.value));
   }
 
   /** Valor máximo del eje Y para la escala. */
   get chartMaxValue(): number {
-    const vals = this.ingresosPorMes.map((d) => d.value);
-    const m = vals.length === 0 ? 0 : Math.max(...vals);
-    return m <= 0 ? 1 : m;
+    return maximoGrafico(this.ingresosPorMes.map((d) => d.value));
   }
 
   /** Marcas del eje Y: valor, posición y etiqueta formateada. */
   get chartYTicks(): { value: number; y: number; label: string }[] {
-    const maxVal = this.chartMaxValue;
-    const rangeY = this.chartBottomY - this.chartTopY;
-    const steps = 4;
-    const ticks: { value: number; y: number; label: string }[] = [];
-    for (let i = 0; i <= steps; i++) {
-      const value = (maxVal * i) / steps;
-      const y = this.chartBottomY - (value / maxVal) * rangeY;
-      const label = this.formatChartTick(value);
-      ticks.push({ value, y, label });
-    }
-    return ticks;
-  }
-
-  private formatChartTick(value: number): string {
-    if (value >= 1000000) return (value / 1000000).toFixed(1) + 'M';
-    if (value >= 1000) return (value / 1000).toFixed(0) + 'k';
-    return value.toFixed(0);
-  }
-
-  /** Puntos del gráfico anual en coordenadas del SVG. */
-  private get ingresosChartPoints(): { x: number; y: number }[] {
-    if (this.chartIngresosMode !== 'anio') return [];
-    const data = this.ingresosPorMes;
-    if (data.length === 0) return [];
-    const maxVal = this.chartMaxValue;
-    const rangeY = this.chartBottomY - this.chartTopY;
-    const stepX = this.chartStepX;
-    return data.map((d, i) => ({
-      x: this.chartPadLeft + i * stepX,
-      y: this.chartBottomY - (d.value / maxVal) * rangeY,
-    }));
-  }
-
-  /**
-   * Curva monótona cúbica (Fritsch–Carlson): pasa por cada mes y redondea
-   * los cambios de pendiente sin inventar picos por encima o por debajo de los datos.
-   */
-  private smoothCurvePath(points: { x: number; y: number }[]): string {
-    if (points.length === 0) return '';
-    if (points.length === 1) return `M ${this.fmtChart(points[0].x)},${this.fmtChart(points[0].y)}`;
-    if (points.length === 2) {
-      return `M ${this.fmtChart(points[0].x)},${this.fmtChart(points[0].y)} L ${this.fmtChart(points[1].x)},${this.fmtChart(points[1].y)}`;
-    }
-
-    const n = points.length;
-    const dx: number[] = [];
-    const slope: number[] = [];
-    for (let i = 0; i < n - 1; i++) {
-      const dxi = points[i + 1].x - points[i].x;
-      dx.push(dxi);
-      slope.push(dxi === 0 ? 0 : (points[i + 1].y - points[i].y) / dxi);
-    }
-
-    const tangent = new Array<number>(n);
-    tangent[0] = slope[0];
-    tangent[n - 1] = slope[n - 2];
-    for (let i = 1; i < n - 1; i++) {
-      if (slope[i - 1] * slope[i] <= 0) {
-        tangent[i] = 0;
-      } else {
-        tangent[i] = (slope[i - 1] + slope[i]) / 2;
-      }
-    }
-
-    for (let i = 0; i < n - 1; i++) {
-      if (slope[i] === 0) {
-        tangent[i] = 0;
-        tangent[i + 1] = 0;
-        continue;
-      }
-      const a = tangent[i] / slope[i];
-      const b = tangent[i + 1] / slope[i];
-      const h = Math.hypot(a, b);
-      if (h > 3) {
-        const scale = 3 / h;
-        tangent[i] = scale * a * slope[i];
-        tangent[i + 1] = scale * b * slope[i];
-      }
-    }
-
-    let d = `M ${this.fmtChart(points[0].x)},${this.fmtChart(points[0].y)}`;
-    for (let i = 0; i < n - 1; i++) {
-      const p0 = points[i];
-      const p1 = points[i + 1];
-      const handle = dx[i] / 3;
-      const cp1x = p0.x + handle;
-      const cp1y = p0.y + tangent[i] * handle;
-      const cp2x = p1.x - handle;
-      const cp2y = p1.y - tangent[i + 1] * handle;
-      d += ` C ${this.fmtChart(cp1x)},${this.fmtChart(cp1y)} ${this.fmtChart(cp2x)},${this.fmtChart(cp2y)} ${this.fmtChart(p1.x)},${this.fmtChart(p1.y)}`;
-    }
-    return d;
-  }
-
-  private fmtChart(n: number): string {
-    if (!Number.isFinite(n)) return '0';
-    return (Math.round(n * 100) / 100).toString();
+    return marcasGrafico(this.ingresosPorMes.map((d) => d.value));
   }
 
   /** Trazo de la curva de ingresos (solo modo año). */
   get ingresosLinePath(): string {
-    return this.smoothCurvePath(this.ingresosChartPoints);
+    return trazoGrafico(this.chartIngresosMode, this.ingresosPorMes.map((d) => d.value));
   }
 
   /** Área bajo la curva de ingresos (solo modo año). */
   get ingresosAreaPath(): string {
-    const points = this.ingresosChartPoints;
-    const line = this.smoothCurvePath(points);
-    if (!line || points.length === 0) return '';
-    const last = points[points.length - 1];
-    const first = points[0];
-    return `${line} L ${this.fmtChart(last.x)},${this.chartBottomY} L ${this.fmtChart(first.x)},${this.chartBottomY} Z`;
+    return areaGrafico(this.chartIngresosMode, this.ingresosPorMes.map((d) => d.value));
   }
 
   constructor(
@@ -451,41 +307,15 @@ export class DashboardComponent implements OnInit, AfterViewInit {
   }
 
   gastoTotal(g: Gasto): number {
-    return (g.baseImponible ?? 0) + (g.cuotaIva ?? 0);
+    return totalDeGasto(g);
   }
 
   private computeGastoTrimestreStats(gastos: Gasto[]): GastoTrimestreStats {
-    const now = new Date();
-    const year = now.getFullYear();
-    const trimestre = Math.floor(now.getMonth() / 3) + 1;
-    const startMonth = (trimestre - 1) * 3;
-    const start = new Date(year, startMonth, 1);
-    const end = new Date(year, startMonth + 3, 0);
-
-    let count = 0;
-    let totalBase = 0;
-    let totalIva = 0;
-    for (const g of gastos) {
-      if (!g.fecha) continue;
-      const d = this.parseLocalDate(g.fecha);
-      if (d < start || d > end) continue;
-      count++;
-      totalBase += g.baseImponible ?? 0;
-      totalIva += g.cuotaIva ?? 0;
-    }
-    return {
-      year,
-      trimestre,
-      count,
-      totalBase,
-      totalIva,
-      totalConIva: totalBase + totalIva,
-    };
+    return estadisticasGastoTrimestre(gastos, new Date());
   }
 
   private parseLocalDate(isoDate: string): Date {
-    const [y, m, d] = isoDate.split('T')[0].split('-').map(Number);
-    return new Date(y, m - 1, d);
+    return fechaLocalGasto(isoDate);
   }
 
   ngAfterViewInit(): void {
@@ -518,131 +348,29 @@ export class DashboardComponent implements OnInit, AfterViewInit {
   }
 
   private computeTopClientes(): void {
-    const byCliente = new Map<number, { nombre: string; count: number }>();
-    for (const p of this.allPresupuestos) {
-      const prev = byCliente.get(p.clienteId);
-      const nombre = p.clienteNombre ?? 'Sin nombre';
-      if (prev) prev.count++; else byCliente.set(p.clienteId, { nombre, count: 1 });
-    }
-    for (const f of this.allFacturas) {
-      const prev = byCliente.get(f.clienteId);
-      const nombre = f.clienteNombre ?? 'Sin nombre';
-      if (prev) prev.count++; else byCliente.set(f.clienteId, { nombre, count: 1 });
-    }
-    this.topClientes = Array.from(byCliente.entries())
-      .map(([clienteId, { nombre, count }]) => ({ clienteId, clienteNombre: nombre, count }))
-      .sort((a, b) => b.count - a.count)
-      .slice(0, 5);
+    this.topClientes = rankTopClientes(this.allPresupuestos, this.allFacturas);
   }
 
   private computePresupuestoStats(presupuestos: Presupuesto[]): void {
-    let pendientes = 0;
-    let aceptados = 0;
-    let enEjecucion = 0;
-    let rechazados = 0;
-    let totalValor = 0;
-    for (const p of presupuestos) {
-      totalValor += p.total ?? 0;
-      const raw = (p.estado ?? '').toLowerCase();
-      const e = raw.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      if (e === 'pendiente') pendientes++;
-      else if (e === 'aceptado') aceptados++;
-      else if (e === 'rechazado') rechazados++;
-      else if (e.includes('ejecucion')) enEjecucion++;
-      else pendientes++;
-    }
-    this.presupuestoStats = { pendientes, aceptados, enEjecucion, rechazados, totalValor };
+    this.presupuestoStats = estadisticasPresupuesto(presupuestos);
   }
 
   private computeFacturaStats(facturas: Factura[]): void {
-    let pagadas = 0;
-    let noPagadas = 0;
-    let parciales = 0;
-    let totalFacturado = 0;
-    let totalCobrado = 0;
-    for (const f of facturas) {
-      totalFacturado += f.total ?? 0;
-      const e = (f.estadoPago ?? '').toLowerCase();
-      if (e === 'pagada') {
-        pagadas++;
-        totalCobrado += f.total ?? 0;
-      } else if (e === 'parcial') {
-        parciales++;
-        totalCobrado += f.montoCobrado ?? (f.total ?? 0) * 0.5;
-      }
-      // else: no cobrado — noPagadas no suma a totalCobrado
-      if (e !== 'pagada' && e !== 'parcial') noPagadas++;
-    }
-    this.facturaStats = {
-      pagadas,
-      noPagadas,
-      parciales,
-      totalFacturado,
-      totalCobrado,
-      totalPendiente: totalFacturado - totalCobrado,
-    };
-    this.computeSaludCobros(facturas, totalFacturado, totalCobrado);
-  }
-
-  private computeSaludCobros(facturas: Factura[], totalFacturado: number, totalCobrado: number): void {
-    const hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
-    const enSieteDias = new Date(hoy);
-    enSieteDias.setDate(hoy.getDate() + 7);
-
-    let vencidas = 0;
-    let importeVencido = 0;
-    let proximasAVencer = 0;
-    let importeProximas = 0;
-
-    for (const f of facturas) {
-      const e = (f.estadoPago ?? '').toLowerCase();
-      if (e === 'pagada') continue;
-      if (!f.fechaVencimiento) continue;
-      const venc = new Date(f.fechaVencimiento);
-      venc.setHours(0, 0, 0, 0);
-      if (venc < hoy) {
-        vencidas++;
-        importeVencido += f.total ?? 0;
-      } else if (venc <= enSieteDias) {
-        proximasAVencer++;
-        importeProximas += f.total ?? 0;
-      }
-    }
-
-    const ratioCobro = totalFacturado > 0 ? (totalCobrado / totalFacturado) * 100 : 0;
-
-    this.saludCobros = {
-      vencidas,
-      importeVencido,
-      proximasAVencer,
-      importeProximas,
-      ratioCobro: Math.min(ratioCobro, 100),
-    };
+    const { facturaStats, saludCobros } = estadisticasFactura(facturas, new Date());
+    this.facturaStats = facturaStats;
+    this.saludCobros = saludCobros;
   }
 
   chartLabelX(i: number): number {
-    if (this.chartIngresosMode === 'ultimoMes') {
-      return this.chartPadLeft + this.chartWidth / 2;
-    }
-    return this.chartPadLeft + i * this.chartStepX;
+    return etiquetaXGrafico(i, this.chartIngresosMode, this.ingresosPorMes.length);
   }
 
   chartHitRectX(i: number): number {
-    const w = this.chartHitRectWidth();
-    const cx = this.chartPadLeft + i * this.chartStepX;
-    let left = Math.max(this.chartPadLeft, cx - w / 2);
-    const maxRight = 620 - this.chartPadRight;
-    if (left + w > maxRight) {
-      left = maxRight - w;
-    }
-    return left;
+    return hitXGrafico(i, this.ingresosPorMes.length, this.chartIngresosMode);
   }
 
   chartHitRectWidth(): number {
-    const n = this.ingresosPorMes.length;
-    if (n <= 1) return this.chartWidth;
-    return Math.min(this.chartWidth / n, this.chartStepX * 1.15);
+    return hitAnchoGrafico(this.ingresosPorMes.length, this.chartIngresosMode);
   }
 
   chartMonthTooltip(i: number): string {
@@ -712,52 +440,17 @@ export class DashboardComponent implements OnInit, AfterViewInit {
   }
 
   private countFacturasInMonth(year: number, monthIndex0: number): number {
-    let n = 0;
-    for (const f of this.allFacturas) {
-      const d = new Date(f.fechaCreacion);
-      if (d.getFullYear() === year && d.getMonth() === monthIndex0) n++;
-    }
-    return n;
+    return contarFacturasEnMes(this.allFacturas, year, monthIndex0);
   }
 
   private computeIngresosChartData(facturas: Factura[]): IngresoPorMes[] {
-    if (this.chartIngresosMode === 'ultimoMes') {
-      return this.computeUltimoMesNatural(facturas);
-    }
-    return this.computeIngresosYear(facturas, this.selectedChartYear);
-  }
-
-  private computeUltimoMesNatural(facturas: Factura[]): IngresoPorMes[] {
-    const now = new Date();
-    const target = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-    const y = target.getFullYear();
-    const m = target.getMonth();
-    const key = `${y}-${String(m + 1).padStart(2, '0')}`;
-    let total = 0;
-    for (const f of facturas) {
-      const d = new Date(f.fechaCreacion);
-      if (d.getFullYear() === y && d.getMonth() === m) {
-        total += f.total ?? 0;
-      }
-    }
-    const name = `${this.monthShort(m)} ${y}`;
-    return [{ name, value: total, key }];
-  }
-
-  private computeIngresosYear(facturas: Factura[], year: number): IngresoPorMes[] {
-    const result: IngresoPorMes[] = [];
-    for (let m = 0; m < 12; m++) {
-      const key = `${year}-${String(m + 1).padStart(2, '0')}`;
-      let total = 0;
-      for (const f of facturas) {
-        const d = new Date(f.fechaCreacion);
-        if (d.getFullYear() === year && d.getMonth() === m) {
-          total += f.total ?? 0;
-        }
-      }
-      result.push({ name: this.monthShort(m), value: total, key });
-    }
-    return result;
+    return seriesIngresos(
+      facturas,
+      this.chartIngresosMode,
+      this.selectedChartYear,
+      new Date(),
+      (monthIndex0) => this.monthShort(monthIndex0),
+    );
   }
 
   otrosEstadosPresupuesto(actual: string): string[] {
