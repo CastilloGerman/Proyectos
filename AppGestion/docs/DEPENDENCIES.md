@@ -1,6 +1,6 @@
 # Dependencias del proyecto
 
-**Entorno recomendado:** JDK **21** (compilación y ejecución de la API), Node **24.22.1 LTS** (`>=24.22.1`) y npm **11.x** para el frontend, servidor **PostgreSQL 17+** (compatible con el driver JDBC gestionado por Spring Boot).
+**Entorno recomendado:** JDK **21** (compilación y ejecución de la API), Node **24.22.1 LTS** (`>=24.22.1`) y npm **11.x** para el frontend, servidor **PostgreSQL 18+** (producción actual: **Neon 18.7 aarch64**; compatible con el driver JDBC gestionado por Spring Boot).
 
 **Última revisión:** P0 + cierre **FASE A** + **P0.1 (OpenPDF 3.0.7, PDF 1.7)**, **2026-12-05**. Versiones comprobadas con `npm ls`, `mvn dependency:list`, `./mvnw -v` (Git Bash/MSYS) y consultas a GitHub, Docker Hub y nodejs.org.
 
@@ -22,14 +22,14 @@ Parent BOM: **Spring Boot 4.1.3** (`spring-boot-starter-parent` en el `pom.xml` 
 | org.springframework.boot | spring-boot-starter-actuator | 4.1.3 (BOM) | Health/actuator |
 | org.springframework.boot | spring-boot-starter-mail | 4.1.3 (BOM) | Envío de correos |
 | org.springframework.boot | spring-boot-starter-flyway | 4.1.3 (BOM) | Migraciones de esquema |
-| org.flywaydb | flyway-database-postgresql | (BOM) | Soporte Flyway para PostgreSQL 17+ |
+| org.flywaydb | flyway-database-postgresql | 12.4.0 (BOM) | Soporte Flyway para PostgreSQL 18+ |
 | io.jsonwebtoken | jjwt-api / jjwt-impl / jjwt-jackson | 0.13.0 | JWT |
 | com.stripe | stripe-java | 25.6.0 | Pagos (migración mayor pendiente, P2) |
 | com.bucket4j | bucket4j-core | 8.10.1 | Rate limit de auth (migración mayor pendiente, P2) |
 | com.github.librepdf | openpdf | 3.0.7 | Generación PDF (`org.openpdf.*`); riesgo residual **mitigado**, ver A1 |
 | com.google.zxing | core / javase | 3.5.4 | QR/TOTP |
 | com.warrenstrange | googleauth | 1.5.0 | TOTP RFC 6238 (sin releases recientes; P2) |
-| org.postgresql | postgresql | (runtime) | Base de datos |
+| org.postgresql | postgresql | 42.7.14 (runtime) | Base de datos |
 | org.projectlombok | lombok | (optional) | Reducción de boilerplate |
 
 **Maven Wrapper:** **3.10.2** (`.mvn/wrapper/maven-wrapper.properties`). `AppGestion/mvnw` está en **LF** y con modo **100755**; `.gitattributes` fuerza `mvnw text eol=lf` y `*.cmd text eol=crlf`. La imagen de build de Vercel usa el tag exacto `maven:3.10.2-eclipse-temurin-21-alpine` (`Dockerfile.vercel`). Java sigue fijado en **21**.

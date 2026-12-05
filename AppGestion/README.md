@@ -298,7 +298,7 @@ Documentación: [Stripe subscription upsells](https://docs.stripe.com/payments/c
 | **API** | `.\mvnw.cmd -pl api test` desde `AppGestion`, o `mvn test` desde `api/` | JUnit 5, Mockito, ArchUnit. CI usa `./mvnw -B -f api/pom.xml verify` |
 | **Frontend** | `npm test` desde `frontend/` | Vitest vía `ng test` (`@angular/build:unit-test`) |
 
-La mayoría de tests de API usan el perfil `test` con **H2 en memoria** (`application-test.properties`: Flyway desactivado, `ddl-auto=create-drop`). `PostgresFlywayValidationTest` arranca **PostgreSQL 16** con Testcontainers y se omite localmente si no hay Docker. En CI (`ubuntu-latest` con Docker) un guard falla si el test no se ejecuta o queda `skipped`.
+La mayoría de tests de API usan el perfil `test` con **H2 en memoria** (`application-test.properties`: Flyway desactivado, `ddl-auto=create-drop`). `PostgresFlywayValidationTest` arranca **PostgreSQL 18** con Testcontainers y se omite localmente si no hay Docker. En CI (`ubuntu-latest` con Docker) un guard falla si el test no se ejecuta o queda `skipped`.
 
 El frontend cubre auth, cálculos de presupuesto y cobro, servicios HTTP, i18n y piezas de cuenta, gastos, fiscal y consentimiento de cookies.
 

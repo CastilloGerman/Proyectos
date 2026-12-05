@@ -132,7 +132,7 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-flyway</artifactId>
         </dependency>
-        <!-- Requerido desde Flyway 10+: soporte PostgreSQL (incl. 17.x); sin esto: Unsupported Database -->
+        <!-- Requerido desde Flyway 10+: soporte PostgreSQL (incl. 18.x); sin esto: Unsupported Database -->
         <dependency>
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-database-postgresql</artifactId>
