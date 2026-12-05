@@ -188,14 +188,14 @@ public class FacturaService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado"));
 
         Long presupuestoVinculadoId = factura.getPresupuesto() != null ? factura.getPresupuesto().getId() : null;
+        boolean mismoPresupuesto = request.presupuestoId() != null
+                && request.presupuestoId().equals(presupuestoVinculadoId);
 
-        Presupuesto presupuesto = null;
-        if (request.presupuestoId() != null) {
+        Presupuesto presupuesto = mismoPresupuesto ? factura.getPresupuesto() : null;
+        if (request.presupuestoId() != null && !mismoPresupuesto) {
             presupuesto = presupuestoRepository.findByIdAndUsuarioId(request.presupuestoId(), usuarioId)
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Presupuesto no encontrado"));
-            if (!request.presupuestoId().equals(presupuestoVinculadoId)) {
-                validarReglasNegocioPresupuestoParaFacturaNormal(presupuesto, request.presupuestoId(), usuarioId);
-            }
+            validarReglasNegocioPresupuestoParaFacturaNormal(presupuesto, request.presupuestoId(), usuarioId);
             presupuesto.setEstado(PresupuestoEstado.ACEPTADO);
         }
 

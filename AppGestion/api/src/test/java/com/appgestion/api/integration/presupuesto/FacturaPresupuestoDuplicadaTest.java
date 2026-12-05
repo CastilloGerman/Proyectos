@@ -22,6 +22,8 @@ import org.springframework.web.context.WebApplicationContext;
 import java.time.LocalDate;
 
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -117,6 +119,29 @@ class FacturaPresupuestoDuplicadaTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(facturaJson(presFacturado)))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void editarFactura_sinCambiarPresupuesto_conservaEstadoEnEjecucion() throws Exception {
+        long presId = crearPresupuesto(PresupuestoEstado.ACEPTADO);
+        long facturaId = facturarPresupuesto(presId);
+        mockMvc.perform(patch("/presupuestos/{id}/estado", presId)
+                        .with(PresupuestoIntegrationAuth.asUsuarioPresupuestos(userDetailsService))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"estado\":\"En ejecución\"}"))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(put("/facturas/{id}", facturaId)
+                        .with(PresupuestoIntegrationAuth.asUsuarioPresupuestos(userDetailsService))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(facturaJson(presId)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.presupuestoId").value(presId));
+
+        mockMvc.perform(get("/presupuestos/{id}", presId)
+                        .with(PresupuestoIntegrationAuth.asUsuarioPresupuestos(userDetailsService)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.estado").value(PresupuestoEstado.EN_EJECUCION));
     }
 
     private long facturarPresupuesto(long presId) throws Exception {
