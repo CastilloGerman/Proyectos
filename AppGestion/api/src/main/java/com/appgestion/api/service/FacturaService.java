@@ -197,6 +197,8 @@ public class FacturaService {
                     "No se puede cambiar ni quitar el presupuesto de una factura de anticipo o factura final");
         }
 
+        // Factura normal: un presupuestoId vacío la desvincula. La factura sigue siendo editable
+        // y el cambio queda en la pista de auditoría; no hay un bloqueo de inalterabilidad que lo impida.
         Presupuesto presupuesto = mismoPresupuesto ? factura.getPresupuesto() : null;
         if (request.presupuestoId() != null && !mismoPresupuesto) {
             presupuesto = presupuestoRepository.findByIdAndUsuarioId(request.presupuestoId(), usuarioId)
