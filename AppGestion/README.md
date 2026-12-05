@@ -43,13 +43,15 @@ Versiones tomadas de `pom.xml`, `api/pom.xml`, `frontend/package.json` y `.nvmrc
 | Tecnología | Versión / criterio |
 |------------|-------------------|
 | **Java** | **21** (`java.version` en `pom.xml` raíz) |
-| **Spring Boot** | **4.1.0** (parent `spring-boot-starter-parent` en `pom.xml` raíz) |
-| **Maven** | **3.9+**, o el **Maven Wrapper** del repo (`mvnw`, `mvnw.cmd`) |
-| **Node.js** | **`>=24.14.1`** (`engines` en `frontend/package.json`; `.nvmrc`: `24.14.1`) |
-| **Angular** | **^21.2** (`@angular/core` y paquetes alineados en `frontend/package.json`) |
-| **Angular CLI** | **^21.2** (`devDependencies`) |
-| **TypeScript** | **^6.0** (`frontend/package.json`) |
+| **Spring Boot** | **4.1.3** (parent `spring-boot-starter-parent` en `pom.xml` raíz) |
+| **Maven** | **3.10+**, o el **Maven Wrapper 3.10.2** del repo (`mvnw`, `mvnw.cmd`) |
+| **Node.js** | **`>=24.22.1`** (`engines` en `frontend/package.json`; `.nvmrc`: `24.22.1`) |
+| **Angular** | **21.2.27** (`@angular/core` y paquetes alineados en `frontend/package.json`) |
+| **Angular CLI** | **21.2.32** (`devDependencies`) |
+| **TypeScript** | **5.9.3** (`frontend/package.json`; Angular 21 exige `<6.0`) |
 | **PostgreSQL** | Servidor accesible por JDBC. Por defecto, host `localhost`, puerto **5432** y base **`appgestion`** (`PGHOST`, `PGPORT`, `PGDATABASE` o `SPRING_DATASOURCE_URL`) |
+
+Dependencias relevantes: **OpenPDF 3.0.7** (PDF fijado a **1.7** con `setPdfVersion("1.7")`, sobrecarga `String`; paquete `org.openpdf.*`), **Testcontainers 1.21.2**, **`@ngx-translate` 17.0.0** (v18 pendiente, P1), **Stripe 25.6.0**, **Bucket4j 8.10.1** y **googleauth 1.5.0** (migraciones mayores pendientes, P2). Los logos de usuario pasan por `LogoImageValidator` y `EmpresaService` (400 KB, 4000 px por lado, 8 MP, validación de cabecera); el riesgo residual de OpenPDF queda **mitigado**, no eliminado. Detalle: [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).
 
 ---
 
@@ -123,7 +125,7 @@ AppGestion/
 └── README.md
 ```
 
-El workflow de CI está en la raíz del repositorio Git, en [`../.github/workflows/ci.yml`](../.github/workflows/ci.yml): `mvn -B -f api/pom.xml verify`, `npm ci`, `npm run build` y `npm audit` del frontend.
+El workflow de CI está en la raíz del repositorio Git, en [`../.github/workflows/ci.yml`](../.github/workflows/ci.yml): `./mvnw -v` y `./mvnw -B -f api/pom.xml verify`, con un guard que exige que `PostgresFlywayValidationTest` se ejecute (no se omita) y un escaneo Trivy informativo; en frontend, `npm ci`, `npm run build`, `npm test -- --watch=false`, auditoría de producción bloqueante y auditoría completa informativa.
 
 ---
 
@@ -293,12 +295,14 @@ Documentación: [Stripe subscription upsells](https://docs.stripe.com/payments/c
 
 | Módulo | Comando | Runner / notas |
 |--------|---------|----------------|
-| **API** | `.\mvnw.cmd -pl api test` desde `AppGestion`, o `mvn test` desde `api/` | JUnit 5, Mockito, ArchUnit. CI usa `mvn -B -f api/pom.xml verify` |
+| **API** | `.\mvnw.cmd -pl api test` desde `AppGestion`, o `mvn test` desde `api/` | JUnit 5, Mockito, ArchUnit. CI usa `./mvnw -B -f api/pom.xml verify` |
 | **Frontend** | `npm test` desde `frontend/` | Vitest vía `ng test` (`@angular/build:unit-test`) |
 
-La mayoría de tests de API usan el perfil `test` con **H2 en memoria** (`application-test.properties`: Flyway desactivado, `ddl-auto=create-drop`). `PostgresFlywayValidationTest` arranca **PostgreSQL 16** con Testcontainers y se omite si no hay Docker.
+La mayoría de tests de API usan el perfil `test` con **H2 en memoria** (`application-test.properties`: Flyway desactivado, `ddl-auto=create-drop`). `PostgresFlywayValidationTest` arranca **PostgreSQL 16** con Testcontainers y se omite localmente si no hay Docker. En CI (`ubuntu-latest` con Docker) un guard falla si el test no se ejecuta o queda `skipped`.
 
 El frontend cubre auth, cálculos de presupuesto y cobro, servicios HTTP, i18n y piezas de cuenta, gastos, fiscal y consentimiento de cookies.
+
+**Última validación P0 (2026-12-05):** backend **684 tests, 0 fallos, 6 skipped** (`.\mvnw.cmd -B clean verify` en Windows; 673 previos + 11 nuevos: 8 de logo y 3 de versión PDF 1.7, con OpenPDF 3.0.7). Frontend **42 archivos, 320 tests** en el estado commiteado (`npm test -- --watch=false`, worktree limpio, Node 24.22.1) y build correcto; el árbol de trabajo con las 6 specs de dashboard aún sin commitear (29 casos, fuera de P0) da 48 archivos/349 tests. Los tests de PostgreSQL real con Testcontainers no se ejecutaron localmente por ausencia de Docker; CI los exige. La validación del árbol de trabajo usó **Node 24.19.0**, por debajo del mínimo `>=24.22.1`; la del estado commiteado usó 24.22.1 (CI usa `.nvmrc` 24.22.1). Detalle y pendientes: [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).
 
 ---
 

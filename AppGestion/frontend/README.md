@@ -4,7 +4,7 @@ Interfaz web **Angular 21** para el SaaS de gestión de presupuestos y facturas.
 
 ## Requisitos
 
-- Node.js **24.14.1** LTS (`>=24.14.1`; ver `.nvmrc` en la raíz del monorepo)
+- Node.js **24.22.1** LTS (`>=24.22.1`; ver `.nvmrc` en la raíz del monorepo)
 - npm (incluido con Node; suele ser 11.x con Node 24)
 
 ## Instalación
@@ -41,6 +41,8 @@ npm test
 
 Runner: **Vitest** vía `ng test` (builder `@angular/build:unit-test` en `angular.json`).
 
+> Nota P0 (2026-12-05): el estado commiteado se validó con Node **24.22.1**: **42 archivos, 320 tests**, 0 fallos. El árbol de trabajo con las 6 specs de dashboard aún sin commitear (29 casos, fuera de P0) da 48 archivos/349 tests y se ejecutó antes con Node 24.19.0. CI usa `.nvmrc` 24.22.1.
+
 Cobertura principal:
 
 | Área | Ubicación | Qué valida |
@@ -68,12 +70,14 @@ src/app/
 
 | Paquete | Versión | Uso |
 |---------|---------|-----|
-| @angular/core | ^21.2 | Framework |
-| @angular/material | ^21.2 | Componentes UI |
-| @angular/router | ^21.2 | Navegación |
-| @ngx-translate/core | ^17.0 | Traducciones |
-| typescript | ^6.0 | Compilación |
-| vitest | ^4.1 | Tests unitarios |
-| rxjs | ~7.8 | Reactividad |
+| @angular/core | 21.2.27 | Framework |
+| @angular/material | 21.2.14 | Componentes UI |
+| @angular/router | 21.2.27 | Navegación |
+| @ngx-translate/core | 17.0.0 | Traducciones (v18 requiere migración, P1) |
+| typescript | 5.9.3 | Compilación (Angular 21 exige `<6.0`) |
+| vitest | 4.1.12 | Tests unitarios |
+| jsdom | 29.1.1 | DOM en tests |
+| zone.js | 0.16.3 | Change detection |
+| rxjs | 7.8.x | Reactividad |
 
 Detalle completo: [`docs/DEPENDENCIES.md`](../docs/DEPENDENCIES.md).
