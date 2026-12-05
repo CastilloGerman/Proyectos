@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { of, Subject, throwError } from 'rxjs';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PresupuestoIaBorradorResponse, PresupuestoIaRequestError } from '../../../core/models/presupuesto-ia.model';
 import { PresupuestoIaService } from '../../../core/services/presupuesto-ia.service';
 import { PresupuestoIaPanelComponent } from './presupuesto-ia-panel.component';
@@ -56,6 +56,11 @@ describe('PresupuestoIaPanelComponent', () => {
     fixture = TestBed.createComponent(PresupuestoIaPanelComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    TestBed.resetTestingModule();
   });
 
   it('emits an unpersisted draft and shows an existing-budget warning', () => {
