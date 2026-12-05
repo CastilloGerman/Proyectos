@@ -5,6 +5,7 @@ import com.appgestion.api.repository.ProcessedStripeEventRepository;
 import com.appgestion.api.service.stripe.StripeSubscriptionFetcher;
 import com.appgestion.api.service.stripe.StripeWebhookEventParser;
 import com.appgestion.api.service.stripe.StripeWebhookProcessingResult;
+import com.appgestion.api.service.stripe.StripeWebhookRetryableException;
 import com.appgestion.api.util.LogSanitizer;
 import com.stripe.exception.SignatureVerificationException;
 import com.stripe.exception.StripeException;
@@ -18,6 +19,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Set;
 
 @Service
 public class DefaultStripeWebhookService implements StripeWebhookService {
@@ -34,6 +37,16 @@ public class DefaultStripeWebhookService implements StripeWebhookService {
     private static final String EVENT_INVOICE_PAID = "invoice.paid";
     private static final String EVENT_INVOICE_PAYMENT_FAILED = "invoice.payment_failed";
     private static final String EVENT_INVOICE_PAYMENT_ACTION_REQUIRED = "invoice.payment_action_required";
+
+    /** Debe coincidir con los casos de {@link #dispatch}. */
+    private static final Set<String> HANDLED_EVENT_TYPES = Set.of(
+            EVENT_CHECKOUT_SESSION_COMPLETED,
+            EVENT_CUSTOMER_SUBSCRIPTION_CREATED,
+            EVENT_CUSTOMER_SUBSCRIPTION_UPDATED,
+            EVENT_CUSTOMER_SUBSCRIPTION_DELETED,
+            EVENT_INVOICE_PAID,
+            EVENT_INVOICE_PAYMENT_FAILED,
+            EVENT_INVOICE_PAYMENT_ACTION_REQUIRED);
 
     private static final String STRIPE_SUBSCRIPTION_PAST_DUE = "past_due";
 
@@ -86,11 +99,21 @@ public class DefaultStripeWebhookService implements StripeWebhookService {
         processedEventRepository.save(processed);
 
         StripeObject dataObject = event.getDataObjectDeserializer().getObject().orElse(null);
-        if (dataObject != null) {
+        if (dataObject == null) {
+            if (event.getType() != null && HANDLED_EVENT_TYPES.contains(event.getType())) {
+                log.error("Stripe webhook {} ({}): objeto no deserializable (version de API distinta?); se fuerza reintento",
+                        event.getId(), event.getType());
+                throw new StripeWebhookRetryableException("data.object no deserializable");
+            }
+            log.debug("Stripe webhook {} ({}) ignorado: objeto no deserializable", event.getId(), event.getType());
+            return StripeWebhookProcessingResult.ok();
+        }
+
+        try {
             dispatch(event.getId(), event.getType(), dataObject);
-        } else {
-            log.warn("Stripe webhook {} ({}): objeto no deserializable (version de API distinta?); se marca como procesado sin efecto",
-                    event.getId(), event.getType());
+        } catch (StripeWebhookRetryableException e) {
+            log.error("Stripe webhook {} ({}): procesamiento incompleto; se fuerza reintento", event.getId(), event.getType());
+            throw e;
         }
 
         return StripeWebhookProcessingResult.ok();
@@ -141,7 +164,7 @@ public class DefaultStripeWebhookService implements StripeWebhookService {
             subscription = subscriptionFetcher.fetch(subscriptionId);
         } catch (StripeException e) {
             log.warn("checkout.session.completed: no se pudo cargar suscripción {}: {}", subscriptionId, e.getMessage());
-            return;
+            throw new StripeWebhookRetryableException("no se pudo cargar la suscripcion", e);
         }
 
         subscriptionService.syncFromStripeSubscription(subscription, usuarioId, customerId);
