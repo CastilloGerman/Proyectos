@@ -25,8 +25,11 @@ jobs:
           cache: maven
       - name: Verificar Maven Wrapper
         run: ./mvnw -v
+      - name: Comprobar API de Docker
+        run: docker version
+      # TODO(B1): retirar -Dapi.version cuando Testcontainers 2.x soporte la API Docker del runner.
       - name: Tests backend
-        run: ./mvnw -B -f api/pom.xml verify
+        run: ./mvnw -B -f api/pom.xml verify -Dapi.version=1.44
       - name: Comprobar PostgreSQL/Flyway real
         run: |
           report=$(find api/target/surefire-reports -name 'TEST-*PostgresFlywayValidationTest.xml' -print -quit)
