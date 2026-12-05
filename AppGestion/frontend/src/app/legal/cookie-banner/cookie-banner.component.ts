@@ -11,7 +11,8 @@ import { CookieConsentService } from '../../core/consent/cookie-consent.service'
       <div class="cookie-banner" role="dialog" aria-label="Consentimiento de cookies">
         <p>
           Usamos cookies necesarias para el funcionamiento del servicio y,
-          con tu consentimiento, cookies analíticas para mejorar Noemi.
+          con tu consentimiento, analítica de uso de Vercel para mejorar Noemi.
+          Esa analítica, en el código de la aplicación, no escribe cookies.
           <a routerLink="/cookies">Más información</a>
         </p>
         <button type="button" class="btn-reject" (click)="consent.reject()">Rechazar</button>

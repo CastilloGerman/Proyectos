@@ -18,17 +18,16 @@
   <h3>Cookies de terceros necesarias para funciones concretas</h3>
   <ul>
     <li><strong>Google Identity Services</strong> — Cookies técnicas al usar «Iniciar sesión con Google». Tercero: Google LLC. Solo si eliges ese método de acceso.</li>
-    <li><strong>Cloudflare</strong> — Cookies de seguridad y rendimiento del proxy/CDN (p. ej. <code>__cf_bm</code>). Tercero: Cloudflare, Inc.</li>
   </ul>
 
-  <h3>Cookies analíticas (requieren consentimiento)</h3>
+  <h3>Analítica (requiere consentimiento)</h3>
   <ul>
-    <li><strong>_ga, _ga_*</strong> — Google Analytics. Analiza el uso de la aplicación de forma anónima. Duración: 2 años. Tercero: Google LLC.</li>
+    <li><strong>Vercel Web Analytics</strong> — Se carga solo si aceptas, mediante <code>inject()</code> de <code>@vercel/analytics</code>. En producción inserta el script <code>/_vercel/insights/script.js</code>. Ese código no escribe cookies ni usa localStorage ni sessionStorage. Tercero: Vercel Inc. El script lo sirve Vercel y no está en este repositorio: [RELLENA: almacenamiento del script remoto, si lo hay].</li>
   </ul>
 
   <h3>Cookies de preferencias (requieren consentimiento)</h3>
   <ul>
-    <li><strong>cookie_consent</strong> — Guarda tu preferencia sobre cookies analíticas. Duración: 1 año. Propia (localStorage).</li>
+    <li><strong>cookie_consent</strong> — Guarda si aceptas o rechazas la analítica. Sin caducidad en el código: permanece en localStorage hasta que se borre. Propia (localStorage).</li>
     <li><strong>appgestion-theme</strong> — Modo oscuro o claro de la interfaz. Duración: persistente. Propia (localStorage).</li>
   </ul>
 

@@ -36,10 +36,12 @@
   <p>Tus datos pueden ser accedidos por los siguientes proveedores, que actúan como encargados de tratamiento o, en su caso, como responsables independientes cuando corresponda a su propio servicio:</p>
   <ul>
     <li><strong>Stripe, Inc.</strong> — procesamiento de pagos, suscripciones y facturación del servicio (EE.UU., con cláusulas contractuales tipo).</li>
-    <li><strong>Railway Corp.</strong> — alojamiento de la API, frontend y base de datos PostgreSQL (EE.UU.).</li>
+    <li><strong>Vercel Inc.</strong> — alojamiento del frontend y ejecución de la API (encargado del tratamiento). Región de las funciones: [RELLENA]. Garantía de la transferencia internacional: [RELLENA]. Con tu consentimiento, analítica de uso (Vercel Web Analytics): el código de la aplicación no escribe cookies ni usa localStorage ni sessionStorage; inserta el script <code>/_vercel/insights/script.js</code>.</li>
+    <li><strong>Neon, Inc.</strong> — base de datos PostgreSQL (encargado del tratamiento). Región: [RELLENA]. Garantía de la transferencia internacional: [RELLENA].</li>
     <li><strong>Resend, Inc.</strong> — envío de emails transaccionales del sistema (recuperación de contraseña, avisos, etc.) (EE.UU., con cláusulas contractuales tipo).</li>
-    <li><strong>Cloudflare, Inc.</strong> — CDN, DNS, certificados y protección de red del sitio (global).</li>
-    <li><strong>Google LLC</strong> — inicio de sesión con Google (Google Identity Services); conexión OAuth de Gmail para enviar presupuestos y facturas desde tu cuenta; y, con tu consentimiento, Google Analytics (EE.UU., con cláusulas contractuales tipo cuando aplique).</li>
+    <li><strong>Cloudflare, Inc.</strong> — DNS del dominio. [RELLENA: ubicación de los datos y garantía de transferencia]</li>
+    <li><strong>Google LLC</strong> — inicio de sesión con Google (Google Identity Services); conexión OAuth de Gmail para enviar presupuestos y facturas desde tu cuenta (EE.UU., con cláusulas contractuales tipo cuando aplique).</li>
+    <li><strong>Google Gemini (Google LLC)</strong> — solo si usas estas funciones y la IA está activada. Para un borrador de presupuesto se envía el texto que escribes o dictas (hasta 8.000 caracteres) y candidatos de tu catálogo (identificador, nombre y unidad; no el precio). Si ese texto incluye nombre o teléfono de un cliente, también se envían; no se envía la ficha del cliente guardada en Noemi. Para leer una factura o un ticket se envía el archivo (JPEG, PNG, WEBP o PDF) y, con él, lo que se vea en el documento, incluido un NIF si aparece; la petición pide al modelo que no devuelva ese número. Región: [RELLENA]. Garantía de la transferencia internacional: [RELLENA].</li>
     <li><strong>Microsoft Corporation</strong> — conexión OAuth de Outlook / Microsoft 365 para enviar presupuestos y facturas desde tu cuenta de correo (EE.UU., con cláusulas contractuales tipo).</li>
   </ul>
   <p>Los tokens OAuth de correo se almacenan cifrados y solo se usan para enviar mensajes que tú inicias desde Noemi. No vendemos ni cedemos tus datos a terceros con fines comerciales.</p>
