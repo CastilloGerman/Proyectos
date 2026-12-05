@@ -190,6 +190,12 @@ public class FacturaService {
         Long presupuestoVinculadoId = factura.getPresupuesto() != null ? factura.getPresupuesto().getId() : null;
         boolean mismoPresupuesto = request.presupuestoId() != null
                 && request.presupuestoId().equals(presupuestoVinculadoId);
+        boolean ventaConAnticipo = factura.getTipoFactura() == TipoFactura.ANTICIPO
+                || factura.getTipoFactura() == TipoFactura.FINAL_CON_ANTICIPO;
+        if (ventaConAnticipo && !mismoPresupuesto) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "No se puede cambiar ni quitar el presupuesto de una factura de anticipo o factura final");
+        }
 
         Presupuesto presupuesto = mismoPresupuesto ? factura.getPresupuesto() : null;
         if (request.presupuestoId() != null && !mismoPresupuesto) {
