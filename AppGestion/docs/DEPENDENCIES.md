@@ -152,7 +152,7 @@ Con esto, un security update de una dependencia bloqueada **sigue generando PR**
 ## CI/CD y controles de seguridad
 
 - **GitHub Actions:** `actions/checkout@v7`, `actions/setup-java@v6`, `actions/setup-node@v7`, `actions/dependency-review-action@v5.0.1`.
-- **Backend CI:** `./mvnw -v`, `./mvnw -B -f api/pom.xml verify`, guard de `PostgresFlywayValidationTest` y escaneo Trivy informativo (`aquasecurity/trivy-action@v0.36.0`).
+- **Backend CI:** `./mvnw -v`, `./mvnw -B -f api/pom.xml verify` (sin `-Dapi.version=1.44`; el workaround se retiró en B1 porque docker-java 3.7.1 negocia la API del runner), guard de `PostgresFlywayValidationTest` y escaneo Trivy informativo (`aquasecurity/trivy-action@v0.36.0`).
 - **Frontend CI:** `npm ci`, `npm run build`, `npm test -- --watch=false`, auditoría de producción bloqueante (`npm audit --omit=dev --audit-level=high`) y auditoría completa informativa (incluye dependencias de desarrollo).
 - **Dependabot:** Maven apunta a `/AppGestion` para cubrir el parent de Spring Boot y el módulo `api`; también vigila npm, Docker y GitHub Actions. Los bloqueos P1/P2 usan `ignore.update-types` (no `versions`) para no silenciar security updates; cada bloqueo lleva su TODO para retirarlo al abrir la fase.
 - **SCA backend:** Dependabot (actualizaciones de seguridad), `dependency-review-action` en pull requests y Trivy informativo en CI. No se añadió OWASP Dependency-Check en P0 porque requiere clave de API del NVD y una ejecución programada que aún no está validada; queda como mejora P1.
