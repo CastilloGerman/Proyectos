@@ -685,7 +685,8 @@
     "attachmentsTitle": "Foto și semnătură",
     "workPhoto": "Foto lucrării",
     "clientSignature": "Semnătura clientului",
-    "noAttachments": "Acest deviz nu are foto sau semnătură."
+    "noAttachments": "Acest deviz nu are foto sau semnătură.",
+    "nameRequired": "este obligatoriu"
   },
   "calcM2": {
     "includeDetailToggle": "Include detaliul zonelor în descriere",

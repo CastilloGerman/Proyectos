@@ -685,7 +685,8 @@
     "attachmentsTitle": "Photo et signature",
     "workPhoto": "Photo du travail",
     "clientSignature": "Signature du client",
-    "noAttachments": "Ce devis n’a ni photo ni signature."
+    "noAttachments": "Ce devis n’a ni photo ni signature.",
+    "nameRequired": "est obligatoire"
   },
   "calcM2": {
     "includeDetailToggle": "Inclure le détail des zones dans la description",

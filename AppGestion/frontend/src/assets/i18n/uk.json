@@ -685,7 +685,8 @@
     "attachmentsTitle": "Фото і підпис",
     "workPhoto": "Фото роботи",
     "clientSignature": "Підпис клієнта",
-    "noAttachments": "У цього кошторису немає фото чи підпису."
+    "noAttachments": "У цього кошторису немає фото чи підпису.",
+    "nameRequired": "є обов'язковим"
   },
   "calcM2": {
     "includeDetailToggle": "Додати деталі зон до опису",
