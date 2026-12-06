@@ -4,7 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Factura } from '../../../core/models/factura.model';
 import { FacturaService } from '../../../core/services/factura.service';
 import { EnviarEmailDialogComponent } from '../../../shared/enviar-email-dialog/enviar-email-dialog.component';
@@ -12,7 +12,7 @@ import { EnviarEmailDialogComponent } from '../../../shared/enviar-email-dialog/
 @Component({
   selector: 'app-enviar-factura',
   standalone: true,
-  imports: [CommonModule, MatButtonModule, MatDialogModule, MatIconModule, MatSnackBarModule, TranslateModule],
+  imports: [CommonModule, MatButtonModule, MatDialogModule, MatIconModule, MatSnackBarModule, TranslatePipe],
   template: `
     <div class="share-options">
       <button mat-raised-button color="primary" type="button" (click)="compartir()" [disabled]="loading || !pdfReady">

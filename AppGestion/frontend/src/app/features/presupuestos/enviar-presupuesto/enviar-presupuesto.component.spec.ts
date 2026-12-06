@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { TranslateModule } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ClienteService } from '../../../core/services/cliente.service';
 import { PresupuestoService } from '../../../core/services/presupuesto.service';
 import { AuthService } from '../../../core/auth/auth.service';
 import { construirMensajePresupuesto, construirUrlWhatsApp, EnviarPresupuestoComponent, normalizarTelefonoInternacional } from './enviar-presupuesto.component';
+import { provideTranslateTesting } from '../../../testing/translate-testing';
 
 describe('EnviarPresupuestoComponent', () => {
   afterEach(() => vi.restoreAllMocks());
@@ -30,8 +30,8 @@ describe('EnviarPresupuestoComponent', () => {
 
   it('renders share buttons without needing an expand flag', () => {
     TestBed.configureTestingModule({
-      imports: [EnviarPresupuestoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [EnviarPresupuestoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: {} },
         { provide: ClienteService, useValue: {} },
         { provide: AuthService, useValue: { user: () => ({ nombre: 'Empresa' }) } },
@@ -56,8 +56,8 @@ describe('EnviarPresupuestoComponent', () => {
       crearEnlace: vi.fn(() => of({ url: 'https://example.test/p/token', expiraAt: '2027-01-01T00:00:00Z' })),
     };
     TestBed.configureTestingModule({
-      imports: [EnviarPresupuestoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [EnviarPresupuestoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: presupuestoApi },
         { provide: ClienteService, useValue: {} },
         { provide: AuthService, useValue: { user: () => ({ nombre: 'Empresa' }) } },
@@ -91,8 +91,8 @@ describe('EnviarPresupuestoComponent', () => {
       marcarEnviado: vi.fn(() => of(void 0)),
     };
     TestBed.configureTestingModule({
-      imports: [EnviarPresupuestoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [EnviarPresupuestoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: presupuestoApi },
         { provide: ClienteService, useValue: {} },
         { provide: AuthService, useValue: { user: () => ({ nombre: 'Empresa' }) } },

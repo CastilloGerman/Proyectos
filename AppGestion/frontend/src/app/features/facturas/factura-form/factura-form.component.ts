@@ -24,7 +24,7 @@ import { Material } from '../../../core/models/material.model';
 import { Factura, FacturaCobro, FacturaItemRequest, FacturaRequest } from '../../../core/models/factura.model';
 import { MemoriaTipoIva } from './factura-iva-cabecera';
 import { startWith } from 'rxjs';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { EnviarFacturaComponent } from '../enviar-factura/enviar-factura.component';
 
 @Component({
@@ -42,7 +42,7 @@ import { EnviarFacturaComponent } from '../enviar-factura/enviar-factura.compone
         MatCheckboxModule,
         MatSnackBarModule,
         MatDividerModule,
-        TranslateModule,
+        TranslatePipe,
         EnviarFacturaComponent,
     ],
     template: `

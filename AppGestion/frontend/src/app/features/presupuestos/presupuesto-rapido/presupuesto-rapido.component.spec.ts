@@ -3,7 +3,7 @@ import { isDevMode, signal } from '@angular/core';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { provideRouter } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 import { of, Subject, throwError } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PresupuestoRapidoComponent } from './presupuesto-rapido.component';
@@ -14,6 +14,7 @@ import { AuthService } from '../../../core/auth/auth.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PresupuestoIaService } from '../../../core/services/presupuesto-ia.service';
 import { PresupuestoIaBorradorResponse, PresupuestoIaRequestError } from '../../../core/models/presupuesto-ia.model';
+import { provideTranslateTesting } from '../../../testing/translate-testing';
 
 describe('PresupuestoRapidoComponent', () => {
   let fixture: ComponentFixture<PresupuestoRapidoComponent>;
@@ -55,8 +56,8 @@ describe('PresupuestoRapidoComponent', () => {
     clienteService.create.mockReturnValue(of({ ...cliente, telefono: '600111222' }));
 
     await TestBed.configureTestingModule({
-      imports: [PresupuestoRapidoComponent, HttpClientTestingModule, NoopAnimationsModule, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoRapidoComponent, HttpClientTestingModule, NoopAnimationsModule],
+      providers: [...provideTranslateTesting(), 
         provideRouter([]),
         { provide: PresupuestoService, useValue: presupuestoService },
         { provide: ClienteService, useValue: clienteService },

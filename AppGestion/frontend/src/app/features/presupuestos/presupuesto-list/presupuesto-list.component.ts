@@ -23,7 +23,7 @@ import { ConfigEmpresaDialogComponent } from '../../../shared/config-empresa-dia
 import { EnviarEmailDialogComponent } from '../../../shared/enviar-email-dialog/enviar-email-dialog.component';
 import { CompletarClienteFiscalDialogComponent } from '../completar-cliente-fiscal-dialog/completar-cliente-fiscal-dialog.component';
 import { Observable } from 'rxjs';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { presupuestoSePuedeFacturar } from '../../../core/utils/presupuesto-facturable.util';
 
 @Component({
@@ -44,7 +44,7 @@ import { presupuestoSePuedeFacturar } from '../../../core/utils/presupuesto-fact
         MatSortModule,
         MatPaginatorModule,
         EstadoBadgeComponent,
-        TranslateModule,
+        TranslatePipe,
     ],
     template: `
     <div class="presupuesto-list">

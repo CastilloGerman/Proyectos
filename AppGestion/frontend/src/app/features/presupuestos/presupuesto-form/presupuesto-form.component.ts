@@ -29,7 +29,7 @@ import { CondicionesPresupuestoFormValue, PresupuestoCondicionDisponible } from 
 import { CondicionesPresupuestoComponent } from '../condiciones-presupuesto/condiciones-presupuesto.component';
 import { CalculadoraM2Component, CalculadoraResult } from '../calculadora-m2/calculadora-m2.component';
 import { HintBannerComponent } from '../../../shared/hint-banner/hint-banner.component';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { calcularPresupuestoCostes } from '../../../core/utils/presupuesto-costes.util';
 import {
   esSugerenciaPresupuestoIaSegura,
@@ -62,7 +62,7 @@ import { PresupuestoIaPriceInfoComponent } from '../presupuesto-ia-panel/presupu
         MatDialogModule,
         FormsModule,
         CondicionesPresupuestoComponent,
-        TranslateModule,
+        TranslatePipe,
         HintBannerComponent,
         EnviarPresupuestoComponent,
         PresupuestoIaPanelComponent,

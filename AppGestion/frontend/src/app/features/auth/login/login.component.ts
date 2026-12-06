@@ -11,7 +11,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { Subscription } from 'rxjs';
 import { AuthService } from '../../../core/auth/auth.service';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AnimatedBackgroundComponent } from '../../../shared/animated-background/animated-background.component';
 import { LegalFooterComponent } from '../../../legal/legal-footer/legal-footer.component';
 
@@ -55,7 +55,7 @@ function onGisCredential(response: { credential?: string }): void {
         MatProgressSpinnerModule,
         MatSnackBarModule,
         AboutComponent,
-        TranslateModule,
+        TranslatePipe,
         AnimatedBackgroundComponent,
         LegalFooterComponent,
     ],

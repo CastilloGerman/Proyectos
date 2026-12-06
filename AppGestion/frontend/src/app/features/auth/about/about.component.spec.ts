@@ -1,10 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AboutComponent } from './about.component';
+import { provideTranslateTesting } from '../../../testing/translate-testing';
 
 class MockIntersectionObserver {
   observe = vi.fn();
@@ -19,8 +20,8 @@ describe('AboutComponent', () => {
     vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
 
     await TestBed.configureTestingModule({
-      imports: [AboutComponent, TranslateModule.forRoot()],
-      providers: [provideRouter([])],
+      imports: [AboutComponent],
+      providers: [...provideTranslateTesting(), provideRouter([])],
     }).compileComponents();
 
     const translate = TestBed.inject(TranslateService);

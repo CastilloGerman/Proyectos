@@ -24,7 +24,7 @@ import { Gasto } from '../../core/models/gasto.model';
 import { EstadoBadgeComponent } from '../../shared/estado-badge/estado-badge.component';
 import { FacturaParcialImporteDialogComponent } from '../../shared/factura-parcial-importe-dialog/factura-parcial-importe-dialog.component';
 import { catchError, finalize, of } from 'rxjs';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { computeFacturaStats as estadisticasFactura, type FacturaStats, type SaludCobros } from './dashboard-factura-stats';
 import {
   computeGastoTrimestreStats as estadisticasGastoTrimestre,
@@ -75,7 +75,7 @@ export type { TopCliente } from './dashboard-top-clientes';
         MatSnackBarModule,
         RouterLink,
         EstadoBadgeComponent,
-        TranslateModule,
+        TranslatePipe,
     ],
     templateUrl: './dashboard.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,

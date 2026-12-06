@@ -10,7 +10,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { SupportApiService } from '../../../core/services/support-api.service';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-contactar-soporte',
@@ -25,7 +25,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
         MatIconModule,
         MatProgressSpinnerModule,
         MatSnackBarModule,
-        TranslateModule,
+        TranslatePipe,
     ],
     templateUrl: './contactar-soporte.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,

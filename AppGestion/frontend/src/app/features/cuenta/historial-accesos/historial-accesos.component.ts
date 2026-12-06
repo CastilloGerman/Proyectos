@@ -27,7 +27,7 @@ import {
   AuditAccessPageDto,
 } from '../../../core/services/audit-access-api.service';
 import { getApiErrorMessage } from '../../../core/http/api-error.util';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 const EVENT_CODES: readonly string[] = [
   'LOGIN_SUCCESS',
@@ -66,7 +66,7 @@ const EVENT_CODES: readonly string[] = [
         MatDividerModule,
         MatProgressSpinnerModule,
         MatSnackBarModule,
-        TranslateModule,
+        TranslatePipe,
     ],
     templateUrl: './historial-accesos.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,

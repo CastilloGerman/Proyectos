@@ -17,7 +17,7 @@ import { ConfigService } from '../../../core/services/config.service';
 import { Empresa } from '../../../core/models/empresa.model';
 import { formatIbanDisplay, ibanValidator, normalizarIbanParaValidar } from '../../../shared/validators/iban.validator';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { map } from 'rxjs';
 
 const BIZUM_MOVIL_ES = /^[6-9]\d{8}$/;
@@ -57,7 +57,7 @@ function bizumOpcionalValidator(): ValidatorFn {
         MatDividerModule,
         MatSlideToggleModule,
         MatCheckboxModule,
-        TranslateModule,
+        TranslatePipe,
     ],
     templateUrl: './metodos-pago.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,

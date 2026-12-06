@@ -6,7 +6,7 @@ import { inject as injectAnalytics } from '@vercel/analytics';
 import { AuthService } from './core/auth/auth.service';
 import { NotificacionesService } from './core/services/notificaciones.service';
 import { CookieConsentService } from './core/consent/cookie-consent.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AppAuthenticatedShellComponent } from './app-authenticated-shell/app-authenticated-shell.component';
 import { LanguageSwitcherComponent } from './shared/language-switcher/language-switcher.component';
 import { CookieBannerComponent } from './legal/cookie-banner/cookie-banner.component';
@@ -18,7 +18,7 @@ import { isLegalPath } from './legal/legal-paths';
   imports: [
     RouterOutlet,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
     AppAuthenticatedShellComponent,
     LanguageSwitcherComponent,
     CookieBannerComponent,

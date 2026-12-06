@@ -14,7 +14,7 @@ import { Clipboard, ClipboardModule } from '@angular/cdk/clipboard';
 import { AuthService } from '../../core/auth/auth.service';
 import { NOEMI_SITE_HOST, NOEMI_SITE_ORIGIN } from '../../core/constants/noemi-site.constants';
 import { environment } from '../../../environments/environment';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { messageFromHttpError } from '../utils/http-error-message.util';
 
 @Component({
@@ -32,7 +32,7 @@ import { messageFromHttpError } from '../utils/http-error-message.util';
         MatMenuModule,
         MatDividerModule,
         ClipboardModule,
-        TranslateModule,
+        TranslatePipe,
     ],
     template: `
     <h2 mat-dialog-title class="dialog-title">{{ 'invite.dialogTitle' | translate }}</h2>

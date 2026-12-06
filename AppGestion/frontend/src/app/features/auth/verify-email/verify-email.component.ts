@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '../../../core/auth/auth.service';
 
 type VerifyState = 'verifying' | 'ok' | 'invalid';
@@ -11,7 +11,7 @@ type VerifyState = 'verifying' | 'ok' | 'invalid';
 /** Destino del enlace de confirmación de email enviado al registrarse (`/verify-email?token=...`). */
 @Component({
   selector: 'app-verify-email',
-  imports: [RouterLink, MatButtonModule, MatProgressSpinnerModule, TranslateModule],
+  imports: [RouterLink, MatButtonModule, MatProgressSpinnerModule, TranslatePipe],
   template: `
     <div class="verify-wrapper">
       <div class="verify-card">

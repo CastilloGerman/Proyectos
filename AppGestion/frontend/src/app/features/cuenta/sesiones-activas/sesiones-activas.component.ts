@@ -10,7 +10,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { AuthService } from '../../../core/auth/auth.service';
 import { SesionDispositivoDto } from '../../../core/auth/models/auth.model';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-sesiones-activas',
@@ -23,7 +23,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
         MatDividerModule,
         RouterLink,
         DatePipe,
-        TranslateModule,
+        TranslatePipe,
     ],
     templateUrl: './sesiones-activas.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,

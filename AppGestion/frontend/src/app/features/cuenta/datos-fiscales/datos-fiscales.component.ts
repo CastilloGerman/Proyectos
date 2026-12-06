@@ -14,7 +14,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { ConfigService } from '../../../core/services/config.service';
 import { Empresa } from '../../../core/models/empresa.model';
 import { nifIvaIntraValidator } from '../../../shared/validators/nif-iva-intra.validator';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 /** Value persisted in API (Spanish labels); translated label via `labelKey`. */
 type FiscalRegimenOption = { readonly value: string; readonly labelKey: string };
@@ -52,7 +52,7 @@ const REGIMEN_DEFAULT_VALUE = REGIMEN_DEFS[0].value;
         MatProgressSpinnerModule,
         MatSnackBarModule,
         MatDividerModule,
-        TranslateModule,
+        TranslatePipe,
     ],
     templateUrl: './datos-fiscales.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,

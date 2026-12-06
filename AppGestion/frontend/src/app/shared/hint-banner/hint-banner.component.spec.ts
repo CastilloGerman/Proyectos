@@ -1,14 +1,15 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { HintBannerComponent } from './hint-banner.component';
+import { provideTranslateTesting } from '../../testing/translate-testing';
 
 describe('HintBannerComponent', () => {
   let fixture: ComponentFixture<HintBannerComponent>;
 
   beforeEach(async () => {
     localStorage.clear();
-    await TestBed.configureTestingModule({ imports: [HintBannerComponent, TranslateModule.forRoot()] }).compileComponents();
+    await TestBed.configureTestingModule({ imports: [HintBannerComponent] , providers: [...provideTranslateTesting()] }).compileComponents();
     const translate = TestBed.inject(TranslateService);
     translate.setTranslation('es', { 'hint.translatedStep': 'Translated hint step' });
     translate.use('es');

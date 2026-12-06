@@ -10,7 +10,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ClienteService } from '../../../core/services/cliente.service';
 import { AuthService } from '../../../core/auth/auth.service';
 import { ClienteFacturaResumen, ClienteHistorialItem, ClientePanel, ClientePresupuestoResumen } from '../../../core/models/cliente-panel.model';
@@ -33,7 +33,7 @@ import { FacturaParcialImporteDialogComponent } from '../../../shared/factura-pa
         MatSnackBarModule,
         MatDialogModule,
         EstadoBadgeComponent,
-        TranslateModule,
+        TranslatePipe,
     ],
     template: `
     <div class="cliente-panel">

@@ -2,14 +2,14 @@ import { CommonModule } from '@angular/common';
 import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { PresupuestoPublico, PresupuestoRespuestaClienteOpcion } from '../../../core/models/presupuesto.model';
 import { PresupuestoService } from '../../../core/services/presupuesto.service';
 
 @Component({
   selector: 'app-presupuesto-publico',
   standalone: true,
-  imports: [CommonModule, TranslateModule],
+  imports: [CommonModule, TranslatePipe],
   template: `
     <main class="public-budget" aria-live="polite">
       @if (loading) {

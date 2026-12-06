@@ -17,7 +17,7 @@ import { daysFromTodayToDateEnd } from '../../../shared/utils/trial-days.util';
 import { finalize } from 'rxjs/operators';
 import { forkJoin } from 'rxjs';
 import { messageFromHttpError } from '../../../shared/utils/http-error-message.util';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-suscripcion-plan',
@@ -30,7 +30,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
         MatProgressSpinnerModule,
         MatSnackBarModule,
         MatDividerModule,
-        TranslateModule,
+        TranslatePipe,
     ],
     templateUrl: './suscripcion-plan.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
