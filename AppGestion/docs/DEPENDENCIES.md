@@ -2,7 +2,7 @@
 
 **Entorno recomendado:** JDK **21** (compilación y ejecución de la API), Node **24.22.1 LTS** (`>=24.22.1`) y npm **11.x** para el frontend, servidor **PostgreSQL 18+** (producción actual: **Neon 18.7 aarch64**; compatible con el driver JDBC gestionado por Spring Boot).
 
-**Última revisión:** P0 + cierre **FASE A** + **P0.1 (OpenPDF 3.0.7, PDF 1.7)**, **2026-12-05**. Versiones comprobadas con `npm ls`, `mvn dependency:list`, `./mvnw -v` (Git Bash/MSYS) y consultas a GitHub, Docker Hub y nodejs.org.
+**Última revisión:** P0 + cierre **FASE A** + **P0.1 (OpenPDF 3.0.7, PDF 1.7)** + **B1 (Testcontainers 2.0.5)**, **2026-12-06**. Versiones comprobadas con `npm ls`, `mvn dependency:list`, `./mvnw -v` (Git Bash/MSYS) y consultas a GitHub, Docker Hub, Maven Central y nodejs.org.
 
 Versiones de referencia: [`pom.xml`](../pom.xml) (parent BOM), [`api/pom.xml`](../api/pom.xml), [`frontend/package.json`](../frontend/package.json). Comandos de test: [README § Tests](../README.md#tests).
 
@@ -41,7 +41,7 @@ Parent BOM: **Spring Boot 4.1.3** (`spring-boot-starter-parent` en el `pom.xml` 
 | org.springframework.boot | spring-boot-starter-test-classic | 4.1.3 (BOM) | JUnit 5, Mockito, AssertJ |
 | org.springframework.security | spring-security-test | (BOM) | MockMvc + seguridad |
 | com.tngtech.archunit | archunit-junit5 | 1.5.1 | Reglas de capas (`ArchitectureTest`) |
-| org.testcontainers | junit-jupiter / postgresql | 1.21.2 (BOM) | Integración con PostgreSQL real |
+| org.testcontainers | testcontainers-junit-jupiter / testcontainers-postgresql | 2.0.5 (BOM) | Integración con PostgreSQL real (`postgres:18-alpine`) |
 | com.h2database | h2 | (BOM) | Perfil `test` en memoria |
 
 ## Frontend (npm)
@@ -85,7 +85,7 @@ Parent BOM: **Spring Boot 4.1.3** (`spring-boot-starter-parent` en el `pom.xml` 
 | GitHub Actions | checkout v4 / setup-java v4 / setup-node v4 / dependency-review v4 | checkout v7 / setup-java v6 / setup-node v7 / dependency-review v5.0.1 |
 | Dependabot Maven | `/AppGestion/api` | `/AppGestion` (parent + módulo) |
 
-No se actualizaron: Angular 22, Spring Boot 4.2, `@ngx-translate` 18, OpenPDF 4.x (exige Java 25), Testcontainers 2.x, Stripe, Bucket4j ni `googleauth`. Son migraciones P1/P2 y quedan bloqueadas para **version updates** en Dependabot; las **security updates siguen permitidas** (ver A4). OpenPDF 3.0.7 sí se aplicó en P0.1.
+No se actualizaron: Angular 22, Spring Boot 4.2, `@ngx-translate` 18, OpenPDF 4.x (exige Java 25), Stripe, Bucket4j ni `googleauth`. Son migraciones P1/P2 y quedan bloqueadas para **version updates** en Dependabot; las **security updates siguen permitidas** (ver A4). OpenPDF 3.0.7 sí se aplicó en P0.1. Testcontainers 2.0.5 sí se aplicó en B1 (módulos `testcontainers-junit-jupiter` y `testcontainers-postgresql`).
 
 ## Cierre P0 — FASE A (2026-12-04)
 
@@ -193,7 +193,6 @@ Los 6 tests omitidos son preexistentes: 2 por Docker ausente, 1 por dependencia 
 - Spring Boot 4.2 (última 4.2.x estable; Flyway 13.x vía BOM, sin fijar versión a mano).
 - Migración de `@ngx-translate` 17 → 18 (elimina `TranslateModule`, exige providers standalone).
 - OpenPDF 4.x cuando el proyecto migre a **JDK 25** (4.0 exige Java 25); 3.0.7 y el pin a PDF 1.7 ya están aplicados en P0.1.
-- Testcontainers 2.x (BOM 2.0.5; nuevas coordenadas `testcontainers-junit-jupiter`/`testcontainers-postgresql` e imports).
 - Resolver los avisos de desarrollo restantes del toolchain Angular.
 - Evaluar OWASP Dependency-Check con clave NVD y ejecución programada.
 
