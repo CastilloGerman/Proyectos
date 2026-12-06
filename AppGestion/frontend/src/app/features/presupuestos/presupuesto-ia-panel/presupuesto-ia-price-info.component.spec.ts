@@ -1,15 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { PresupuestoIaPriceInfoComponent } from './presupuesto-ia-price-info.component';
+import { provideTranslateTesting } from '../../../testing/translate-testing';
 
 describe('PresupuestoIaPriceInfoComponent', () => {
   let fixture: ComponentFixture<PresupuestoIaPriceInfoComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PresupuestoIaPriceInfoComponent, TranslateModule.forRoot()],
-    }).compileComponents();
+      imports: [PresupuestoIaPriceInfoComponent],
+    , providers: [...provideTranslateTesting()] }).compileComponents();
     const translate = TestBed.inject(TranslateService);
     translate.setTranslation('es', { budQuick: { ai: {
       dictatedPrice: 'Precio dictado',

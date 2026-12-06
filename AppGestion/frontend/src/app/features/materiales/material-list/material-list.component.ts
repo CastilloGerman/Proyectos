@@ -12,7 +12,7 @@ import { MaterialService } from '../../../core/services/material.service';
 import { Material } from '../../../core/models/material.model';
 import { ConfirmDialogComponent } from '../../../shared/confirm-dialog/confirm-dialog.component';
 import { HintBannerComponent } from '../../../shared/hint-banner/hint-banner.component';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-material-list',
@@ -25,7 +25,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
         MatSnackBarModule,
         MatTooltipModule,
         HintBannerComponent,
-        TranslateModule,
+        TranslatePipe,
     ],
     template: `
     <div class="material-list">

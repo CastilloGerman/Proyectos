@@ -3,12 +3,12 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { ActivatedRoute, provideRouter } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { TranslateModule } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { AuthService } from '../../../core/auth/auth.service';
 import { PresupuestoService } from '../../../core/services/presupuesto.service';
 import { PresupuestoListComponent } from './presupuesto-list.component';
+import { provideTranslateTesting } from '../../../testing/translate-testing';
 
 describe('PresupuestoListComponent AI create action', () => {
   let fixture: ComponentFixture<PresupuestoListComponent>;
@@ -17,8 +17,8 @@ describe('PresupuestoListComponent AI create action', () => {
   beforeEach(async () => {
     canMutate = false;
     await TestBed.configureTestingModule({
-      imports: [PresupuestoListComponent, NoopAnimationsModule, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoListComponent, NoopAnimationsModule],
+      providers: [...provideTranslateTesting(), 
         provideRouter([]),
         { provide: ActivatedRoute, useValue: { queryParams: of({}), snapshot: { queryParamMap: { get: () => null } } } },
         { provide: AuthService, useValue: { canMutate: () => canMutate } },

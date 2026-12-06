@@ -8,7 +8,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 export interface CalculadoraZona {
   area: number;
@@ -44,7 +44,7 @@ export interface Shape {
     MatIconModule,
     MatTooltipModule,
     MatCheckboxModule,
-    TranslateModule,
+    TranslatePipe,
   ],
   template: `
     <div class="calc-wrapper">

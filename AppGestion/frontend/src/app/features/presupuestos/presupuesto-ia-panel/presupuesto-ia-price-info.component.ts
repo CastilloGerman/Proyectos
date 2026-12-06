@@ -1,12 +1,12 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-presupuesto-ia-price-info',
   standalone: true,
-  imports: [DecimalPipe, MatIconModule, TranslateModule],
+  imports: [DecimalPipe, MatIconModule, TranslatePipe],
   template: `
     @if (priceOrigin === 'dictado') {
       <p class="price-badge">

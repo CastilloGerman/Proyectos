@@ -1,11 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 import { of, Subject, throwError } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PresupuestoIaBorradorResponse, PresupuestoIaRequestError } from '../../../core/models/presupuesto-ia.model';
 import { PresupuestoIaService } from '../../../core/services/presupuesto-ia.service';
 import { PresupuestoIaPanelComponent } from './presupuesto-ia-panel.component';
+import { provideTranslateTesting } from '../../../testing/translate-testing';
 
 describe('PresupuestoIaPanelComponent', () => {
   let fixture: ComponentFixture<PresupuestoIaPanelComponent>;
@@ -24,8 +25,8 @@ describe('PresupuestoIaPanelComponent', () => {
     vi.clearAllMocks();
     service.generarBorrador.mockReturnValue(of(draft));
     await TestBed.configureTestingModule({
-      imports: [PresupuestoIaPanelComponent, NoopAnimationsModule, TranslateModule.forRoot()],
-      providers: [{ provide: PresupuestoIaService, useValue: service }],
+      imports: [PresupuestoIaPanelComponent, NoopAnimationsModule],
+      providers: [...provideTranslateTesting(), { provide: PresupuestoIaService, useValue: service }],
     }).compileComponents();
     const translate = TestBed.inject(TranslateService);
     translate.setTranslation('es', { budQuick: { ai: {

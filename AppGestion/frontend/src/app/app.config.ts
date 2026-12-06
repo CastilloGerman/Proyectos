@@ -4,8 +4,8 @@ import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/ht
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideServiceWorker } from '@angular/service-worker';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
-import { provideTranslateLoader, TranslateModule } from '@ngx-translate/core';
-import { TranslateHttpLoader, TRANSLATE_HTTP_LOADER_CONFIG } from '@ngx-translate/http-loader';
+import { provideTranslateService } from '@ngx-translate/core';
+import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
 import localeEn from '@angular/common/locales/en';
@@ -35,13 +35,12 @@ export const appConfig: ApplicationConfig = {
     /* Async puede dejar chips/botones sin pintar hasta interacción; sync evita estados de animación colgados */
     provideAnimations(),
     importProvidersFrom(MatSnackBarModule),
-    { provide: TRANSLATE_HTTP_LOADER_CONFIG, useValue: { prefix: 'assets/i18n/', suffix: '.json' } },
-    importProvidersFrom(
-      TranslateModule.forRoot({
-        fallbackLang: 'es',
-        loader: provideTranslateLoader(TranslateHttpLoader),
-      }),
-    ),
+    ...provideTranslateService({ fallbackLang: 'es' }),
+    ...provideTranslateHttpLoader({
+      prefix: 'assets/i18n/',
+      suffix: '.json',
+      failOnError: true,
+    }),
     {
       provide: APP_INITIALIZER,
       useFactory: initLanguage,

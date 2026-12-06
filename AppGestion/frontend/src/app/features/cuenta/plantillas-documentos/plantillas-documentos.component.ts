@@ -35,7 +35,7 @@ import {
   PlaceholderDef,
   PlantillaPdfPreviewEscenario,
 } from './document-template.models';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 const MAX_PIE = 1000;
 
@@ -68,7 +68,7 @@ const PH_TRANSLATION_KEYS: Record<string, string> = {
         MatProgressSpinnerModule,
         MatSnackBarModule,
         MatTooltipModule,
-        TranslateModule,
+        TranslatePipe,
     ],
     templateUrl: './plantillas-documentos.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,

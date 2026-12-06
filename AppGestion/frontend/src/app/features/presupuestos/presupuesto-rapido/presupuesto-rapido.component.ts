@@ -20,7 +20,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { concatMap, debounceTime, from, of, tap, toArray } from 'rxjs';
 import { AuthService } from '../../../core/auth/auth.service';
 import { Cliente } from '../../../core/models/cliente.model';
@@ -73,7 +73,7 @@ function decimalMin(minimum: number) {
     MatTooltipModule,
     MatRadioModule,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
     EnviarPresupuestoComponent,
     PresupuestoIaPanelComponent,
     PresupuestoIaPriceInfoComponent,

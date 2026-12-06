@@ -11,7 +11,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatIconModule } from '@angular/material/icon';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { GastoService } from '../../../core/services/gasto.service';
 import {
   calcularCuotaIva,
@@ -35,7 +35,7 @@ import {
     MatDatepickerModule,
     MatNativeDateModule,
     MatIconModule,
-    TranslateModule,
+    TranslatePipe,
   ],
   template: `
     <div class="gasto-form">

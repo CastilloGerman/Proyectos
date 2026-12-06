@@ -14,7 +14,7 @@ import {
   debounceTime, distinctUntilChanged, switchMap,
   catchError, takeUntil, map
 } from 'rxjs/operators';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { FacturaService } from '../../core/services/factura.service';
 import { PresupuestoService } from '../../core/services/presupuesto.service';
 import { ClienteService } from '../../core/services/cliente.service';
@@ -36,7 +36,7 @@ export interface SearchResult {
         MatIconModule,
         MatAutocompleteModule,
         MatProgressSpinnerModule,
-        TranslateModule,
+        TranslatePipe,
     ],
     template: `
     <div class="search-wrap">

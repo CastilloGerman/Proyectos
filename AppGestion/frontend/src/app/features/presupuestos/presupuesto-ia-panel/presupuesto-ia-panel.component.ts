@@ -5,7 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { PresupuestoIaBorradorResponse, PresupuestoIaRequestError } from '../../../core/models/presupuesto-ia.model';
 import { PresupuestoIaService } from '../../../core/services/presupuesto-ia.service';
 
@@ -19,7 +19,7 @@ export interface PresupuestoIaPanelState {
 @Component({
   selector: 'app-presupuesto-ia-panel',
   standalone: true,
-  imports: [FormsModule, MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule, TranslateModule],
+  imports: [FormsModule, MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule, TranslatePipe],
   template: `
     <section class="ia-panel" aria-labelledby="ia-panel-title">
       <h2 id="ia-panel-title">{{ 'budQuick.ai.title' | translate }}</h2>

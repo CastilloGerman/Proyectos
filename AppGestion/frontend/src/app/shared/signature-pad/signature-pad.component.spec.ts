@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SignaturePadComponent } from './signature-pad.component';
+import { provideTranslateTesting } from '../../testing/translate-testing';
 
 describe('SignaturePadComponent', () => {
   let fixture: ComponentFixture<SignaturePadComponent>;
@@ -25,8 +26,8 @@ describe('SignaturePadComponent', () => {
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(ctx as unknown as CanvasRenderingContext2D);
 
     await TestBed.configureTestingModule({
-      imports: [SignaturePadComponent, TranslateModule.forRoot()],
-    }).compileComponents();
+      imports: [SignaturePadComponent],
+    , providers: [...provideTranslateTesting()] }).compileComponents();
 
     const translate = TestBed.inject(TranslateService);
     translate.setTranslation('es', {

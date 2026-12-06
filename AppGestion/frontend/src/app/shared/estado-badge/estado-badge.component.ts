@@ -15,7 +15,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatMenuModule } from '@angular/material/menu';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 
 type EstadoTipoId =
   | 'payPaid'
@@ -74,7 +74,7 @@ const ESTADO_LABEL_ID: Record<string, EstadoTipoId> = {
 
 @Component({
   selector: 'app-estado-badge',
-  imports: [CommonModule, MatIconModule, MatTooltipModule, MatMenuModule, TranslateModule],
+  imports: [CommonModule, MatIconModule, MatTooltipModule, MatMenuModule],
   template: `
     @if (hasMenu) {
       <button
