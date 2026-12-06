@@ -685,7 +685,8 @@
     "attachmentsTitle": "Photo and signature",
     "workPhoto": "Job photo",
     "clientSignature": "Client signature",
-    "noAttachments": "This estimate has no photo or signature."
+    "noAttachments": "This estimate has no photo or signature.",
+    "nameRequired": "is required"
   },
   "calcM2": {
     "includeDetailToggle": "Include zone breakdown in description",

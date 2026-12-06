@@ -886,7 +886,8 @@
     "attachmentsTitle": "Foto y firma",
     "workPhoto": "Foto del trabajo",
     "clientSignature": "Firma del cliente",
-    "noAttachments": "Este presupuesto no tiene foto ni firma."
+    "noAttachments": "Este presupuesto no tiene foto ni firma.",
+    "nameRequired": "es obligatorio"
   },
   "calcM2": {
     "includeDetailToggle": "Incluir detalle de zonas en la descripción",
