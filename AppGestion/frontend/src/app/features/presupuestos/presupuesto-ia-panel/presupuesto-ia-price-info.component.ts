@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule } from '@ngx-translate/core';
@@ -27,6 +27,7 @@ import { TranslateModule } from '@ngx-translate/core';
       </p>
     }
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
     :host { display: block; }
     .price-badge, .catalog-price, .previous-line-note { display: flex; align-items: center; gap: 6px; margin: 4px 0; font-weight: 600; }

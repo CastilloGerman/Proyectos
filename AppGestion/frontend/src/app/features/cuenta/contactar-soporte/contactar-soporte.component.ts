@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -28,6 +28,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
         TranslateModule,
     ],
     templateUrl: './contactar-soporte.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './contactar-soporte.component.scss'
 })
 export class ContactarSoporteComponent implements OnInit {

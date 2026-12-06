@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal, DestroyRef } from '@angular/core';
+import { Component, OnInit, inject, signal, DestroyRef, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -33,6 +33,7 @@ import { TranslateService } from '@ngx-translate/core';
         MatDividerModule,
     ],
     templateUrl: './notificaciones.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './notificaciones.component.scss'
 })
 export class NotificacionesComponent implements OnInit {

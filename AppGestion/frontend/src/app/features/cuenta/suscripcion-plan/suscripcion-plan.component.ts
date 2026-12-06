@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -33,6 +33,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
         TranslateModule,
     ],
     templateUrl: './suscripcion-plan.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './suscripcion-plan.component.scss'
 })
 export class SuscripcionPlanComponent implements OnInit {

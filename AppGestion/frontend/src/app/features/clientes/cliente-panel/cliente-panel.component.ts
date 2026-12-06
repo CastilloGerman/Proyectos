@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -288,6 +288,7 @@ import { FacturaParcialImporteDialogComponent } from '../../../shared/factura-pa
       }
     </div>
   `,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [
         `
       .cliente-panel {

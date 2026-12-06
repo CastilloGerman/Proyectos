@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule } from '@angular/material/dialog';
 
@@ -20,6 +20,7 @@ import { MatDialogModule } from '@angular/material/dialog';
       <button mat-flat-button type="button" color="warn" [mat-dialog-close]="true">Cerrar sesión</button>
     </mat-dialog-actions>
   `,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: `
     .dlg-body {
       padding-top: 0;

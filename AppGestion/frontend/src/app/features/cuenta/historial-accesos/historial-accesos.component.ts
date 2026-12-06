@@ -4,6 +4,7 @@ import {
   computed,
   inject,
   signal,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
@@ -68,6 +69,7 @@ const EVENT_CODES: readonly string[] = [
         TranslateModule,
     ],
     templateUrl: './historial-accesos.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './historial-accesos.component.scss'
 })
 export class HistorialAccesosComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
@@ -27,6 +27,7 @@ import { TranslateService } from '@ngx-translate/core';
         MatTableModule,
     ],
     templateUrl: './historial-suscripcion.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './historial-suscripcion.component.scss'
 })
 export class HistorialSuscripcionComponent implements OnInit {

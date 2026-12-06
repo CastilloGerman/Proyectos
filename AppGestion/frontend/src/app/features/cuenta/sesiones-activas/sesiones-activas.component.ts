@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
@@ -26,6 +26,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
         TranslateModule,
     ],
     templateUrl: './sesiones-activas.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './sesiones-activas.component.scss'
 })
 export class SesionesActivasComponent implements OnInit {
