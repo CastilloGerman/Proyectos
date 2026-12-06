@@ -121,14 +121,16 @@ updates:
           - "*"
     # JDK solo en LTS: 21 y 25. Docker usa la sintaxis de versiones de Bundler.
     # 22, 23 y 24 quedan fuera; desde 26 en adelante también. 21 y 25 siguen.
-    # El sufijo de la imagen maven (3.10.2-eclipse-temurin-21-alpine) no es el
-    # número de versión que Dependabot compara, así que un tag como
-    # 3-eclipse-temurin-27-alpine no entra en estos rangos.
+    # La imagen de build (maven:3.10.2-eclipse-temurin-21-alpine) se sube a mano
+    # hasta B3. Ignorarla entera también frena sus avisos de seguridad: el tag
+    # lleva el JDK y no queremos que Dependabot lo cambie.
+    # TODO(B3): quitar el ignore de maven al abrir B3.
     ignore:
       - dependency-name: "eclipse-temurin"
         versions:
           - ">= 22.0.a, < 25"
           - ">= 26.0.a"
+      - dependency-name: "maven"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
