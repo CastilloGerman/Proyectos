@@ -64,7 +64,9 @@ Testcontainers 2.0 ya no arrastra JUnit 4: `junit:junit` y `hamcrest-core` salen
 | qrcode | 1.5.x | QR TOTP (CommonJS; declarado en `angular.json` → `allowedCommonJsDependencies`) |
 | rxjs | 7.8.x | Reactividad |
 
-`@angular/platform-browser-dynamic` y `@angular/animations` siguen declarados por compatibilidad. Angular 22 los marca como deprecados (`platform-browser` y `animate.enter` / `animate.leave`); su retirada no forma parte de B4.
+`@angular/platform-browser-dynamic` y `@angular/animations` siguen declarados por compatibilidad. Angular 22 los marca como deprecados (`platform-browser` y `animate.enter` / `animate.leave`). Retirarlos es un pendiente aparte, no parte de B4.
+
+El schematic envolvió el encadenamiento opcional de dos plantillas (`presupuesto-form` y `presupuesto-rapido`) en `$safeNavigationMigration(...)`. Según la guía de plantillas de Angular 22, hasta esta versión `?.` devolvía `null` si el lado izquierdo era `null` o `undefined`, y desde la 22 devuelve `undefined`, igual que JavaScript. `$safeNavigationMigration` no es una función TypeScript: el compilador la usa solo para conservar el resultado `null` anterior. Hay que quitarla cuando esas expresiones no distingan `null` de `undefined`.
 
 No hay bloque `overrides` de `@angular/*`. Esas entradas solo repetían la versión de las dependencias directas (se añadieron en `69c15df` para que un rango `^` no resolviera Angular 22 en Vercel; luego las directas pasaron a `~`). npm 11 rechaza un override que fija una versión distinta de la dependencia directa, así que cada subida obligaba a editar dos sitios. En B4 se quitó el bloque. No había overrides de `cross-spawn`, `tar`, `hono`, `glob` ni `@hono/node-server`. `npm ls` de `@angular/core`, `common`, `compiler`, `router`, `forms`, `platform-browser` y `service-worker` resuelve una sola **22.3.2**. Node sigue en **24.22.1** (Angular 22 acepta `^24.15.0`) y Vitest en **4.1.x** (no se sube a 5). Los 77 componentes quedan en `ChangeDetectionStrategy.Eager` y HTTP sigue con `withXhr()`. `strictTemplates` sigue en `true`.
 
@@ -199,6 +201,9 @@ Los 6 tests omitidos son preexistentes: 2 por Docker ausente, 1 por dependencia 
 - Pasar los componentes de `ChangeDetectionStrategy.Eager` a `OnPush`, y HTTP de `withXhr()` a Fetch, cuando se decida. B4 los conserva a propósito.
 - Evaluar OWASP Dependency-Check con clave NVD y ejecución programada.
 - Retirar en Dependabot los `ignore` de Angular, TypeScript y ngx-translate que ya no corresponden a una migración pendiente.
+- Volver a activar, en un cambio aparte, los diagnósticos `nullishCoalescingNotNullable` y `optionalChainNotNullable` en `frontend/tsconfig.app.json` y `frontend/tsconfig.spec.json`. El schematic de Angular 22 los dejó en `suppress`.
+- Retirar, en un cambio aparte, `@angular/animations` (deprecado a favor de `animate.enter` y `animate.leave`) y `@angular/platform-browser-dynamic` (deprecado a favor de `@angular/platform-browser`).
+- Atribuir el aumento del bundle inicial de 1,22 MB a 1,26 MB. El build de B4 mide 1,26 MB y supera el presupuesto de 1,00 MB en 263,98 kB. No se ha desglosado el diff contra el artefacto de Angular 21, así que el origen de esos ~40 kB queda pendiente antes de tocar el presupuesto.
 
 ### P2
 
