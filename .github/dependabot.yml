@@ -40,10 +40,6 @@ updates:
       # TODO(JDK25): reevaluar al migrar el proyecto a JDK 25.
       - dependency-name: "com.github.librepdf:openpdf"
         update-types: ["version-update:semver-major"]
-      # P1: Testcontainers 2.x cambia coordenadas e imports.
-      # TODO(P1): quitar al abrir P1.
-      - dependency-name: "org.testcontainers:*"
-        update-types: ["version-update:semver-major"]
       # P2: saltos mayores de Stripe y Bucket4j requieren migración funcional.
       # TODO(P2): quitar al abrir P2.
       - dependency-name: "com.stripe:stripe-java"
