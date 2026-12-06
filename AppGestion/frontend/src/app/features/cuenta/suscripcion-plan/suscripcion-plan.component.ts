@@ -317,7 +317,7 @@ export class SuscripcionPlanComponent implements OnInit {
   }
 
   private dateLocaleTag(): string {
-    const lang = (this.translate.currentLang || 'es').split('-')[0].toLowerCase();
+    const lang = (this.translate.getCurrentLang() || 'es').split('-')[0].toLowerCase();
     const map: Record<string, string> = {
       es: 'es-ES',
       en: 'en-GB',

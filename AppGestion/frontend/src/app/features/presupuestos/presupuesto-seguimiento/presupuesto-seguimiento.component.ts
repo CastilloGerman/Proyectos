@@ -207,7 +207,7 @@ export class PresupuestoSeguimientoComponent implements OnInit {
   silencing = false;
 
   get locale(): string {
-    return LOCALE_MAP[this.translate.currentLang] || 'es-ES';
+    return LOCALE_MAP[this.translate.getCurrentLang() ?? ''] || 'es-ES';
   }
 
   get phoneHref(): string {

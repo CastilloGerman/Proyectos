@@ -903,7 +903,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
 
   /** Locale del widget de Google (alineado al idioma de la app). */
   private googleButtonLocale(): string {
-    const c = this.translate.currentLang;
+    const c = this.translate.getCurrentLang() ?? 'es';
     const m: Record<string, string> = { es: 'es', en: 'en', fr: 'fr', ro: 'ro', uk: 'uk' };
     return m[c] ?? 'es';
   }

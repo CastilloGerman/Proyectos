@@ -46,7 +46,7 @@ export class LanguageSwitcherComponent {
   readonly triggerDisplay = toSignal(
     this.translate.onLangChange.pipe(
       map((e) => e.lang),
-      startWith(this.translate.currentLang),
+      startWith(this.translate.getCurrentLang()),
       map((lang) => {
         const code = ((lang as SupportedUiLanguage) || 'es') in LANG_DISPLAY ? (lang as SupportedUiLanguage) : 'es';
         return { code, ...LANG_DISPLAY[code] };

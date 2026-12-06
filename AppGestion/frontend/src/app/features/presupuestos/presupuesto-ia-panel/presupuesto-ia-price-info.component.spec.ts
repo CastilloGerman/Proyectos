@@ -10,7 +10,8 @@ describe('PresupuestoIaPriceInfoComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PresupuestoIaPriceInfoComponent],
-    , providers: [...provideTranslateTesting()] }).compileComponents();
+      providers: [...provideTranslateTesting()],
+    }).compileComponents();
     const translate = TestBed.inject(TranslateService);
     translate.setTranslation('es', { budQuick: { ai: {
       dictatedPrice: 'Precio dictado',

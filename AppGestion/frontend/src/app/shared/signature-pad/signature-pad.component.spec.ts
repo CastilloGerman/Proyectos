@@ -27,7 +27,8 @@ describe('SignaturePadComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [SignaturePadComponent],
-    , providers: [...provideTranslateTesting()] }).compileComponents();
+      providers: [...provideTranslateTesting()],
+    }).compileComponents();
 
     const translate = TestBed.inject(TranslateService);
     translate.setTranslation('es', {

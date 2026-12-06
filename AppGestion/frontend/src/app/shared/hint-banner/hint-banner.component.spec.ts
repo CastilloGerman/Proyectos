@@ -9,7 +9,10 @@ describe('HintBannerComponent', () => {
 
   beforeEach(async () => {
     localStorage.clear();
-    await TestBed.configureTestingModule({ imports: [HintBannerComponent] , providers: [...provideTranslateTesting()] }).compileComponents();
+    await TestBed.configureTestingModule({
+      imports: [HintBannerComponent],
+      providers: [...provideTranslateTesting()],
+    }).compileComponents();
     const translate = TestBed.inject(TranslateService);
     translate.setTranslation('es', { 'hint.translatedStep': 'Translated hint step' });
     translate.use('es');
