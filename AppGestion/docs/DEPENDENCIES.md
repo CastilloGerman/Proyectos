@@ -44,6 +44,8 @@ Parent BOM: **Spring Boot 4.1.3** (`spring-boot-starter-parent` en el `pom.xml` 
 | org.testcontainers | testcontainers-junit-jupiter / testcontainers-postgresql | 2.0.5 (BOM) | Integración con PostgreSQL real (`postgres:18-alpine`) |
 | com.h2database | h2 | (BOM) | Perfil `test` en memoria |
 
+Testcontainers 2.0 ya no arrastra JUnit 4: `junit:junit` y `hamcrest-core` salen del árbol de test. Los tests del proyecto siguen en JUnit Jupiter.
+
 ## Frontend (npm)
 
 | Paquete | Versión | Uso |
