@@ -75,7 +75,10 @@ spring:
 server:
   # Railway (y similares) inyectan PORT; local sigue usando 8081 por defecto.
   port: ${PORT:8080}
-  forward-headers-strategy: none
+  request:
+    header:
+      forwarded:
+        strategy: none
 
 # Stripe: en prod deben venir de variables de entorno (validado en StripeConfig)
 stripe:
