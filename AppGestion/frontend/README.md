@@ -1,6 +1,6 @@
 # AppGestion Frontend
 
-Interfaz web **Angular 21** para el SaaS de gestión de presupuestos y facturas.
+Interfaz web **Angular 22** para el SaaS de gestión de presupuestos y facturas.
 
 ## Requisitos
 
@@ -41,7 +41,7 @@ npm test
 
 Runner: **Vitest** vía `ng test` (builder `@angular/build:unit-test` en `angular.json`).
 
-> Nota P0 (2026-12-05): el estado commiteado se validó con Node **24.22.1**: **42 archivos, 320 tests**, 0 fallos. El árbol de trabajo con las 6 specs de dashboard aún sin commitear (29 casos, fuera de P0) da 48 archivos/349 tests y se ejecutó antes con Node 24.19.0. CI usa `.nvmrc` 24.22.1.
+> Nota B4 (2026-12-06): con Node **24.22.1**, `ng test --watch=false` da **49 archivos, 356 tests**, 0 fallos. La nota antigua de 349 tests era el árbol de P0 más las specs de dashboard aún sin commitear; esta rama no añade casos. CI usa `.nvmrc` 24.22.1.
 
 Cobertura principal:
 
@@ -70,11 +70,11 @@ src/app/
 
 | Paquete | Versión | Uso |
 |---------|---------|-----|
-| @angular/core | 21.2.27 | Framework |
-| @angular/material | 21.2.14 | Componentes UI |
-| @angular/router | 21.2.27 | Navegación |
-| @ngx-translate/core | 17.0.0 | Traducciones (v18 requiere migración, P1) |
-| typescript | 5.9.3 | Compilación (Angular 21 exige `<6.0`) |
+| @angular/core | 22.3.2 | Framework |
+| @angular/material | 22.3.2 | Componentes UI |
+| @angular/router | 22.3.2 | Navegación |
+| @ngx-translate/core | 18.1.0 | Traducciones (`provideTranslateService`, `TranslatePipe`) |
+| typescript | 6.0.3 | Compilación (Angular 22 exige `>=6.0 <6.1`; no se usa TypeScript 7) |
 | vitest | 4.1.12 | Tests unitarios |
 | jsdom | 29.1.1 | DOM en tests |
 | zone.js | 0.16.3 | Change detection |
