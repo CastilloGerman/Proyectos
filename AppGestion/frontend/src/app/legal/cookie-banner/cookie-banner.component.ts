@@ -12,7 +12,7 @@ import { CookieConsentService } from '../../core/consent/cookie-consent.service'
         <p>
           Usamos cookies necesarias para el funcionamiento del servicio y,
           con tu consentimiento, analítica de uso de Vercel para mejorar Noemi.
-          Esa analítica, en el código de la aplicación, no escribe cookies.
+          Esa analítica no usa cookies ni guarda información de seguimiento en el dispositivo.
           <a routerLink="/cookies">Más información</a>
         </p>
         <button type="button" class="btn-reject" (click)="consent.reject()">Rechazar</button>
