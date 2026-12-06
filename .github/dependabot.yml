@@ -24,6 +24,13 @@ updates:
         applies-to: version-updates
         patterns:
           - "org.springframework*"
+      menores:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"
+        patterns:
+          - "*"
     ignore:
       # P1: Spring Boot 4.2 se planifica aparte; los parches 4.1.x siguen permitidos.
       # TODO(P1): quitar al abrir P1.
@@ -57,6 +64,13 @@ updates:
         applies-to: version-updates
         patterns:
           - "@angular/*"
+      menores:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"
+        patterns:
+          - "*"
     ignore:
       # @angular/build@21 exige typescript >=5.9 <6.0
       # TODO(P1): quitar al abrir P1.
@@ -98,6 +112,23 @@ updates:
         applies-to: security-updates
         patterns:
           - "*"
+      menores:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"
+        patterns:
+          - "*"
+    # JDK solo en LTS: 21 y 25. Docker usa la sintaxis de versiones de Bundler.
+    # 22, 23 y 24 quedan fuera; desde 26 en adelante también. 21 y 25 siguen.
+    # El sufijo de la imagen maven (3.10.2-eclipse-temurin-21-alpine) no es el
+    # número de versión que Dependabot compara, así que un tag como
+    # 3-eclipse-temurin-27-alpine no entra en estos rangos.
+    ignore:
+      - dependency-name: "eclipse-temurin"
+        versions:
+          - ">= 22.0.a, < 25"
+          - ">= 26.0.a"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -106,5 +137,12 @@ updates:
     groups:
       security:
         applies-to: security-updates
+        patterns:
+          - "*"
+      menores:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"
         patterns:
           - "*"
