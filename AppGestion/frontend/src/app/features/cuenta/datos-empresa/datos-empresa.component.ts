@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   AbstractControl,
@@ -59,6 +59,7 @@ function emailOpcional(): ValidatorFn {
         TranslateModule,
     ],
     templateUrl: './datos-empresa.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './datos-empresa.component.scss'
 })
 export class DatosEmpresaComponent implements OnInit {

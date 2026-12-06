@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 
@@ -22,6 +22,7 @@ export interface ConfirmDialogData {
       <button mat-button [color]="data.confirmColor || 'warn'" [mat-dialog-close]="true">{{ data.confirmLabel || 'Eliminar' }}</button>
     </mat-dialog-actions>
   `,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .dialog-msg { white-space: pre-line; }
   `]

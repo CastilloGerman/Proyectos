@@ -7,6 +7,7 @@ import {
   Output,
   inject,
   SimpleChanges,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DestroyRef } from '@angular/core';
@@ -103,6 +104,7 @@ const ESTADO_LABEL_ID: Record<string, EstadoTipoId> = {
       </span>
     }
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: `
     .estado-badge {
       display: inline-flex;

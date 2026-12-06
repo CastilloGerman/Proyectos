@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -51,6 +51,7 @@ import { messageFromHttpError } from '../shared/utils/http-error-message.util';
     TranslateModule,
   ],
   templateUrl: './app-authenticated-shell.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app-authenticated-shell.component.scss',
 })
 export class AppAuthenticatedShellComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -55,6 +55,7 @@ const REGIMEN_DEFAULT_VALUE = REGIMEN_DEFS[0].value;
         TranslateModule,
     ],
     templateUrl: './datos-fiscales.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './datos-fiscales.component.scss'
 })
 export class DatosFiscalesComponent implements OnInit {

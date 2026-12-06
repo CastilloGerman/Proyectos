@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -28,6 +28,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
         TranslateModule,
     ],
     templateUrl: './config-cuenta.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './config-cuenta.component.scss'
 })
 export class ConfigCuentaComponent implements OnInit {

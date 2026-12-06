@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { take } from 'rxjs';
 
@@ -7,6 +7,7 @@ import { take } from 'rxjs';
     selector: 'app-invite-accept',
     template: `<p class="invite-redirect-msg">Redirigiendo…</p>`,
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [
         `.invite-redirect-msg { margin: 48px; text-align: center; font-family: system-ui, sans-serif; color: #475569; }`,
     ],

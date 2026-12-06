@@ -7,6 +7,7 @@ import {
   ViewChild,
   ViewChildren,
   signal,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -19,6 +20,7 @@ import { AnimatedBackgroundComponent } from '../../../shared/animated-background
   selector: 'app-about',
   imports: [RouterLink, MatButtonModule, TranslateModule, AboutHeroPreviewComponent, AnimatedBackgroundComponent],
   templateUrl: './about.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './about.component.scss',
 })
 export class AboutComponent implements AfterViewInit, OnDestroy {

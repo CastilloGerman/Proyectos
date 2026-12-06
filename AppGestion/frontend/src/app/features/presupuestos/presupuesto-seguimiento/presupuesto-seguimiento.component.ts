@@ -1,5 +1,5 @@
 import { CommonModule, DatePipe } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MatButtonModule } from '@angular/material/button';
@@ -159,6 +159,7 @@ const LOCALE_MAP: Record<string, string> = {
       <p class="notice">{{ 'publicBudget.linkNotice' | translate }}</p>
     </section>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
     .tracking { display: grid; gap: var(--app-space-md); }
     h2, h3 { margin: 0; font-weight: 600; }

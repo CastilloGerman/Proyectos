@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnDestroy, OnInit, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -71,6 +71,7 @@ const PH_TRANSLATION_KEYS: Record<string, string> = {
         TranslateModule,
     ],
     templateUrl: './plantillas-documentos.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './plantillas-documentos.component.scss'
 })
 export class PlantillasDocumentosComponent implements OnInit, OnDestroy {

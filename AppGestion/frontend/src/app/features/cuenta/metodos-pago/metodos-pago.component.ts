@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -60,6 +60,7 @@ function bizumOpcionalValidator(): ValidatorFn {
         TranslateModule,
     ],
     templateUrl: './metodos-pago.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './metodos-pago.component.scss'
 })
 export class MetodosPagoComponent implements OnInit {

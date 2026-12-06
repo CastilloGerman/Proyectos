@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 interface Line {
@@ -15,6 +15,7 @@ interface Line {
   standalone: true,
   imports: [CommonModule],
   templateUrl: './animated-background.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./animated-background.component.scss'],
 })
 export class AnimatedBackgroundComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -28,6 +28,7 @@ import { isLegalPath } from '../legal-paths';
       </nav>
     </footer>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .legal-footer {

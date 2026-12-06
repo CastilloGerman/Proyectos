@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -27,6 +27,7 @@ import { EnviarEmailDialogComponent } from '../../../shared/enviar-email-dialog/
     </div>
     @if (loading && !pdfReady) { <p role="status">{{ 'invoiceShare.preparing' | translate }}</p> }
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
     .share-options { display:flex; flex-wrap:wrap; gap:12px; margin:12px 0; }
   `],

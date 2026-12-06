@@ -1,4 +1,4 @@
-import { Component, DestroyRef, NgZone, OnInit, computed, effect, inject, signal } from '@angular/core';
+import { Component, DestroyRef, NgZone, OnInit, computed, effect, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet, Router, NavigationEnd, RouterLink } from '@angular/router';
 import { filter } from 'rxjs/operators';
@@ -78,6 +78,7 @@ import { isLegalPath } from './legal/legal-paths';
     }
     <app-cookie-banner />
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .app-public-shell,

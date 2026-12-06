@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnDestroy, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { DecimalPipe } from '@angular/common';
@@ -47,6 +47,7 @@ const DEFAULT_DOC_TITLE = 'Noemí - Web de Gestión';
     FiscalAlertaBannerComponent,
   ],
   templateUrl: './declaraciones-hacienda.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './declaraciones-hacienda.component.scss',
 })
 export class DeclaracionesHaciendaComponent implements OnInit, OnDestroy {

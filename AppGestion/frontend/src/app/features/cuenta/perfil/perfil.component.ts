@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
@@ -66,6 +66,7 @@ function fechaNacimientoOpcionalValida(c: AbstractControl): ValidationErrors | n
     ],
     providers: [{ provide: MAT_DATE_LOCALE, useValue: 'es-ES' }],
     templateUrl: './perfil.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './perfil.component.scss'
 })
 export class PerfilComponent implements OnInit {
