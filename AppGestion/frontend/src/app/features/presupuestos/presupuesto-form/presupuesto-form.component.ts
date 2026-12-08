@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, DestroyRef, ElementRef, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, ElementRef, OnDestroy, OnInit, ViewChild, inject, ChangeDetectionStrategy } from '@angular/core';
 import { forkJoin } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
@@ -29,7 +29,7 @@ import { CondicionesPresupuestoFormValue, PresupuestoCondicionDisponible } from 
 import { CondicionesPresupuestoComponent } from '../condiciones-presupuesto/condiciones-presupuesto.component';
 import { CalculadoraM2Component, CalculadoraResult } from '../calculadora-m2/calculadora-m2.component';
 import { HintBannerComponent } from '../../../shared/hint-banner/hint-banner.component';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { calcularPresupuestoCostes } from '../../../core/utils/presupuesto-costes.util';
 import {
   esSugerenciaPresupuestoIaSegura,
@@ -62,7 +62,7 @@ import { PresupuestoIaPriceInfoComponent } from '../presupuesto-ia-panel/presupu
         MatDialogModule,
         FormsModule,
         CondicionesPresupuestoComponent,
-        TranslateModule,
+        TranslatePipe,
         HintBannerComponent,
         EnviarPresupuestoComponent,
         PresupuestoIaPanelComponent,
@@ -230,7 +230,7 @@ import { PresupuestoIaPriceInfoComponent } from '../presupuesto-ia-panel/presupu
                 [note]="'budQuick.aiHelp.note' | translate"
               />
               <app-presupuesto-ia-panel [text]="textoObraIa" (textChange)="textoObraIa = $event"
-                [clienteId]="form.get('clienteId')?.value"
+                [clienteId]="$safeNavigationMigration(form.get('clienteId')?.value)"
                 [hasExistingItems]="hayTrabajoEditado()"
                 [warningMessage]="avisoPresupuestoExistenteIa()"
                 [focusOnInit]="focusAiOnInit"
@@ -284,11 +284,11 @@ import { PresupuestoIaPriceInfoComponent } from '../presupuesto-ia-panel/presupu
                     @if (item.get('iaSugerida')?.value) {
                       <div class="ai-review-info">
                         <app-presupuesto-ia-price-info
-                          [priceOrigin]="item.get('precioOrigen')?.value"
+                          [priceOrigin]="$safeNavigationMigration(item.get('precioOrigen')?.value)"
                           [approximate]="item.get('precioAproximado')?.value === true"
-                          [catalogPrice]="item.get('precioCatalogo')?.value"
+                          [catalogPrice]="$safeNavigationMigration(item.get('precioCatalogo')?.value)"
                           [includedInPreviousLine]="item.get('precioIncluidoEnLineaAnterior')?.value === true"
-                          [currentPrice]="item.get('precioUnitario')?.value" />
+                          [currentPrice]="$safeNavigationMigration(item.get('precioUnitario')?.value)" />
                         @if (item.get('faltaPrecio')?.value) {
                           <p class="ia-warning"><mat-icon aria-hidden="true">warning_amber</mat-icon>{{ 'budQuick.ai.missingPrice' | translate }}</p>
                         }
@@ -496,6 +496,7 @@ import { PresupuestoIaPriceInfoComponent } from '../presupuesto-ia-panel/presupu
       </mat-card>
     </div>
   `,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .full-width { width: 100%; display: block; margin-bottom: 16px; }
     .form-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 20px; }

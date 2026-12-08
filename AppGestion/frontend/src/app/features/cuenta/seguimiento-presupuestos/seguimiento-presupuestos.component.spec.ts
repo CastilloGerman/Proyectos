@@ -1,17 +1,17 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 import { describe, expect, it, vi } from 'vitest';
 import { ConfigService } from '../../../core/services/config.service';
 import { SeguimientoPresupuestosComponent } from './seguimiento-presupuestos.component';
+import { provideTranslateTesting } from '../../../testing/translate-testing';
 
 describe('SeguimientoPresupuestosComponent', () => {
   const defaults = { seguimientoActivo: true, diasEspera: 10, maxAvisos: 4, emailResumen: true, permitirRespuestaCliente: true };
   const setup = (service: { getSeguimientoPresupuestos: ReturnType<typeof vi.fn>; patchSeguimientoPresupuestos: ReturnType<typeof vi.fn> }) => {
     TestBed.configureTestingModule({
-      imports: [SeguimientoPresupuestosComponent, TranslateModule.forRoot()],
-      providers: [provideRouter([]), { provide: ConfigService, useValue: service }],
+      imports: [SeguimientoPresupuestosComponent],
+      providers: [...provideTranslateTesting(), provideRouter([]), { provide: ConfigService, useValue: service }],
     });
     return TestBed.createComponent(SeguimientoPresupuestosComponent).componentInstance;
   };

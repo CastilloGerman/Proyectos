@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, DestroyRef, OnInit, ViewChild, AfterViewInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, OnInit, ViewChild, AfterViewInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -23,7 +23,7 @@ import { ConfigEmpresaDialogComponent } from '../../../shared/config-empresa-dia
 import { EnviarEmailDialogComponent } from '../../../shared/enviar-email-dialog/enviar-email-dialog.component';
 import { CompletarClienteFiscalDialogComponent } from '../completar-cliente-fiscal-dialog/completar-cliente-fiscal-dialog.component';
 import { Observable } from 'rxjs';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { presupuestoSePuedeFacturar } from '../../../core/utils/presupuesto-facturable.util';
 
 @Component({
@@ -44,7 +44,7 @@ import { presupuestoSePuedeFacturar } from '../../../core/utils/presupuesto-fact
         MatSortModule,
         MatPaginatorModule,
         EstadoBadgeComponent,
-        TranslateModule,
+        TranslatePipe,
     ],
     template: `
     <div class="presupuesto-list">
@@ -176,6 +176,7 @@ import { presupuestoSePuedeFacturar } from '../../../core/utils/presupuesto-fact
       </div>
     </div>
   `,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .presupuesto-list {
       max-width: 1400px;

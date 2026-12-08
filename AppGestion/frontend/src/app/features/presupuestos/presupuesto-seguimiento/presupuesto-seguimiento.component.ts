@@ -1,7 +1,7 @@
 import { CommonModule, DatePipe } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -23,7 +23,7 @@ const LOCALE_MAP: Record<string, string> = {
   selector: 'app-presupuesto-seguimiento',
   standalone: true,
   imports: [
-    CommonModule, RouterLink, TranslateModule, HintBannerComponent, EstadoBadgeComponent,
+    CommonModule, RouterLink, TranslatePipe, HintBannerComponent, EstadoBadgeComponent,
     MatButtonModule, MatIconModule, MatTooltipModule, MatDividerModule, MatDialogModule,
   ],
   providers: [DatePipe],
@@ -159,6 +159,7 @@ const LOCALE_MAP: Record<string, string> = {
       <p class="notice">{{ 'publicBudget.linkNotice' | translate }}</p>
     </section>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
     .tracking { display: grid; gap: var(--app-space-md); }
     h2, h3 { margin: 0; font-weight: 600; }
@@ -206,7 +207,7 @@ export class PresupuestoSeguimientoComponent implements OnInit {
   silencing = false;
 
   get locale(): string {
-    return LOCALE_MAP[this.translate.currentLang] || 'es-ES';
+    return LOCALE_MAP[this.translate.getCurrentLang() ?? ''] || 'es-ES';
   }
 
   get phoneHref(): string {

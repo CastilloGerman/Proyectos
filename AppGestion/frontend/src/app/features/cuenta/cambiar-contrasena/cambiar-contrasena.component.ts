@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -13,7 +13,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { Subscription } from 'rxjs';
 import { AuthService } from '../../../core/auth/auth.service';
 import { passwordMatchValidator } from '../../../shared/validators/password-match.validator';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-cambiar-contrasena',
@@ -29,9 +29,10 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
         MatProgressSpinnerModule,
         MatSnackBarModule,
         MatDividerModule,
-        TranslateModule,
+        TranslatePipe,
     ],
     templateUrl: './cambiar-contrasena.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './cambiar-contrasena.component.scss'
 })
 export class CambiarContrasenaComponent implements OnInit, OnDestroy {

@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, DestroyRef, NgZone, OnInit, inject } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, DestroyRef, NgZone, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -24,7 +24,7 @@ import { Gasto } from '../../core/models/gasto.model';
 import { EstadoBadgeComponent } from '../../shared/estado-badge/estado-badge.component';
 import { FacturaParcialImporteDialogComponent } from '../../shared/factura-parcial-importe-dialog/factura-parcial-importe-dialog.component';
 import { catchError, finalize, of } from 'rxjs';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { computeFacturaStats as estadisticasFactura, type FacturaStats, type SaludCobros } from './dashboard-factura-stats';
 import {
   computeGastoTrimestreStats as estadisticasGastoTrimestre,
@@ -75,9 +75,10 @@ export type { TopCliente } from './dashboard-top-clientes';
         MatSnackBarModule,
         RouterLink,
         EstadoBadgeComponent,
-        TranslateModule,
+        TranslatePipe,
     ],
     templateUrl: './dashboard.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './dashboard.component.scss'
 })
 export class DashboardComponent implements OnInit, AfterViewInit {

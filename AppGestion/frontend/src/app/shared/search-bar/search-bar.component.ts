@@ -1,4 +1,4 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
@@ -14,7 +14,7 @@ import {
   debounceTime, distinctUntilChanged, switchMap,
   catchError, takeUntil, map
 } from 'rxjs/operators';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { FacturaService } from '../../core/services/factura.service';
 import { PresupuestoService } from '../../core/services/presupuesto.service';
 import { ClienteService } from '../../core/services/cliente.service';
@@ -36,7 +36,7 @@ export interface SearchResult {
         MatIconModule,
         MatAutocompleteModule,
         MatProgressSpinnerModule,
-        TranslateModule,
+        TranslatePipe,
     ],
     template: `
     <div class="search-wrap">
@@ -76,6 +76,7 @@ export interface SearchResult {
       </mat-autocomplete>
     </div>
   `,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .search-wrap {
       display: flex;

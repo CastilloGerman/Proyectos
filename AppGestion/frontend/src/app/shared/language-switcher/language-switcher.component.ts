@@ -1,8 +1,8 @@
-import { Component, ViewChild, inject, input } from '@angular/core';
+import { Component, ViewChild, inject, input, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { map, startWith } from 'rxjs/operators';
 import { LanguageService, SUPPORTED_UI_LANGUAGES, SupportedUiLanguage } from '../../core/i18n/language.service';
 
@@ -27,8 +27,9 @@ const FLAG_MAP: Record<SupportedUiLanguage, string> = {
 @Component({
   selector: 'app-language-switcher',
   standalone: true,
-  imports: [MatButtonModule, MatMenuModule, TranslateModule],
+  imports: [MatButtonModule, MatMenuModule, TranslatePipe],
   templateUrl: './language-switcher.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './language-switcher.component.scss',
 })
 export class LanguageSwitcherComponent {
@@ -45,7 +46,7 @@ export class LanguageSwitcherComponent {
   readonly triggerDisplay = toSignal(
     this.translate.onLangChange.pipe(
       map((e) => e.lang),
-      startWith(this.translate.currentLang),
+      startWith(this.translate.getCurrentLang()),
       map((lang) => {
         const code = ((lang as SupportedUiLanguage) || 'es') in LANG_DISPLAY ? (lang as SupportedUiLanguage) : 'es';
         return { code, ...LANG_DISPLAY[code] };

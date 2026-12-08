@@ -1,4 +1,4 @@
-import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, inject, signal } from '@angular/core';
+import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatIconModule } from '@angular/material/icon';
 import { FiscalService } from '../../../core/services/fiscal.service';
@@ -16,6 +16,7 @@ import {
   selector: 'app-fiscal-alerta-banner',
   imports: [MatIconModule],
   templateUrl: './fiscal-alerta-banner.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './fiscal-alerta-banner.component.scss',
 })
 export class FiscalAlertaBannerComponent implements OnInit {

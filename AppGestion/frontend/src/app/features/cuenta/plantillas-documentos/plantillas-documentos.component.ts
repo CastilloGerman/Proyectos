@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnDestroy, OnInit, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -35,7 +35,7 @@ import {
   PlaceholderDef,
   PlantillaPdfPreviewEscenario,
 } from './document-template.models';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 const MAX_PIE = 1000;
 
@@ -68,9 +68,10 @@ const PH_TRANSLATION_KEYS: Record<string, string> = {
         MatProgressSpinnerModule,
         MatSnackBarModule,
         MatTooltipModule,
-        TranslateModule,
+        TranslatePipe,
     ],
     templateUrl: './plantillas-documentos.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './plantillas-documentos.component.scss'
 })
 export class PlantillasDocumentosComponent implements OnInit, OnDestroy {
@@ -301,7 +302,7 @@ export class PlantillasDocumentosComponent implements OnInit, OnDestroy {
   }
 
   private dateLocaleTag(): string {
-    const lang = (this.translate.currentLang || 'es').split('-')[0].toLowerCase();
+    const lang = (this.translate.getCurrentLang() || 'es').split('-')[0].toLowerCase();
     const map: Record<string, string> = {
       es: 'es-ES',
       en: 'en-GB',

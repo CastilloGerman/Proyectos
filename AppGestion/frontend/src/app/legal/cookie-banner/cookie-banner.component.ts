@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CookieConsentService } from '../../core/consent/cookie-consent.service';
 
@@ -6,6 +6,7 @@ import { CookieConsentService } from '../../core/consent/cookie-consent.service'
   selector: 'app-cookie-banner',
   standalone: true,
   imports: [RouterLink],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     @if (consent.status() === null) {
       <div class="cookie-banner" role="dialog" aria-label="Consentimiento de cookies">

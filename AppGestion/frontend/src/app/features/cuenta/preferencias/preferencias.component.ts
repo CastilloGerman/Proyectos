@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ThemeService } from '../../../core/theme/theme.service';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -14,7 +14,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatDividerModule } from '@angular/material/divider';
 import { AuthService, UsuarioResponse } from '../../../core/auth/auth.service';
 import { CURRENCY_OPTIONS, LOCALE_OPTIONS, TIMEZONE_OPTIONS } from './preferencias-options';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { LanguageSwitcherComponent } from '../../../shared/language-switcher/language-switcher.component';
 
 @Component({
@@ -33,10 +33,11 @@ import { LanguageSwitcherComponent } from '../../../shared/language-switcher/lan
         MatSnackBarModule,
         MatSlideToggleModule,
         MatDividerModule,
-        TranslateModule,
+        TranslatePipe,
         LanguageSwitcherComponent,
     ],
     templateUrl: './preferencias.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './preferencias.component.scss'
 })
 export class PreferenciasComponent implements OnInit {

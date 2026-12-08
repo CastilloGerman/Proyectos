@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -6,7 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatExpansionModule } from '@angular/material/expansion';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { environment } from '../../../../environments/environment';
 import { HELP_VIDEOS } from './centro-ayuda.data';
 
@@ -67,9 +67,10 @@ const FAQ_META: readonly { questionKey: string; answerKey: string; keywords: str
         MatFormFieldModule,
         MatInputModule,
         MatExpansionModule,
-        TranslateModule,
+        TranslatePipe,
     ],
     templateUrl: './centro-ayuda.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './centro-ayuda.component.scss'
 })
 export class CentroAyudaComponent {

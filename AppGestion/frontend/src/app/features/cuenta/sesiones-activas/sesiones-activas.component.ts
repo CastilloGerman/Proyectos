@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
@@ -10,7 +10,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { AuthService } from '../../../core/auth/auth.service';
 import { SesionDispositivoDto } from '../../../core/auth/models/auth.model';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-sesiones-activas',
@@ -23,9 +23,10 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
         MatDividerModule,
         RouterLink,
         DatePipe,
-        TranslateModule,
+        TranslatePipe,
     ],
     templateUrl: './sesiones-activas.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './sesiones-activas.component.scss'
 })
 export class SesionesActivasComponent implements OnInit {

@@ -5,6 +5,7 @@ import {
   OnInit,
   ViewChild,
   inject,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
@@ -36,7 +37,7 @@ import { ConfigEmpresaDialogComponent } from '../../../shared/config-empresa-dia
 import { EnviarEmailDialogComponent } from '../../../shared/enviar-email-dialog/enviar-email-dialog.component';
 import { AnularFacturaDialogComponent } from '../anular-factura-dialog/anular-factura-dialog.component';
 import { FacturaParcialImporteDialogComponent } from '../../../shared/factura-parcial-importe-dialog/factura-parcial-importe-dialog.component';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { facturaTieneImportePendiente } from '../../../core/utils/factura-cobro.util';
 import { presupuestoSePuedeFacturar } from '../../../core/utils/presupuesto-facturable.util';
 
@@ -60,7 +61,7 @@ import { presupuestoSePuedeFacturar } from '../../../core/utils/presupuesto-fact
         MatCheckboxModule,
         EstadoBadgeComponent,
         SkeletonComponent,
-        TranslateModule,
+        TranslatePipe,
     ],
     animations: [
         trigger('listAnimation', [
@@ -266,6 +267,7 @@ import { presupuestoSePuedeFacturar } from '../../../core/utils/presupuesto-fact
       }
     </div>
   `,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .factura-list {
       max-width: 1400px;

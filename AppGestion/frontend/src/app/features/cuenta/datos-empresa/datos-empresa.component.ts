@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   AbstractControl,
@@ -22,7 +22,7 @@ import { RUBRO_AUTONOMO_CATEGORIAS } from './rubro-autonomo.catalog';
 import { ConfigService } from '../../../core/services/config.service';
 import { Empresa } from '../../../core/models/empresa.model';
 import { dataUrlFromStoredBase64 } from '../../../shared/utils/image-data-url';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 /** Límite servidor ~400 KB; margen en cliente. */
 const MAX_IMAGE_BYTES = 380_000;
@@ -56,9 +56,10 @@ function emailOpcional(): ValidatorFn {
         MatProgressSpinnerModule,
         MatSnackBarModule,
         MatSelectModule,
-        TranslateModule,
+        TranslatePipe,
     ],
     templateUrl: './datos-empresa.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './datos-empresa.component.scss'
 })
 export class DatosEmpresaComponent implements OnInit {

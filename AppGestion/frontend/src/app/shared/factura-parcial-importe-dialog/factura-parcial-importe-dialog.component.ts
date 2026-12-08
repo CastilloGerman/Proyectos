@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
@@ -55,6 +55,7 @@ export interface FacturaParcialImporteDialogData {
       <button type="button" mat-flat-button color="primary" (click)="confirmar()">Aceptar</button>
     </mat-dialog-actions>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: `
     .contexto { margin: 0 0 8px; font-size: 0.92rem; }
     .muted { color: var(--app-text-secondary, #64748b); }

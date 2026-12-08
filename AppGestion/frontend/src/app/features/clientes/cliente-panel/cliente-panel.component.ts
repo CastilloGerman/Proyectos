@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -10,7 +10,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ClienteService } from '../../../core/services/cliente.service';
 import { AuthService } from '../../../core/auth/auth.service';
 import { ClienteFacturaResumen, ClienteHistorialItem, ClientePanel, ClientePresupuestoResumen } from '../../../core/models/cliente-panel.model';
@@ -33,7 +33,7 @@ import { FacturaParcialImporteDialogComponent } from '../../../shared/factura-pa
         MatSnackBarModule,
         MatDialogModule,
         EstadoBadgeComponent,
-        TranslateModule,
+        TranslatePipe,
     ],
     template: `
     <div class="cliente-panel">
@@ -288,6 +288,7 @@ import { FacturaParcialImporteDialogComponent } from '../../../shared/factura-pa
       }
     </div>
   `,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [
         `
       .cliente-panel {

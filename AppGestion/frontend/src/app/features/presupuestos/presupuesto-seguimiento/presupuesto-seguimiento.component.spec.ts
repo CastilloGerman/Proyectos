@@ -4,11 +4,12 @@ import { TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { provideRouter } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 import { describe, expect, it, vi } from 'vitest';
 import { PresupuestoService } from '../../../core/services/presupuesto.service';
 import { PresupuestoSeguimientoComponent } from './presupuesto-seguimiento.component';
+import { provideTranslateTesting } from '../../../testing/translate-testing';
 
 registerLocaleData(localeEs, 'es-ES');
 
@@ -28,8 +29,8 @@ describe('PresupuestoSeguimientoComponent', () => {
     const snackBar = { open: vi.fn() };
     const dialog = { open: vi.fn(() => ({ afterClosed: () => of(confirmed) })) };
     TestBed.configureTestingModule({
-      imports: [PresupuestoSeguimientoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoSeguimientoComponent],
+      providers: [...provideTranslateTesting(), 
         provideRouter([]),
         { provide: PresupuestoService, useValue: service },
         { provide: MatSnackBar, useValue: snackBar },
@@ -62,8 +63,8 @@ describe('PresupuestoSeguimientoComponent', () => {
     const snackBar = { open: vi.fn() };
     const dialog = { open: vi.fn(() => ({ afterClosed: () => of(gate.confirmed) })) };
     TestBed.configureTestingModule({
-      imports: [PresupuestoSeguimientoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoSeguimientoComponent],
+      providers: [...provideTranslateTesting(), 
         provideRouter([]),
         { provide: PresupuestoService, useValue: service },
         { provide: MatSnackBar, useValue: snackBar },

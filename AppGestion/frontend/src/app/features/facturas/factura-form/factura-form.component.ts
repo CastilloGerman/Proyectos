@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -24,7 +24,7 @@ import { Material } from '../../../core/models/material.model';
 import { Factura, FacturaCobro, FacturaItemRequest, FacturaRequest } from '../../../core/models/factura.model';
 import { MemoriaTipoIva } from './factura-iva-cabecera';
 import { startWith } from 'rxjs';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { EnviarFacturaComponent } from '../enviar-factura/enviar-factura.component';
 
 @Component({
@@ -42,7 +42,7 @@ import { EnviarFacturaComponent } from '../enviar-factura/enviar-factura.compone
         MatCheckboxModule,
         MatSnackBarModule,
         MatDividerModule,
-        TranslateModule,
+        TranslatePipe,
         EnviarFacturaComponent,
     ],
     template: `
@@ -294,6 +294,7 @@ import { EnviarFacturaComponent } from '../enviar-factura/enviar-factura.compone
       </mat-card>
     </div>
   `,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .full-width {
       width: 100%;

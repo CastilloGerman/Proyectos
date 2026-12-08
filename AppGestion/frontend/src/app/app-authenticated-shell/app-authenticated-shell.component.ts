@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -17,7 +17,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatDialog } from '@angular/material/dialog';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '../core/auth/auth.service';
 import { SubscriptionService } from '../core/services/subscription.service';
 import { InvitarUsuarioDialogComponent } from '../shared/invitar-usuario-dialog/invitar-usuario-dialog.component';
@@ -48,9 +48,10 @@ import { messageFromHttpError } from '../shared/utils/http-error-message.util';
     MatProgressSpinnerModule,
     SearchBarComponent,
     UserDropdownComponent,
-    TranslateModule,
+    TranslatePipe,
   ],
   templateUrl: './app-authenticated-shell.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app-authenticated-shell.component.scss',
 })
 export class AppAuthenticatedShellComponent implements OnInit {

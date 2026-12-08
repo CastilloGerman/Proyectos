@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatTableModule, MatTableDataSource } from '@angular/material/table';
@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '../../../core/auth/auth.service';
 import { GastoService } from '../../../core/services/gasto.service';
 import { Gasto } from '../../../core/models/gasto.model';
@@ -24,7 +24,7 @@ import { HintBannerComponent } from '../../../shared/hint-banner/hint-banner.com
     MatIconModule,
     MatSnackBarModule,
     MatTooltipModule,
-    TranslateModule,
+    TranslatePipe,
     HintBannerComponent,
   ],
   template: `
@@ -95,6 +95,7 @@ import { HintBannerComponent } from '../../../shared/hint-banner/hint-banner.com
       </div>
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
     .header {
       display: flex;

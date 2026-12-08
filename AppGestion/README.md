@@ -43,15 +43,15 @@ Versiones tomadas de `pom.xml`, `api/pom.xml`, `frontend/package.json` y `.nvmrc
 | Tecnología | Versión / criterio |
 |------------|-------------------|
 | **Java** | **21** (`java.version` en `pom.xml` raíz) |
-| **Spring Boot** | **4.1.3** (parent `spring-boot-starter-parent` en `pom.xml` raíz) |
+| **Spring Boot** | **4.2.0** (parent `spring-boot-starter-parent` en `pom.xml` raíz) |
 | **Maven** | **3.10+**, o el **Maven Wrapper 3.10.2** del repo (`mvnw`, `mvnw.cmd`) |
 | **Node.js** | **`>=24.22.1`** (`engines` en `frontend/package.json`; `.nvmrc`: `24.22.1`) |
-| **Angular** | **21.2.27** (`@angular/core` y paquetes alineados en `frontend/package.json`) |
-| **Angular CLI** | **21.2.32** (`devDependencies`) |
-| **TypeScript** | **5.9.3** (`frontend/package.json`; Angular 21 exige `<6.0`) |
+| **Angular** | **22.3.2** (`@angular/core` y paquetes alineados en `frontend/package.json`) |
+| **Angular CLI** | **22.3.0** (`devDependencies`) |
+| **TypeScript** | **6.0.3** (`frontend/package.json`; Angular 22 exige `>=6.0 <6.1`) |
 | **PostgreSQL** | Servidor accesible por JDBC. Por defecto, host `localhost`, puerto **5432** y base **`appgestion`** (`PGHOST`, `PGPORT`, `PGDATABASE` o `SPRING_DATASOURCE_URL`) |
 
-Dependencias relevantes: **OpenPDF 3.0.7** (PDF fijado a **1.7** con `setPdfVersion("1.7")`, sobrecarga `String`; paquete `org.openpdf.*`), **Testcontainers 1.21.2**, **`@ngx-translate` 17.0.0** (v18 pendiente, P1), **Stripe 25.6.0**, **Bucket4j 8.10.1** y **googleauth 1.5.0** (migraciones mayores pendientes, P2). Los logos de usuario pasan por `LogoImageValidator` y `EmpresaService` (400 KB, 4000 px por lado, 8 MP, validación de cabecera); el riesgo residual de OpenPDF queda **mitigado**, no eliminado. Detalle: [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).
+Dependencias relevantes: **OpenPDF 3.0.7** (PDF fijado a **1.7** con `setPdfVersion("1.7")`, sobrecarga `String`; paquete `org.openpdf.*`), **Testcontainers 2.0.5** (BOM de Spring Boot), **`@ngx-translate` 18.1.0**, **Stripe 25.6.0**, **Bucket4j 8.10.1** y **googleauth 1.5.0** (migraciones mayores pendientes, P2). Los logos de usuario pasan por `LogoImageValidator` y `EmpresaService` (400 KB, 4000 px por lado, 8 MP, validación de cabecera); el riesgo residual de OpenPDF queda **mitigado**, no eliminado. Detalle: [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).
 
 ---
 

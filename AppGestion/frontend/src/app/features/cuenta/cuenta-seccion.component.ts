@@ -1,4 +1,4 @@
-import { Component, OnDestroy, computed, inject } from '@angular/core';
+import { Component, OnDestroy, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
@@ -137,6 +137,7 @@ export const CUENTA_SECCION_TITLES: Record<string, string> = {
       </div>
     }
   `,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: `
     .cuenta-wrap {
       max-width: 560px;

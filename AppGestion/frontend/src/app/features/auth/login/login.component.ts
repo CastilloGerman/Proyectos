@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit, ViewChild, ElementRef, signal, computed, inject, DestroyRef } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild, ElementRef, signal, computed, inject, DestroyRef, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -11,7 +11,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { Subscription } from 'rxjs';
 import { AuthService } from '../../../core/auth/auth.service';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AnimatedBackgroundComponent } from '../../../shared/animated-background/animated-background.component';
 import { LegalFooterComponent } from '../../../legal/legal-footer/legal-footer.component';
 
@@ -55,7 +55,7 @@ function onGisCredential(response: { credential?: string }): void {
         MatProgressSpinnerModule,
         MatSnackBarModule,
         AboutComponent,
-        TranslateModule,
+        TranslatePipe,
         AnimatedBackgroundComponent,
         LegalFooterComponent,
     ],
@@ -209,6 +209,7 @@ function onGisCredential(response: { credential?: string }): void {
     <app-legal-footer />
     </div>
   `,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .login-page {
       display: flex;
@@ -902,7 +903,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
 
   /** Locale del widget de Google (alineado al idioma de la app). */
   private googleButtonLocale(): string {
-    const c = this.translate.currentLang;
+    const c = this.translate.getCurrentLang() ?? 'es';
     const m: Record<string, string> = { es: 'es', en: 'en', fr: 'fr', ro: 'ro', uk: 'uk' };
     return m[c] ?? 'es';
   }

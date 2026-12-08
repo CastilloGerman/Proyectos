@@ -3,7 +3,6 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { provideRouter } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { TranslateModule } from '@ngx-translate/core';
 import { Observable, of, throwError } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AuthService } from '../../core/auth/auth.service';
@@ -16,6 +15,7 @@ import { MaterialService } from '../../core/services/material.service';
 import { PresupuestoService } from '../../core/services/presupuesto.service';
 import { FacturaParcialImporteDialogComponent } from '../../shared/factura-parcial-importe-dialog/factura-parcial-importe-dialog.component';
 import { DashboardComponent } from './dashboard.component';
+import { provideTranslateTesting } from '../../testing/translate-testing';
 
 /** 15 de mayo de 2026, 12:00 local: segundo trimestre, mes anterior = abril. */
 const AHORA = new Date(2026, 4, 15, 12, 0, 0);
@@ -94,8 +94,8 @@ async function montar(carga: Carga = {}): Promise<{
   };
 
   await TestBed.configureTestingModule({
-    imports: [DashboardComponent, NoopAnimationsModule, TranslateModule.forRoot()],
-    providers: [
+    imports: [DashboardComponent, NoopAnimationsModule],
+    providers: [...provideTranslateTesting(), 
       provideRouter([]),
       { provide: AuthService, useValue: { canMutate: () => carga.canMutate ?? false } },
       {

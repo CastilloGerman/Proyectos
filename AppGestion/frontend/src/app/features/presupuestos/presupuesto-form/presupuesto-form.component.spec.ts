@@ -6,7 +6,7 @@ import { FormBuilder } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router, provideRouter } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -17,6 +17,7 @@ import { PresupuestoIaService } from '../../../core/services/presupuesto-ia.serv
 import { PresupuestoService } from '../../../core/services/presupuesto.service';
 import { Presupuesto } from '../../../core/models/presupuesto.model';
 import { PresupuestoFormComponent } from './presupuesto-form.component';
+import { provideTranslateTesting } from '../../../testing/translate-testing';
 
 describe('PresupuestoFormComponent AI review', () => {
   let fixture: ComponentFixture<PresupuestoFormComponent>;
@@ -27,8 +28,8 @@ describe('PresupuestoFormComponent AI review', () => {
   beforeEach(async () => {
     iaService.generarBorrador.mockReturnValue(of(draft()));
     await TestBed.configureTestingModule({
-      imports: [PresupuestoFormComponent, HttpClientTestingModule, NoopAnimationsModule, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoFormComponent, HttpClientTestingModule, NoopAnimationsModule],
+      providers: [...provideTranslateTesting(), 
         FormBuilder,
         provideRouter([]),
         { provide: ActivatedRoute, useValue: { snapshot: {

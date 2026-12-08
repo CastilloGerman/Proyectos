@@ -1,11 +1,11 @@
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
 import { of, throwError, Subject } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { describe, expect, it, vi } from 'vitest';
 import { PresupuestoService } from '../../../core/services/presupuesto.service';
 import { PresupuestoPublicoComponent } from './presupuesto-publico.component';
+import { provideTranslateTesting } from '../../../testing/translate-testing';
 
 describe('PresupuestoPublicoComponent', () => {
   const baseBudget = {
@@ -23,8 +23,8 @@ describe('PresupuestoPublicoComponent', () => {
       marcarPublicoVisto: vi.fn(() => of(void 0)),
     };
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: service },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'opaque-token' } } } },
       ],
@@ -54,8 +54,8 @@ describe('PresupuestoPublicoComponent', () => {
       marcarPublicoVisto: vi.fn(() => of(void 0)),
     };
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: service },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'opaque-token' } } } },
       ],
@@ -83,8 +83,8 @@ describe('PresupuestoPublicoComponent', () => {
       marcarPublicoVisto: vi.fn(() => of(void 0)),
     };
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: service },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'opaque-token' } } } },
       ],
@@ -107,8 +107,8 @@ describe('PresupuestoPublicoComponent', () => {
 
   it('shows one unavailable state for an invalid public link', () => {
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: { getPublico: () => throwError(() => ({ status: 404 })), marcarPublicoVisto: vi.fn() } },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'bad-token' } } } },
       ],
@@ -127,8 +127,8 @@ describe('PresupuestoPublicoComponent', () => {
       marcarPublicoVisto: vi.fn(() => of(void 0)),
     };
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: service },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'token' } } } },
       ],
@@ -147,8 +147,8 @@ describe('PresupuestoPublicoComponent', () => {
       marcarPublicoVisto: vi.fn(() => of(void 0)),
     };
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: service },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'token' } } } },
       ],
@@ -169,8 +169,8 @@ describe('PresupuestoPublicoComponent', () => {
       responderPublico,
     };
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: service },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'token' } } } },
       ],
@@ -194,8 +194,8 @@ describe('PresupuestoPublicoComponent', () => {
       responderPublico,
     };
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: service },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'token' } } } },
       ],
@@ -223,8 +223,8 @@ describe('PresupuestoPublicoComponent', () => {
       responderPublico,
     };
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: service },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'token' } } } },
       ],
@@ -249,8 +249,8 @@ describe('PresupuestoPublicoComponent', () => {
       responderPublico: vi.fn(() => throwError(() => new HttpErrorResponse({ status: 404 }))),
     };
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: service },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'token' } } } },
       ],
@@ -273,8 +273,8 @@ describe('PresupuestoPublicoComponent', () => {
       responderPublico: vi.fn(() => throwError(() => new HttpErrorResponse({ status: 429 }))),
     };
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: service },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'token' } } } },
       ],
@@ -296,8 +296,8 @@ describe('PresupuestoPublicoComponent', () => {
       responderPublico: vi.fn(() => throwError(() => new HttpErrorResponse({ status: 500 }))),
     };
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: service },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'token' } } } },
       ],
@@ -318,8 +318,8 @@ describe('PresupuestoPublicoComponent', () => {
       marcarPublicoVisto: vi.fn(() => of(void 0)),
     };
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: service },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'token' } } } },
       ],
@@ -338,8 +338,8 @@ describe('PresupuestoPublicoComponent', () => {
       marcarPublicoVisto: vi.fn(() => of(void 0)),
     };
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: service },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'token' } } } },
       ],
@@ -361,8 +361,8 @@ describe('PresupuestoPublicoComponent', () => {
       responderPublico,
     };
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: service },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'token' } } } },
       ],
@@ -385,8 +385,8 @@ describe('PresupuestoPublicoComponent', () => {
       responderPublico: vi.fn(() => of(void 0)),
     };
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: service },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'token' } } } },
       ],
@@ -409,8 +409,8 @@ describe('PresupuestoPublicoComponent', () => {
       responderPublico: vi.fn(() => of(void 0)),
     };
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: service },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'token' } } } },
       ],
@@ -434,8 +434,8 @@ describe('PresupuestoPublicoComponent', () => {
       responderPublico,
     };
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: service },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'token' } } } },
       ],
@@ -458,8 +458,8 @@ describe('PresupuestoPublicoComponent', () => {
       responderPublico: vi.fn(() => of(void 0)),
     };
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: service },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'token' } } } },
       ],
@@ -483,8 +483,8 @@ describe('PresupuestoPublicoComponent', () => {
       responderPublico,
     };
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: service },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'token' } } } },
       ],
@@ -510,8 +510,8 @@ describe('PresupuestoPublicoComponent', () => {
       responderPublico,
     };
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: service },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'token' } } } },
       ],
@@ -538,8 +538,8 @@ describe('PresupuestoPublicoComponent', () => {
       marcarPublicoVisto: vi.fn(() => of(void 0)),
     };
     TestBed.configureTestingModule({
-      imports: [PresupuestoPublicoComponent, TranslateModule.forRoot()],
-      providers: [
+      imports: [PresupuestoPublicoComponent],
+      providers: [...provideTranslateTesting(), 
         { provide: PresupuestoService, useValue: service },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'token' } } } },
       ],

@@ -6,6 +6,7 @@ import {
   inject,
   signal,
   viewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -23,6 +24,7 @@ import { messageFromHttpError } from '../utils/http-error-message.util';
     selector: 'app-user-dropdown',
     imports: [RouterLink, MatIconModule, MatSnackBarModule],
     templateUrl: './user-dropdown.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './user-dropdown.component.scss'
 })
 export class UserDropdownComponent {

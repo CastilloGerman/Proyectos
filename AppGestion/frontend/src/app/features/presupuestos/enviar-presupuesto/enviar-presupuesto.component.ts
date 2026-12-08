@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnChanges, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -52,7 +52,7 @@ export function construirMensajePresupuesto(p: Presupuesto, contratista: string)
   selector: 'app-enviar-presupuesto',
   standalone: true,
   imports: [
-    CommonModule, FormsModule, ReactiveFormsModule, TranslateModule,
+    CommonModule, FormsModule, ReactiveFormsModule, TranslatePipe,
     MatButtonModule, MatIconModule, MatTooltipModule,
     MatFormFieldModule, MatInputModule, MatCheckboxModule,
   ],
@@ -142,6 +142,7 @@ export function construirMensajePresupuesto(p: Presupuesto, contratista: string)
       }
     </section>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
     .send-section { display: grid; gap: var(--app-space-md); }
     h2 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 600; }

@@ -1,11 +1,11 @@
-import { AfterViewInit, Component, DestroyRef, ElementRef, EventEmitter, Input, Output, ViewChild, inject } from '@angular/core';
+import { AfterViewInit, Component, DestroyRef, ElementRef, EventEmitter, Input, Output, ViewChild, inject, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { PresupuestoIaBorradorResponse, PresupuestoIaRequestError } from '../../../core/models/presupuesto-ia.model';
 import { PresupuestoIaService } from '../../../core/services/presupuesto-ia.service';
 
@@ -19,7 +19,7 @@ export interface PresupuestoIaPanelState {
 @Component({
   selector: 'app-presupuesto-ia-panel',
   standalone: true,
-  imports: [FormsModule, MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule, TranslateModule],
+  imports: [FormsModule, MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule, TranslatePipe],
   template: `
     <section class="ia-panel" aria-labelledby="ia-panel-title">
       <h2 id="ia-panel-title">{{ 'budQuick.ai.title' | translate }}</h2>
@@ -49,6 +49,7 @@ export interface PresupuestoIaPanelState {
       </p>
     </section>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
     .ia-panel { margin: 0; color: var(--app-text-primary, #0f172a); }
     .ia-panel h2 { margin: 0 0 10px; color: var(--app-text-primary, #0f172a); font-size: 1rem; font-weight: 600; }

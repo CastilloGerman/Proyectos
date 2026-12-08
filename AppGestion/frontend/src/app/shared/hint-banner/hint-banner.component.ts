@@ -1,8 +1,8 @@
-import { Component, Input, OnInit, inject } from '@angular/core';
+import { Component, Input, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 export interface HintStep {
   icon: string;
@@ -13,7 +13,7 @@ export interface HintStep {
 @Component({
   selector: 'app-hint-banner',
   standalone: true,
-  imports: [CommonModule, MatIconModule, MatButtonModule, TranslateModule],
+  imports: [CommonModule, MatIconModule, MatButtonModule, TranslatePipe],
   template: `
     <div class="hint-banner" role="note" [attr.aria-label]="ariaLabel">
       <button type="button" class="hint-header" [attr.aria-expanded]="!collapsed" [attr.aria-controls]="'hintBody_' + storageKey" (click)="toggle()">
@@ -33,6 +33,7 @@ export interface HintStep {
       </div>
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
     .hint-banner {
       margin-bottom: 20px;

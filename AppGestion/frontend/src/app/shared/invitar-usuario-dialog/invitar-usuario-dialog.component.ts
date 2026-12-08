@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
@@ -14,7 +14,7 @@ import { Clipboard, ClipboardModule } from '@angular/cdk/clipboard';
 import { AuthService } from '../../core/auth/auth.service';
 import { NOEMI_SITE_HOST, NOEMI_SITE_ORIGIN } from '../../core/constants/noemi-site.constants';
 import { environment } from '../../../environments/environment';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { messageFromHttpError } from '../utils/http-error-message.util';
 
 @Component({
@@ -32,7 +32,7 @@ import { messageFromHttpError } from '../utils/http-error-message.util';
         MatMenuModule,
         MatDividerModule,
         ClipboardModule,
-        TranslateModule,
+        TranslatePipe,
     ],
     template: `
     <h2 mat-dialog-title class="dialog-title">{{ 'invite.dialogTitle' | translate }}</h2>
@@ -91,6 +91,7 @@ import { messageFromHttpError } from '../utils/http-error-message.util';
       </button>
     </mat-dialog-actions>
   `,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     :host {
       display: block;

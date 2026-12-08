@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
@@ -16,7 +16,7 @@ import { MatNativeDateModule, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
 import { AuthService, UsuarioResponse } from '../../../core/auth/auth.service';
 import { getApiErrorMessage } from '../../../core/http/api-error.util';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { map } from 'rxjs';
 import { buildPaisOptionsEs } from '../../../shared/constants/paises-select-options';
 import { formatLocalDateForApi, parseApiLocalDate } from '../../../core/utils/local-date.util';
@@ -62,10 +62,11 @@ function fechaNacimientoOpcionalValida(c: AbstractControl): ValidationErrors | n
         MatDatepickerModule,
         MatNativeDateModule,
         MatSelectModule,
-        TranslateModule,
+        TranslatePipe,
     ],
     providers: [{ provide: MAT_DATE_LOCALE, useValue: 'es-ES' }],
     templateUrl: './perfil.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './perfil.component.scss'
 })
 export class PerfilComponent implements OnInit {
@@ -222,7 +223,7 @@ export class PerfilComponent implements OnInit {
   }
 
   private dateLocaleTag(): string {
-    const lang = (this.translate.currentLang || 'es').split('-')[0].toLowerCase();
+    const lang = (this.translate.getCurrentLang() || 'es').split('-')[0].toLowerCase();
     const map: Record<string, string> = {
       es: 'es-ES',
       en: 'en-GB',

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -7,7 +7,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '../../../core/auth/auth.service';
 import { RegisterRequest } from '../../../core/auth/models/auth.model';
 import { LegalFooterComponent } from '../../../legal/legal-footer/legal-footer.component';
@@ -22,7 +22,7 @@ import { LegalFooterComponent } from '../../../legal/legal-footer/legal-footer.c
         MatButtonModule,
         MatProgressSpinnerModule,
         MatSnackBarModule,
-        TranslateModule,
+        TranslatePipe,
         LegalFooterComponent,
     ],
     template: `
@@ -113,6 +113,7 @@ import { LegalFooterComponent } from '../../../legal/legal-footer/legal-footer.c
       <app-legal-footer />
     </div>
   `,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .register-wrapper {
       min-height: 100vh;

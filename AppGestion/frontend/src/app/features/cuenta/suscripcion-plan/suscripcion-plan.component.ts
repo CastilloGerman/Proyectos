@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -17,7 +17,7 @@ import { daysFromTodayToDateEnd } from '../../../shared/utils/trial-days.util';
 import { finalize } from 'rxjs/operators';
 import { forkJoin } from 'rxjs';
 import { messageFromHttpError } from '../../../shared/utils/http-error-message.util';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-suscripcion-plan',
@@ -30,9 +30,10 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
         MatProgressSpinnerModule,
         MatSnackBarModule,
         MatDividerModule,
-        TranslateModule,
+        TranslatePipe,
     ],
     templateUrl: './suscripcion-plan.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './suscripcion-plan.component.scss'
 })
 export class SuscripcionPlanComponent implements OnInit {
@@ -316,7 +317,7 @@ export class SuscripcionPlanComponent implements OnInit {
   }
 
   private dateLocaleTag(): string {
-    const lang = (this.translate.currentLang || 'es').split('-')[0].toLowerCase();
+    const lang = (this.translate.getCurrentLang() || 'es').split('-')[0].toLowerCase();
     const map: Record<string, string> = {
       es: 'es-ES',
       en: 'en-GB',

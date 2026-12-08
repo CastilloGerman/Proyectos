@@ -2,27 +2,27 @@
 
 **Entorno recomendado:** JDK **21** (compilación y ejecución de la API), Node **24.22.1 LTS** (`>=24.22.1`) y npm **11.x** para el frontend, servidor **PostgreSQL 18+** (producción actual: **Neon 18.7 aarch64**; compatible con el driver JDBC gestionado por Spring Boot).
 
-**Última revisión:** P0 + cierre **FASE A** + **P0.1 (OpenPDF 3.0.7, PDF 1.7)** + **B1 (Testcontainers 2.0.5)**, **2026-12-06**. Versiones comprobadas con `npm ls`, `mvn dependency:list`, `./mvnw -v` (Git Bash/MSYS) y consultas a GitHub, Docker Hub, Maven Central y nodejs.org.
+**Última revisión:** P0 + cierre **FASE A** + **P0.1 (OpenPDF 3.0.7, PDF 1.7)** + **B1 (Testcontainers 2.0.5)** + **B2 (Spring Boot 4.2.0)** + **B4 (Angular 22.3.2, TypeScript 6.0.3, ngx-translate 18.1.0)**, **2026-12-06**. Versiones comprobadas con `npm ls`, `mvn dependency:list`, `./mvnw -v` (Git Bash/MSYS) y consultas a GitHub, Docker Hub, Maven Central y nodejs.org.
 
 Versiones de referencia: [`pom.xml`](../pom.xml) (parent BOM), [`api/pom.xml`](../api/pom.xml), [`frontend/package.json`](../frontend/package.json). Comandos de test: [README § Tests](../README.md#tests).
 
 ## API (Maven)
 
-Parent BOM: **Spring Boot 4.1.3** (`spring-boot-starter-parent` en el `pom.xml` raíz). Se usa `spring-boot-starter-classic` como puente de classpath; los starters concretos heredan la versión del BOM:
+Parent BOM: **Spring Boot 4.2.0** (`spring-boot-starter-parent` en el `pom.xml` raíz). Se usa `spring-boot-starter-classic` como puente de classpath; los starters concretos heredan la versión del BOM. Flyway queda en **12.11.0** del BOM (no se fija a 13). El BOM trae Spring Framework **7.1.0**, Spring Security **7.2.0**, Jackson **3.1.8**, Hibernate **7.4.15.Final** y Testcontainers **2.0.5** (el import explícito de `testcontainers-bom` se quitó en B2). La cabecera reenviada es `server.request.header.forwarded.strategy=none`.
 
 | Grupo | Artefacto | Versión | Uso |
 |-------|-----------|---------|-----|
-| org.springframework.boot | spring-boot-starter-webmvc | 4.1.3 (BOM) | REST API |
-| org.springframework.boot | spring-boot-starter-data-jpa | 4.1.3 (BOM) | Persistencia |
-| org.springframework.boot | spring-boot-starter-validation | 4.1.3 (BOM) | Validación |
-| org.springframework.boot | spring-boot-starter-security | 4.1.3 (BOM) | Seguridad |
-| org.springframework.boot | spring-boot-starter-cache | 4.1.3 (BOM) | Abstracción `@Cacheable` |
-| org.springframework.boot | spring-boot-jackson2 | 4.1.3 (BOM) | ObjectMapper Jackson 2 (código existente) |
+| org.springframework.boot | spring-boot-starter-webmvc | 4.2.0 (BOM) | REST API |
+| org.springframework.boot | spring-boot-starter-data-jpa | 4.2.0 (BOM) | Persistencia |
+| org.springframework.boot | spring-boot-starter-validation | 4.2.0 (BOM) | Validación |
+| org.springframework.boot | spring-boot-starter-security | 4.2.0 (BOM) | Seguridad |
+| org.springframework.boot | spring-boot-starter-cache | 4.2.0 (BOM) | Abstracción `@Cacheable` |
+| org.springframework.boot | spring-boot-jackson2 | 4.2.0 (BOM) | ObjectMapper Jackson 2 (código existente) |
 | com.github.ben-manes.caffeine | caffeine | (BOM) | Caché in-memory (`/materiales/top-usados`) |
-| org.springframework.boot | spring-boot-starter-actuator | 4.1.3 (BOM) | Health/actuator |
-| org.springframework.boot | spring-boot-starter-mail | 4.1.3 (BOM) | Envío de correos |
-| org.springframework.boot | spring-boot-starter-flyway | 4.1.3 (BOM) | Migraciones de esquema |
-| org.flywaydb | flyway-database-postgresql | 12.4.0 (BOM) | Soporte Flyway para PostgreSQL 18+ |
+| org.springframework.boot | spring-boot-starter-actuator | 4.2.0 (BOM) | Health/actuator |
+| org.springframework.boot | spring-boot-starter-mail | 4.2.0 (BOM) | Envío de correos |
+| org.springframework.boot | spring-boot-starter-flyway | 4.2.0 (BOM) | Migraciones de esquema |
+| org.flywaydb | flyway-database-postgresql | 12.11.0 (BOM) | Soporte Flyway para PostgreSQL 18+ |
 | io.jsonwebtoken | jjwt-api / jjwt-impl / jjwt-jackson | 0.13.0 | JWT |
 | com.stripe | stripe-java | 25.6.0 | Pagos (migración mayor pendiente, P2) |
 | com.bucket4j | bucket4j-core | 8.10.1 | Rate limit de auth (migración mayor pendiente, P2) |
@@ -38,7 +38,7 @@ Parent BOM: **Spring Boot 4.1.3** (`spring-boot-starter-parent` en el `pom.xml` 
 
 | Grupo | Artefacto | Versión | Uso |
 |-------|-----------|---------|-----|
-| org.springframework.boot | spring-boot-starter-test-classic | 4.1.3 (BOM) | JUnit 5, Mockito, AssertJ |
+| org.springframework.boot | spring-boot-starter-test-classic | 4.2.0 (BOM) | JUnit 5, Mockito, AssertJ |
 | org.springframework.security | spring-security-test | (BOM) | MockMvc + seguridad |
 | com.tngtech.archunit | archunit-junit5 | 1.5.1 | Reglas de capas (`ArchitectureTest`) |
 | org.testcontainers | testcontainers-junit-jupiter / testcontainers-postgresql | 2.0.5 (BOM) | Integración con PostgreSQL real (`postgres:18-alpine`) |
@@ -50,21 +50,25 @@ Testcontainers 2.0 ya no arrastra JUnit 4: `junit:junit` y `hamcrest-core` salen
 
 | Paquete | Versión | Uso |
 |---------|---------|-----|
-| @angular/core / common / compiler / forms / router / platform-browser / service-worker / animations | 21.2.27 | Framework (Angular 21 LTS) |
-| @angular/material / @angular/cdk | 21.2.14 | Componentes UI |
-| @angular/cli / @angular/build | 21.2.32 | Toolchain de build y tests |
-| @angular/compiler-cli | 21.2.27 | Compilación AOT |
-| typescript | 5.9.3 | Compilación (strict; Angular 21 exige `<6.0`; no se usa `^6.0`) |
-| @ngx-translate/core / http-loader | 17.0.0 | i18n (v18 elimina `TranslateModule`; migración P1) |
+| @angular/core / common / compiler / forms / router / platform-browser / service-worker / animations | 22.3.2 | Framework |
+| @angular/material / @angular/cdk | 22.3.2 | Componentes UI |
+| @angular/cli / @angular/build | 22.3.0 | Toolchain de build y tests |
+| @angular/compiler-cli | 22.3.2 | Compilación AOT |
+| typescript | 6.0.3 | Compilación (strict; Angular 22 exige `>=6.0 <6.1`; no se usa TypeScript 7) |
+| @ngx-translate/core / http-loader | 18.1.0 | i18n (`provideTranslateService` y `TranslatePipe`; ya no hay `TranslateModule`) |
 | vitest | 4.1.12 | Unit tests (`ng test` → `@angular/build:unit-test`) |
 | jsdom | 29.1.1 | DOM en tests |
 | tslib | 2.9.1 | Helpers de runtime |
-| zone.js | 0.16.3 | Change detection (compatible con Angular 21) |
+| zone.js | 0.16.3 | Change detection (compatible con Angular 22) |
 | @types/node | 24.19.4 | Tipos de Node 24 |
 | qrcode | 1.5.x | QR TOTP (CommonJS; declarado en `angular.json` → `allowedCommonJsDependencies`) |
 | rxjs | 7.8.x | Reactividad |
 
-`@angular/platform-browser-dynamic` y `@angular/animations` siguen declarados por compatibilidad, pero Angular 21 ya los marca como deprecados; su retirada corresponde a una fase posterior.
+`@angular/platform-browser-dynamic` y `@angular/animations` siguen declarados por compatibilidad. Angular 22 los marca como deprecados (`platform-browser` y `animate.enter` / `animate.leave`). Retirarlos es un pendiente aparte, no parte de B4.
+
+El schematic envolvió el encadenamiento opcional de dos plantillas (`presupuesto-form` y `presupuesto-rapido`) en `$safeNavigationMigration(...)`. Según la guía de plantillas de Angular 22, hasta esta versión `?.` devolvía `null` si el lado izquierdo era `null` o `undefined`, y desde la 22 devuelve `undefined`, igual que JavaScript. `$safeNavigationMigration` no es una función TypeScript: el compilador la usa solo para conservar el resultado `null` anterior. Hay que quitarla cuando esas expresiones no distingan `null` de `undefined`.
+
+No hay bloque `overrides` de `@angular/*`. Esas entradas solo repetían la versión de las dependencias directas (se añadieron en `69c15df` para que un rango `^` no resolviera Angular 22 en Vercel; luego las directas pasaron a `~`). npm 11 rechaza un override que fija una versión distinta de la dependencia directa, así que cada subida obligaba a editar dos sitios. En B4 se quitó el bloque. No había overrides de `cross-spawn`, `tar`, `hono`, `glob` ni `@hono/node-server`. `npm ls` de `@angular/core`, `common`, `compiler`, `router`, `forms`, `platform-browser` y `service-worker` resuelve una sola **22.3.2**. Node sigue en **24.22.1** (Angular 22 acepta `^24.15.0`) y Vitest en **4.1.x** (no se sube a 5). Los 77 componentes quedan en `ChangeDetectionStrategy.Eager` y HTTP sigue con `withXhr()`. `strictTemplates` sigue en `true`.
 
 ## Cambios aplicados en P0 (2026-12-04)
 
@@ -87,7 +91,7 @@ Testcontainers 2.0 ya no arrastra JUnit 4: `junit:junit` y `hamcrest-core` salen
 | GitHub Actions | checkout v4 / setup-java v4 / setup-node v4 / dependency-review v4 | checkout v7 / setup-java v6 / setup-node v7 / dependency-review v5.0.1 |
 | Dependabot Maven | `/AppGestion/api` | `/AppGestion` (parent + módulo) |
 
-No se actualizaron: Angular 22, Spring Boot 4.2, `@ngx-translate` 18, OpenPDF 4.x (exige Java 25), Stripe, Bucket4j ni `googleauth`. Son migraciones P1/P2 y quedan bloqueadas para **version updates** en Dependabot; las **security updates siguen permitidas** (ver A4). OpenPDF 3.0.7 sí se aplicó en P0.1. Testcontainers 2.0.5 sí se aplicó en B1 (módulos `testcontainers-junit-jupiter` y `testcontainers-postgresql`).
+Después de P0 se aplicaron B1 (Testcontainers 2.0.5), B2 (Spring Boot 4.2.0) y B4 (Angular 22.3.2, TypeScript 6.0.3 y ngx-translate 18.1.0). Siguen sin actualizarse: OpenPDF 4.x (exige Java 25), Stripe, Bucket4j y `googleauth`. Vitest no se sube a 5 ni TypeScript a 7. Los bloqueos de Dependabot de esas fases siguen en `.github/dependabot.yml`; este cambio no los retira.
 
 ## Cierre P0 — FASE A (2026-12-04)
 
@@ -162,7 +166,8 @@ Con esto, un security update de una dependencia bloqueada **sigue generando PR**
 ## Vulnerabilidades conocidas (2026-12-04)
 
 - `npm audit --omit=dev`: **0 vulnerabilidades** en dependencias de producción.
-- `npm audit` completo: **11 avisos de desarrollo** (10 moderados, 1 alto), concentrados en el toolchain de Angular CLI (`tar`, `minimatch`, `glob`, `pacote`, `sigstore`). No se aplicó `npm audit fix --force` porque la solución requiere **Angular CLI 22** (P1) o `tar` 8, fuera del rango soportado por Angular 21.
+- `npm audit` completo en P0: **11 avisos de desarrollo** (10 moderados, 1 alto), concentrados en el toolchain de Angular CLI (`tar`, `minimatch`, `glob`, `pacote`, `sigstore`).
+- `npm audit` completo en B4 (2026-12-06, tras `npm ci` con Angular 22.3.2): **0 vulnerabilidades**.
 - Backend: no se ejecutó un escáner CVE completo en P0; no debe interpretarse la ausencia de avisos como ausencia de vulnerabilidades. Los controles activos son Dependabot, `dependency-review` y el Trivy informativo añadido a CI (aún no ejecutado).
 - OpenPDF está en 3.0.7 (P0.1); el riesgo residual se considera **mitigado**, no eliminado; ver A1.
 
@@ -191,12 +196,14 @@ Los 6 tests omitidos son preexistentes: 2 por Docker ausente, 1 por dependencia 
 
 ### P1
 
-- Angular 22 y su toolchain (TypeScript 6.x, Vitest 5, jsdom 30+ y posibles cambios de `@angular/build`).
-- Spring Boot 4.2 (última 4.2.x estable; Flyway 13.x vía BOM, sin fijar versión a mano).
-- Migración de `@ngx-translate` 17 → 18 (elimina `TranslateModule`, exige providers standalone).
-- OpenPDF 4.x cuando el proyecto migre a **JDK 25** (4.0 exige Java 25); 3.0.7 y el pin a PDF 1.7 ya están aplicados en P0.1.
-- Resolver los avisos de desarrollo restantes del toolchain Angular.
+- OpenPDF 4.x cuando el proyecto migre a **JDK 25** (4.0 exige Java 25); 3.0.7 y el pin a PDF 1.7 ya están aplicados en P0.1. No se empieza B3 (JDK 25) en B4.
+- Quitar, en un cambio aparte, los puentes `spring-boot-starter-classic`, `spring-boot-starter-test-classic` y `spring-boot-jackson2`. No forma parte de B2 ni de B4.
+- Pasar los componentes de `ChangeDetectionStrategy.Eager` a `OnPush`, y HTTP de `withXhr()` a Fetch, cuando se decida. B4 los conserva a propósito.
 - Evaluar OWASP Dependency-Check con clave NVD y ejecución programada.
+- Retirar en Dependabot los `ignore` de Angular, TypeScript y ngx-translate que ya no corresponden a una migración pendiente.
+- Volver a activar, en un cambio aparte, los diagnósticos `nullishCoalescingNotNullable` y `optionalChainNotNullable` en `frontend/tsconfig.app.json` y `frontend/tsconfig.spec.json`. El schematic de Angular 22 los dejó en `suppress`.
+- Retirar, en un cambio aparte, `@angular/animations` (deprecado a favor de `animate.enter` y `animate.leave`) y `@angular/platform-browser-dynamic` (deprecado a favor de `@angular/platform-browser`).
+- Atribuir el aumento del bundle inicial de 1,22 MB a 1,26 MB. El build de B4 mide 1,26 MB y supera el presupuesto de 1,00 MB en 263,98 kB. No se ha desglosado el diff contra el artefacto de Angular 21, así que el origen de esos ~40 kB queda pendiente antes de tocar el presupuesto.
 
 ### P2
 

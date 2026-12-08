@@ -3,7 +3,7 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -14,6 +14,7 @@ import { FacturaService } from '../../../core/services/factura.service';
 import { MaterialService } from '../../../core/services/material.service';
 import { PresupuestoService } from '../../../core/services/presupuesto.service';
 import { FacturaFormComponent } from './factura-form.component';
+import { provideTranslateTesting } from '../../../testing/translate-testing';
 
 describe('FacturaFormComponent payment link', () => {
   let fixture: ComponentFixture<FacturaFormComponent>;
@@ -21,8 +22,8 @@ describe('FacturaFormComponent payment link', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FacturaFormComponent, HttpClientTestingModule, NoopAnimationsModule, TranslateModule.forRoot()],
-      providers: [
+      imports: [FacturaFormComponent, HttpClientTestingModule, NoopAnimationsModule],
+      providers: [...provideTranslateTesting(), 
         provideRouter([]),
         { provide: ActivatedRoute, useValue: {
           paramMap: of(convertToParamMap({ id: '5' })),

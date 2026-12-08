@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, ElementRef, OnInit, ViewChild, effect, inject, isDevMode } from '@angular/core';
+import { Component, DestroyRef, ElementRef, OnInit, ViewChild, effect, inject, isDevMode, ChangeDetectionStrategy } from '@angular/core';
 import {
   AbstractControl,
   FormArray,
@@ -20,7 +20,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { concatMap, debounceTime, from, of, tap, toArray } from 'rxjs';
 import { AuthService } from '../../../core/auth/auth.service';
 import { Cliente } from '../../../core/models/cliente.model';
@@ -73,7 +73,7 @@ function decimalMin(minimum: number) {
     MatTooltipModule,
     MatRadioModule,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
     EnviarPresupuestoComponent,
     PresupuestoIaPanelComponent,
     PresupuestoIaPriceInfoComponent,
@@ -237,8 +237,8 @@ function decimalMin(minimum: number) {
                         <mat-label>{{ 'budQuick.ai.changeMaterial' | translate }}</mat-label>
                         <mat-select formControlName="materialId" (selectionChange)="onIaMaterialChange(i, $event.value)">
                           <mat-option [value]="null">{{ 'budQuick.ai.freeItem' | translate }}</mat-option>
-                          @if (line.get('materialId')?.value && !materialEstaEnCatalogo(line.get('materialId')?.value)) {
-                            <mat-option [value]="line.get('materialId')?.value">{{ line.get('materialNombre')?.value }}</mat-option>
+                          @if (line.get('materialId')?.value && !materialEstaEnCatalogo($safeNavigationMigration(line.get('materialId')?.value))) {
+                            <mat-option [value]="$safeNavigationMigration(line.get('materialId')?.value)">{{ line.get('materialNombre')?.value }}</mat-option>
                           }
                           @for (m of catalogoFiltrado(); track m.id) {
                             <mat-option [value]="m.id">{{ m.nombre }} · {{ m.precioUnitario | number:'1.2-2' }} € / {{ m.unidadMedida }}</mat-option>
@@ -246,11 +246,11 @@ function decimalMin(minimum: number) {
                         </mat-select>
                       </mat-form-field>
                       <app-presupuesto-ia-price-info
-                        [priceOrigin]="line.get('precioOrigen')?.value"
+                        [priceOrigin]="$safeNavigationMigration(line.get('precioOrigen')?.value)"
                         [approximate]="line.get('precioAproximado')?.value === true"
-                        [catalogPrice]="line.get('precioCatalogo')?.value"
+                        [catalogPrice]="$safeNavigationMigration(line.get('precioCatalogo')?.value)"
                         [includedInPreviousLine]="line.get('precioIncluidoEnLineaAnterior')?.value === true"
-                        [currentPrice]="line.get('precioUnitario')?.value" />
+                        [currentPrice]="$safeNavigationMigration(line.get('precioUnitario')?.value)" />
                       @if (line.get('faltaPrecio')?.value) {
                         <p class="review-label"><mat-icon aria-hidden="true">warning_amber</mat-icon>{{ 'budQuick.ai.missingPrice' | translate }}</p>
                       }
@@ -365,6 +365,7 @@ function decimalMin(minimum: number) {
       </dialog>
     }
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
     .rapido-wrap { max-width: 720px; margin: 20px auto 0; padding: 0 16px 112px; }
     .cliente-block { margin-bottom: 16px; }
