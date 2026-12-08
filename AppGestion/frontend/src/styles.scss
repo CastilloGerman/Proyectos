@@ -237,6 +237,9 @@ html.app-dark-theme {
   --app-success: #4ade80;
   --app-success-bg: rgba(74, 222, 128, 0.15);
   --app-primary: #9fa7cb;
+  --mat-table-background-color: #18181b;
+  --mat-table-header-headline-color: #cbd5e1;
+  --mat-table-row-item-label-text-color: #f8fafc;
   color-scheme: dark;
 }
 
@@ -322,12 +325,30 @@ html.app-dark-theme .brand-logo-img--dark {
   --mat-slide-toggle-selected-icon-color: #1e3a8a;
 }
 
-.app-dark-theme .mat-mdc-header-row {
-  background: var(--app-bg-page) !important;
+.app-dark-theme .mat-mdc-table,
+.app-dark-theme .mat-mdc-header-row,
+.app-dark-theme .mat-mdc-row,
+.app-dark-theme .mat-mdc-footer-row,
+.app-dark-theme .mat-mdc-header-cell,
+.app-dark-theme .mat-mdc-cell,
+.app-dark-theme .mat-mdc-footer-cell,
+.app-dark-theme .mat-mdc-table th,
+.app-dark-theme .mat-mdc-table td,
+.app-dark-theme td.mat-cell,
+.app-dark-theme th.mat-header-cell {
+  background-color: #18181b !important;
+  color: #f8fafc;
 }
 
-.app-dark-theme .mat-mdc-row:hover .mat-mdc-cell {
-  background: rgba(129, 140, 248, 0.08);
+.app-dark-theme .mat-mdc-header-row,
+.app-dark-theme .mat-mdc-header-cell,
+.app-dark-theme .mat-mdc-table th {
+  color: #cbd5e1 !important;
+}
+
+.app-dark-theme .mat-mdc-row:hover .mat-mdc-cell,
+.app-dark-theme .mat-mdc-row:hover td {
+  background-color: #222228 !important;
 }
 
 .app-dark-theme .mat-drawer-container {
