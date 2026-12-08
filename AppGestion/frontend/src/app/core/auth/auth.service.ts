@@ -12,7 +12,7 @@ import {
   TotpSetupStartResponse,
 } from './models/auth.model';
 import { buildDeviceClientInfo } from './device-client-info';
-import { isJwtExpired, readJwtSessionId } from './jwt-sid.util';
+import { isJwtExpired, isJwtUnreadable, readJwtSessionId } from './jwt-sid.util';
 import { environment } from '../../../environments/environment';
 
 const TOKEN_KEY = 'appgestion_token';
@@ -81,7 +81,12 @@ export class AuthService {
     // Si el JWT ya caducó, no arrancar el dashboard: esas peticiones esperan a que Neon
     // despierte y, al responder 401, cierran la sesión después de un minuto.
     const stored = this.getStoredToken();
-    if (stored && isJwtExpired(stored)) {
+    if (stored && isJwtUnreadable(stored)) {
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(USER_KEY);
+      this.tokenSignal.set(null);
+      this.userSignal.set(null);
+    } else if (stored && isJwtExpired(stored)) {
       localStorage.removeItem(TOKEN_KEY);
       localStorage.removeItem(USER_KEY);
       this.tokenSignal.set(null);

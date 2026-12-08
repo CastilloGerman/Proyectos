@@ -9,6 +9,10 @@
     "contact": "Contact",
     "backHome": "Back to home"
   },
+  "contactPage": {
+    "title": "Contact",
+    "lead": "Write to us at"
+  },
   "publicBudget": {
     "loading": "Loading estimate…",
     "unavailable": "This link is not available",
@@ -306,7 +310,39 @@
       "faq2q": "VAT on estimates and invoices",
       "faq2a": "You can turn VAT on or off on each document. For tax questions, ask your adviser.",
       "faq3q": "Payment or Stripe error",
-      "faq3a": "Use a valid card with funds. Try another browser or private mode. If it continues, note the message and the time and contact support."
+      "faq3a": "Use a valid card with funds. Try another browser or private mode. If it continues, note the message and the time and contact support.",
+      "howTitle": "How it works",
+      "step1Title": "Create the account",
+      "step1Body": "Signing up opens a 90-day trial. We do not ask for a card.",
+      "step2Title": "Prepare the estimate",
+      "step2Body": "Add the client, the line items and VAT if you turn it on. Download the PDF, send it by email or share a link so they can open it.",
+      "step3Title": "Turn it into an invoice",
+      "step3Body": "Create the invoice from the estimate. Clients, materials, expenses and the dashboard stay in the same account.",
+      "pdfTitle": "Sample PDF",
+      "pdfLead": "A sample estimate, with the same sections as the PDF Noemí generates.",
+      "pdfNote": "Fictional data. On a real document, the name, tax ID and footer come from your company details.",
+      "pdfLang": "The document labels are in Spanish, as in the generated PDF.",
+      "audTitle": "Who it is for",
+      "audLead": "For people who do the work and the estimate.",
+      "aud1": "Self-employed people who prepare estimates and invoices.",
+      "aud2": "Trades, refurbishments and workshops, when the computer is not in an office.",
+      "aud3": "Anyone who wants the PDF in the phone browser, with the same account.",
+      "featTitle": "What is included",
+      "feat1": "Estimates, including the quick estimate.",
+      "feat2": "Invoices, including one created from an estimate.",
+      "feat3": "PDF for the estimate and for the invoice.",
+      "feat4": "Email and a link: the client opens the estimate, downloads the PDF and can say they are interested or that they have questions.",
+      "feat5": "Clients, materials and expenses.",
+      "feat6": "A dashboard with estimates, invoices and payments.",
+      "feat7": "VAT turned on or off on each document.",
+      "feat8": "A tax summary (Modelo 303) from invoices and expenses.",
+      "feat9": "Sign-in with a password or with Google, and two-factor authentication with a code app if you turn it on.",
+      "faq4q": "What happens when the trial ends",
+      "faq4a": "After 90 days the account is read-only: you can still see your data, download the PDFs and email an estimate or invoice that already exists. Creating or editing stays blocked until you start the subscription.",
+      "faq5q": "Can I use it on my phone",
+      "faq5a": "Yes. Open Noemí in the phone browser with the same account: estimates, invoices, clients, materials and the dashboard.",
+      "faq6q": "How the account is protected",
+      "faq6a": "You sign in with a password or with Google. You can turn on two-factor authentication with a code app. In the account you can see open sessions and the access history."
     },
     "forgot": {
       "requestError": "We couldn’t complete your request. Check your connection and try again."

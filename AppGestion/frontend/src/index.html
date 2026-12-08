@@ -10,24 +10,32 @@
       try {
         var path = location.pathname || '/';
         if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
+        if (path !== '/') return;
         var token = localStorage.getItem('appgestion_token');
-        if (!token || path !== '/') return;
-        var expired = false;
+        if (!token) return;
+        var payload = null;
+        var readable = false;
         var dot = token.indexOf('.');
         if (dot > 0) {
           try {
             var part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
             while (part.length % 4) part += '=';
-            var payload = JSON.parse(atob(part));
-            expired = !!(payload && typeof payload.exp === 'number' && payload.exp * 1000 <= Date.now());
+            var parsed = JSON.parse(atob(part));
+            if (parsed && typeof parsed === 'object') {
+              payload = parsed;
+              readable = true;
+            }
           } catch (parseError) {
-            expired = false;
+            readable = false;
           }
         }
-        if (!expired) {
-          document.documentElement.classList.add('boot-pending');
-          location.replace('/dashboard');
+        if (!readable || (typeof payload.exp === 'number' && payload.exp * 1000 <= Date.now())) {
+          localStorage.removeItem('appgestion_token');
+          localStorage.removeItem('appgestion_user');
+          return;
         }
+        document.documentElement.classList.add('boot-pending');
+        location.replace('/dashboard');
       } catch (e) {}
     })();
   </script>

@@ -9,6 +9,10 @@
     "contact": "Contact",
     "backHome": "Retour à l’accueil"
   },
+  "contactPage": {
+    "title": "Contact",
+    "lead": "Écrivez-nous à"
+  },
   "publicBudget": {
     "loading": "Chargement du devis…",
     "unavailable": "Ce lien n’est pas disponible",
@@ -306,7 +310,39 @@
       "faq2q": "TVA sur les devis et les factures",
       "faq2a": "Vous pouvez activer ou désactiver la TVA sur chaque document. Pour une question fiscale, demandez à votre conseiller.",
       "faq3q": "Erreur de paiement ou Stripe",
-      "faq3a": "Utilisez une carte valide et approvisionnée. Essayez un autre navigateur ou la navigation privée. Si cela continue, notez le message et l’heure et contactez le support."
+      "faq3a": "Utilisez une carte valide et approvisionnée. Essayez un autre navigateur ou la navigation privée. Si cela continue, notez le message et l’heure et contactez le support.",
+      "howTitle": "Comment ça marche",
+      "step1Title": "Créez le compte",
+      "step1Body": "L’inscription ouvre 90 jours d’essai. Nous ne demandons pas de carte.",
+      "step2Title": "Préparez le devis",
+      "step2Body": "Vous ajoutez le client, les lignes et la TVA si vous l’activez. Vous téléchargez le PDF, l’envoyez par e-mail ou partagez un lien pour qu’on puisse l’ouvrir.",
+      "step3Title": "Passez à la facture",
+      "step3Body": "Vous créez la facture à partir du devis. Clients, matériaux, dépenses et tableau de bord restent sur le même compte.",
+      "pdfTitle": "PDF d’exemple",
+      "pdfLead": "Un devis d’exemple, avec les mêmes parties que le PDF généré par Noemí.",
+      "pdfNote": "Données fictives. Sur le document réel, le nom, le NIF et le pied viennent des données de votre entreprise.",
+      "pdfLang": "Les libellés du document sont en espagnol, comme dans le PDF généré.",
+      "audTitle": "Pour qui",
+      "audLead": "Pour qui fait le travail et aussi le devis.",
+      "aud1": "Indépendants qui préparent des devis et des factures.",
+      "aud2": "Métiers, rénovations et ateliers, quand l’ordinateur n’est pas au bureau.",
+      "aud3": "Qui veut le PDF dans le navigateur du téléphone, avec le même compte.",
+      "featTitle": "Ce qui est inclus",
+      "feat1": "Devis, y compris le devis rapide.",
+      "feat2": "Factures, y compris à partir d’un devis.",
+      "feat3": "PDF du devis et de la facture.",
+      "feat4": "Envoi par e-mail et lien : le client ouvre le devis, télécharge le PDF et peut indiquer si cela l’intéresse ou s’il a des questions.",
+      "feat5": "Clients, matériaux et dépenses.",
+      "feat6": "Tableau de bord avec le résumé des devis, des factures et des encaissements.",
+      "feat7": "TVA activée ou désactivée sur chaque document.",
+      "feat8": "Résumé fiscal (Modelo 303) à partir des factures et des dépenses.",
+      "feat9": "Accès par mot de passe ou avec Google, et double authentification avec une application de codes si vous l’activez.",
+      "faq4q": "Que se passe-t-il à la fin de l’essai",
+      "faq4a": "Au bout de 90 jours, le compte passe en lecture seule : vous continuez à voir vos données, à télécharger les PDF et à envoyer par e-mail un devis ou une facture déjà créés. Créer ou modifier reste bloqué jusqu’à l’abonnement.",
+      "faq5q": "Puis-je l’utiliser sur mobile",
+      "faq5a": "Oui. Vous ouvrez Noemí dans le navigateur du téléphone, avec le même compte : devis, factures, clients, matériaux et tableau de bord.",
+      "faq6q": "Comment le compte est protégé",
+      "faq6a": "Vous entrez avec un mot de passe ou avec Google. Vous pouvez activer la double authentification avec une application de codes. Dans le compte, vous voyez les sessions ouvertes et l’historique des accès."
     },
     "forgot": {
       "requestError": "Impossible de traiter la demande. Vérifiez la connexion et réessayez."

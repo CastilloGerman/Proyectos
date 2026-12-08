@@ -38,6 +38,10 @@ export const routes: Routes = [
     loadComponent: () => import('./legal/refund/refund.component').then((m) => m.RefundComponent),
   },
   {
+    path: 'contacto',
+    loadComponent: () => import('./legal/contact/contact.component').then((m) => m.ContactComponent),
+  },
+  {
     path: '',
     canActivate: [authGuard],
     children: [

@@ -9,6 +9,10 @@
     "contact": "Contacto",
     "backHome": "Volver al inicio"
   },
+  "contactPage": {
+    "title": "Contacto",
+    "lead": "Escríbenos a"
+  },
   "publicBudget": {
     "loading": "Cargando presupuesto…",
     "unavailable": "Este enlace no está disponible",
@@ -514,7 +518,39 @@
       "faq2q": "IVA en presupuestos y facturas",
       "faq2a": "Puedes activar o desactivar el IVA en cada documento. Si tienes dudas fiscales, consúltalas con tu gestor.",
       "faq3q": "Error al pagar o con Stripe",
-      "faq3a": "Usa una tarjeta válida y con fondos. Prueba otro navegador o el modo incógnito. Si sigue, anota el mensaje y la hora y contacta con soporte."
+      "faq3a": "Usa una tarjeta válida y con fondos. Prueba otro navegador o el modo incógnito. Si sigue, anota el mensaje y la hora y contacta con soporte.",
+      "howTitle": "Cómo funciona",
+      "step1Title": "Crea la cuenta",
+      "step1Body": "El registro abre 90 días de prueba. No pedimos tarjeta.",
+      "step2Title": "Prepara el presupuesto",
+      "step2Body": "Añades el cliente, los conceptos y el IVA si lo activas. Descargas el PDF, lo envías por correo o compartes un enlace para que lo vean.",
+      "step3Title": "Pasa a factura",
+      "step3Body": "Creas la factura a partir del presupuesto. Clientes, materiales, gastos y el panel siguen en la misma cuenta.",
+      "pdfTitle": "PDF de ejemplo",
+      "pdfLead": "Un presupuesto de muestra, con los mismos apartados que el PDF que genera Noemí.",
+      "pdfNote": "Datos ficticios. En el documento real, el nombre, el NIF y el pie salen de los datos de tu empresa.",
+      "pdfLang": "Los rótulos del documento están en español, igual que en el PDF generado.",
+      "audTitle": "Para quién es",
+      "audLead": "Para quien hace el trabajo y también el presupuesto.",
+      "aud1": "Autónomos que preparan presupuestos y facturas.",
+      "aud2": "Oficios, reformas y talleres, cuando el ordenador no está en una oficina.",
+      "aud3": "Quien quiere el PDF en el navegador del teléfono, con la misma cuenta.",
+      "featTitle": "Qué incluye",
+      "feat1": "Presupuestos, también el presupuesto rápido.",
+      "feat2": "Facturas, también a partir de un presupuesto.",
+      "feat3": "PDF de presupuesto y de factura.",
+      "feat4": "Envío por correo y enlace: el cliente abre el presupuesto, descarga el PDF y puede indicar si le interesa o si tiene dudas.",
+      "feat5": "Clientes, materiales y gastos.",
+      "feat6": "Panel con el resumen de presupuestos, facturas y cobros.",
+      "feat7": "IVA activado o desactivado en cada documento.",
+      "feat8": "Resumen de Hacienda (Modelo 303) a partir de facturas y gastos.",
+      "feat9": "Acceso con contraseña o con Google, y doble seguridad con una app de códigos si la activas.",
+      "faq4q": "Qué pasa al terminar la prueba",
+      "faq4a": "A los 90 días la cuenta queda en solo lectura: sigues viendo tus datos, descargas los PDF y puedes enviar por correo un presupuesto o una factura que ya existen. Crear o modificar queda bloqueado hasta que activas la suscripción.",
+      "faq5q": "Se puede usar en el móvil",
+      "faq5a": "Sí. Abres Noemí en el navegador del teléfono, con la misma cuenta: presupuestos, facturas, clientes, materiales y el panel.",
+      "faq6q": "Cómo se protege la cuenta",
+      "faq6a": "Entras con contraseña o con Google. Si quieres, activas la doble seguridad con una app de códigos. En la cuenta puedes ver las sesiones abiertas y el historial de accesos."
     }
   },
   "search": {

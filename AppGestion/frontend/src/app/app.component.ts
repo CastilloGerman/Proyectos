@@ -2,7 +2,6 @@ import { Component, DestroyRef, NgZone, OnInit, computed, effect, inject, signal
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet, Router, NavigationEnd, RouterLink } from '@angular/router';
 import { filter } from 'rxjs/operators';
-import { inject as injectAnalytics } from '@vercel/analytics';
 import { AuthService } from './core/auth/auth.service';
 import { NotificacionesService } from './core/services/notificaciones.service';
 import { CookieConsentService } from './core/consent/cookie-consent.service';
@@ -24,7 +23,7 @@ import { isLegalPath } from './legal/legal-paths';
     CookieBannerComponent,
   ],
   template: `
-    @if (auth.isAuthenticated() && !isLegalRoute() && !isPublicBudgetRoute()) {
+    @defer (when auth.isAuthenticated() && !isLegalRoute() && !isPublicBudgetRoute()) {
       <app-authenticated-shell />
     }
     @if (!auth.isAuthenticated() || isPublicBudgetRoute()) {
@@ -214,7 +213,7 @@ export class AppComponent implements OnInit {
     effect(() => {
       if (this.cookieConsent.status() === 'accepted' && !this.analyticsLoaded && typeof window !== 'undefined') {
         this.analyticsLoaded = true;
-        injectAnalytics();
+        void import('@vercel/analytics').then(({ inject }) => inject());
       }
     });
   }

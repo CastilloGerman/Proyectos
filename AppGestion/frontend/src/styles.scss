@@ -107,6 +107,20 @@ html, body {
   overflow-x: hidden;
 }
 
+/* En la landing el scroll es del documento: si html o app-root son el
+   contenedor, animation-timeline: view() no sigue el desplazamiento. */
+html:has(app-landing) {
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+html:has(app-landing) body,
+html:has(app-landing) app-root {
+  height: auto;
+  overflow: visible;
+}
+
 body {
   margin: 0;
   font-family: 'IBM Plex Sans', 'Inter', system-ui, -apple-system, sans-serif;
@@ -525,6 +539,10 @@ html.app-dark-theme .footer-legal a {
   }
 }
 
+body:has(.cookie-banner) {
+  padding-bottom: 9.5rem;
+}
+
 @media (max-width: 600px) {
   .legal-page {
     padding: 32px 16px 16px;
@@ -536,6 +554,13 @@ html.app-dark-theme .footer-legal a {
   }
 
   .cookie-banner {
-    padding: 12px 16px;
+    padding: 10px 12px;
+    gap: 8px;
+    max-height: 34vh;
+    overflow: auto;
+  }
+
+  body:has(.cookie-banner) {
+    padding-bottom: 34vh;
   }
 }
