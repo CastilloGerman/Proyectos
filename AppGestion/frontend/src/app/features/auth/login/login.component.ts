@@ -681,10 +681,15 @@ function onGisCredential(response: { credential?: string }): void {
     }
 
     :host-context(html.app-dark-theme) .login-card {
-      background: var(--app-bg-card);
-      border: 1px solid var(--app-border);
+      background: #18181b;
+      border: 1px solid rgba(255, 255, 255, 0.1);
       box-shadow: var(--app-shadow-lg);
-      color: var(--app-text-primary);
+      color: #f8fafc;
+    }
+
+    :host-context(html.app-dark-theme) .submit-btn.mat-primary {
+      --mat-button-protected-container-color: #1e3a8a;
+      --mat-button-protected-label-text-color: #fff;
     }
 
     :host-context(html.app-dark-theme) .login-card input::placeholder {
@@ -720,7 +725,7 @@ function onGisCredential(response: { credential?: string }): void {
     }
 
     :host-context(html.app-dark-theme) .login-title {
-      color: var(--app-text-primary);
+      color: #f8fafc;
     }
 
     :host-context(html.app-dark-theme) .hero-headline {

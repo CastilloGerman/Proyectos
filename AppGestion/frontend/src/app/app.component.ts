@@ -74,6 +74,9 @@ import { isLegalPath } from './legal/legal-paths';
     <app-cookie-banner />
   `,
   changeDetection: ChangeDetectionStrategy.Eager,
+  host: {
+    '[class.app-dark-theme]': 'theme.isDark()',
+  },
   styles: [
     `
       .app-public-shell,
