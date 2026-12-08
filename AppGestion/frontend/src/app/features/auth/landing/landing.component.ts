@@ -4,6 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { NOEMI_FOUNDER_LINKEDIN_URL } from '../../../core/constants/noemi-site.constants';
 import { LegalFooterComponent } from '../../../legal/legal-footer/legal-footer.component';
 
 const PAGE_TITLE = 'Noemí — Gestión para autónomos';
@@ -25,6 +26,7 @@ export class LandingComponent implements OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
 
+  readonly founderLinkedInUrl = NOEMI_FOUNDER_LINKEDIN_URL;
   private readonly referral = signal<string | null>(null);
   readonly registerQuery = computed(() => {
     const ref = this.referral();

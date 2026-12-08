@@ -119,6 +119,7 @@ html:has(app-landing) {
   height: auto;
   overflow-x: hidden;
   overflow-y: auto;
+  scroll-padding-top: 5rem;
 }
 
 html:has(app-landing) body,
