@@ -29,6 +29,9 @@ $noemi-primary: (
 );
 
 $appgestion-primary: mat.m2-define-palette($noemi-primary, 900, 700, 500);
+// En oscuro el tono 900 (#1e3a8a) queda por debajo de 4,5:1 sobre #18181B.
+// El 200 (#9fa7cb) da 7,5:1 en texto y el texto del botón (negro 87 %) da 7,6:1.
+$appgestion-primary-dark: mat.m2-define-palette($noemi-primary, 200, 100, 300);
 $appgestion-accent: mat.m2-define-palette(mat.$m2-deep-orange-palette, A400, A200, A700);
 $appgestion-warn: mat.m2-define-palette(mat.$m2-red-palette);
 
@@ -46,7 +49,7 @@ $appgestion-theme: mat.m2-define-light-theme((
 
 $appgestion-dark-theme: mat.m2-define-dark-theme((
   color: (
-    primary: $appgestion-primary,
+    primary: $appgestion-primary-dark,
     accent: $appgestion-accent,
     warn: $appgestion-warn,
   ),
@@ -64,9 +67,9 @@ $appgestion-dark-theme: mat.m2-define-dark-theme((
   --app-radius-lg: 16px;
   --app-radius-xl: 20px;
   --app-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --app-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.04);
-  --app-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
-  --app-bg-page: #f6f4f1;
+  --app-shadow-md: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --app-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --app-bg-page: #fafafa;
   --app-bg-card: #ffffff;
   --app-bg-warm: #6b3a2a;
   --app-bg-deep: #0f172a;
@@ -81,7 +84,7 @@ $appgestion-dark-theme: mat.m2-define-dark-theme((
   --app-space-md: 16px;
   --app-space-lg: 24px;
   --app-space-xl: 32px;
-  --app-transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --app-transition: 180ms ease-out;
   --app-success: #166534;
   --app-success-bg: #dcfce7;
   --app-primary: #1e3a8a;
@@ -148,12 +151,12 @@ button,
 a[mat-button],
 a[mat-raised-button],
 a[mat-stroked-button] {
-  transition: all var(--app-transition);
+  transition: border-color var(--app-transition), background-color var(--app-transition), box-shadow var(--app-transition);
 }
 
 mat-card {
-  border-radius: var(--app-radius-lg) !important;
-  box-shadow: var(--app-shadow-md) !important;
+  border-radius: var(--app-radius-md) !important;
+  box-shadow: none !important;
   border: 1px solid var(--app-border);
 }
 
@@ -208,6 +211,7 @@ app-search-bar input::placeholder {
 .mat-mdc-cell {
   padding: var(--app-space-md) var(--app-space-lg) !important;
   border-bottom: 1px solid var(--app-border) !important;
+  font-variant-numeric: tabular-nums;
 }
 
 .mat-mdc-row:hover .mat-mdc-cell {
@@ -216,8 +220,8 @@ app-search-bar input::placeholder {
 
 /* —— Modo oscuro (activado en Preferencias; clase en <html>) —— */
 html.app-dark-theme {
-  --app-bg-page: #0f1419;
-  --app-bg-card: #1a222c;
+  --app-bg-page: #09090b;
+  --app-bg-card: #18181b;
   --app-bg-warm: #5c2d22;
   --app-bg-deep: #020617;
   --app-border: rgba(255, 255, 255, 0.1);
@@ -225,11 +229,11 @@ html.app-dark-theme {
   --app-text-secondary: #cbd5e1;
   --app-text-muted: #94a3b8;
   --app-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --app-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
-  --app-shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+  --app-shadow-md: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --app-shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.45);
   --app-success: #4ade80;
   --app-success-bg: rgba(74, 222, 128, 0.15);
-  --app-primary: #a5b4fc;
+  --app-primary: #9fa7cb;
   color-scheme: dark;
 }
 
@@ -295,7 +299,7 @@ html.app-dark-theme .mat-mdc-card-subtitle {
 /** Botón outlined (stroked) con color primary: texto demasiado oscuro sobre tarjetas en tema oscuro. */
 html.app-dark-theme .mat-mdc-outlined-button.mat-primary:not(:disabled):not(.mat-mdc-button-disabled) {
   --mat-button-outlined-label-text-color: #e0e7ff;
-  --mat-button-outlined-outline-color: rgba(199, 210, 254, 0.45);
+  --mat-button-outlined-outline-color: #9fa7cb;
 }
 
 /* Language switcher menu (CDK overlay; component styles do not reach it). */

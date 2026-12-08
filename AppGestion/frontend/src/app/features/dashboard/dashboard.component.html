@@ -4,38 +4,45 @@
         <h1>{{ 'nav.dashboard' | translate }}</h1>
         <p class="subtitle">{{ 'dashboard.subtitle' | translate }}</p>
       </header>
-      @if (cargandoPresupuestos || cargandoFacturas || cargandoMateriales || cargandoGastos) {
-        <mat-progress-bar mode="indeterminate" class="dashboard-loading" aria-hidden="true"></mat-progress-bar>
-      }
-
-      <section class="kpi-grid">
-        <div class="kpi-card kpi-presupuestos">
+      <section
+        class="kpi-grid"
+        [attr.aria-busy]="cargandoPresupuestos || cargandoFacturas || cargandoMateriales || cargandoGastos"
+      >
+        <div class="kpi-card">
           <div class="kpi-icon">
             <mat-icon>description</mat-icon>
           </div>
           <div class="kpi-content">
-            <span class="kpi-value">{{ cargandoPresupuestos ? '…' : presupuestosCount }}</span>
+            @if (cargandoPresupuestos) {
+              <span class="kpi-skeleton" aria-hidden="true"></span>
+            } @else {
+              <span class="kpi-value">{{ presupuestosCount }}</span>
+            }
             <span class="kpi-label">{{ 'nav.budgets' | translate }}</span>
           </div>
           <a mat-button routerLink="/presupuestos" class="kpi-link">{{ 'dashboard.seeAllEstimates' | translate }}</a>
         </div>
-        <div class="kpi-card kpi-facturas">
+        <div class="kpi-card">
           <div class="kpi-icon">
             <mat-icon>receipt_long</mat-icon>
           </div>
           <div class="kpi-content">
-            <span class="kpi-value">{{ cargandoFacturas ? '…' : facturasCount }}</span>
+            @if (cargandoFacturas) {
+              <span class="kpi-skeleton" aria-hidden="true"></span>
+            } @else {
+              <span class="kpi-value">{{ facturasCount }}</span>
+            }
             <span class="kpi-label">{{ 'nav.invoices' | translate }}</span>
           </div>
           <a mat-button routerLink="/facturas" class="kpi-link">{{ 'dashboard.seeAllInvoices' | translate }}</a>
         </div>
-        <div class="kpi-card kpi-facturado">
+        <div class="kpi-card">
           <div class="kpi-icon">
             <mat-icon>euro</mat-icon>
           </div>
           <div class="kpi-content">
             @if (cargandoFacturas) {
-              <span class="kpi-value">…</span>
+              <span class="kpi-skeleton" aria-hidden="true"></span>
             } @else {
               <span class="kpi-value">{{ facturaStats.totalFacturado | number:'1.2-2' }} €</span>
             }
@@ -43,13 +50,13 @@
           </div>
           <a mat-button routerLink="/facturas" class="kpi-link">{{ 'dashboard.seeInvoices' | translate }}</a>
         </div>
-        <div class="kpi-card kpi-pendiente">
+        <div class="kpi-card">
           <div class="kpi-icon">
             <mat-icon>pending_actions</mat-icon>
           </div>
           <div class="kpi-content">
             @if (cargandoFacturas) {
-              <span class="kpi-value">…</span>
+              <span class="kpi-skeleton" aria-hidden="true"></span>
             } @else {
               <span class="kpi-value">{{ facturaStats.totalPendiente | number:'1.2-2' }} €</span>
             }

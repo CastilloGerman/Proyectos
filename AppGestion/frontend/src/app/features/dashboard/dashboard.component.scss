@@ -9,10 +9,6 @@
       margin-bottom: var(--app-space-xl, 32px);
     }
 
-    .dashboard-loading {
-      margin: -16px 0 24px;
-    }
-
     .dashboard-header h1 {
       margin: 0 0 var(--app-space-xs, 4px) 0;
       font-size: 1.75rem;
@@ -42,16 +38,15 @@
       display: flex;
       flex-direction: column;
       gap: var(--app-space-md, 16px);
-      box-shadow: var(--app-shadow-md);
+      box-shadow: none;
       border: 1px solid var(--app-border);
-      transition: transform var(--app-transition), box-shadow var(--app-transition);
-      animation: kpi-in 0.45s ease-out both;
+      transition: border-color var(--app-transition, 180ms ease-out);
+      animation: kpi-in 180ms ease-out both;
       min-width: 0;
     }
 
     .kpi-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--app-shadow-lg);
+      border-color: color-mix(in srgb, var(--app-primary, #1e3a8a) 70%, var(--app-border));
     }
 
     .kpi-card:nth-child(1) { animation-delay: 0.05s; }
@@ -70,27 +65,18 @@
       }
     }
 
-    .kpi-presupuestos { border-top: 3px solid #6366f1; }
-    .kpi-facturas { border-top: 3px solid #0ea5e9; }
-    .kpi-facturado { border-top: 3px solid #22c55e; }
-    .kpi-pendiente { border-top: 3px solid #f59e0b; }
-
     .kpi-icon {
       width: 48px;
       height: 48px;
       border-radius: var(--app-radius-md, 12px);
-      background: var(--app-bg-page, #f8fafc);
+      background: color-mix(in srgb, var(--app-primary, #1e3a8a) 10%, transparent);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .kpi-presupuestos .kpi-icon mat-icon { color: #6366f1; }
-    .kpi-facturas .kpi-icon mat-icon { color: #0ea5e9; }
-    .kpi-facturado .kpi-icon mat-icon { color: #22c55e; }
-    .kpi-pendiente .kpi-icon mat-icon { color: #f59e0b; }
-
     .kpi-icon mat-icon {
+      color: var(--app-primary, #1e3a8a);
       font-size: 28px;
       width: 28px;
       height: 28px;
@@ -108,6 +94,27 @@
       color: var(--app-text-primary, #0f172a);
       line-height: 1.2;
       letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-skeleton {
+      display: block;
+      width: 7.5rem;
+      height: 1.75rem;
+      border-radius: 8px;
+      background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--app-text-primary) 6%, var(--app-bg-page)) 0%,
+        color-mix(in srgb, var(--app-text-primary) 12%, var(--app-bg-card)) 50%,
+        color-mix(in srgb, var(--app-text-primary) 6%, var(--app-bg-page)) 100%
+      );
+      background-size: 200% 100%;
+      animation: kpi-shimmer 1.2s ease-in-out infinite;
+    }
+
+    @keyframes kpi-shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
     }
 
     .kpi-label {
@@ -155,14 +162,10 @@
       overflow: hidden;
     }
 
-    .section-icon.presupuesto {
-      background: #eef2ff;
-      color: #6366f1;
-    }
-
+    .section-icon.presupuesto,
     .section-icon.factura {
-      background: #ecfeff;
-      color: #0ea5e9;
+      background: color-mix(in srgb, var(--app-primary, #1e3a8a) 10%, transparent);
+      color: var(--app-primary, #1e3a8a);
     }
 
     .distribution-bar {
@@ -355,8 +358,8 @@
       height: 40px;
       font-size: 40px;
       border-radius: var(--app-radius-md, 12px);
-      background: #eef2ff;
-      color: #1e3a8a;
+      background: color-mix(in srgb, var(--app-primary, #1e3a8a) 10%, transparent);
+      color: var(--app-primary, #1e3a8a);
     }
 
     .chart-wrap {
@@ -594,7 +597,7 @@
     .salud-vencidas.salud-alert { border-left-color: #ef4444; background: rgba(239, 68, 68, 0.1); }
     .salud-proximas { border-left-color: #e2e8f0; }
     .salud-proximas.salud-warn { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.12); }
-    .salud-ratio { border-left-color: #1e3a8a; }
+    .salud-ratio { border-left-color: var(--app-primary, #1e3a8a); }
     .salud-gastos { border-left-color: #e11d48; }
     .salud-gastos.salud-gastos-empty { border-left-color: #e2e8f0; }
     .salud-gastos .salud-icon mat-icon { color: #e11d48; }
@@ -628,7 +631,7 @@
 
     .salud-vencidas.salud-alert .salud-icon mat-icon { color: #ef4444; }
     .salud-proximas.salud-warn .salud-icon mat-icon { color: #f59e0b; }
-    .salud-ratio .salud-icon mat-icon { color: #1e3a8a; }
+    .salud-ratio .salud-icon mat-icon { color: var(--app-primary, #1e3a8a); }
     .salud-icon mat-icon { color: #94a3b8; }
 
     .salud-content {

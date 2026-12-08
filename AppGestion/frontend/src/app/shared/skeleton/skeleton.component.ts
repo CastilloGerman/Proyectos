@@ -5,7 +5,7 @@ import { CommonModule } from '@angular/common';
     selector: 'app-skeleton',
     imports: [CommonModule],
     template: `
-    <div class="skeleton-wrapper">
+    <div class="skeleton-wrapper" aria-busy="true">
       @for (i of rowsArray; track i) {
         <div class="skeleton-line"></div>
       }
@@ -15,9 +15,9 @@ import { CommonModule } from '@angular/common';
     styles: [`
     .skeleton-wrapper {
       padding: 16px;
-      background: #fff;
-      border-radius: 1rem;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      background: var(--app-bg-card, #fff);
+      border-radius: var(--app-radius-md, 12px);
+      border: 1px solid var(--app-border, rgba(15, 23, 42, 0.08));
     }
 
     .skeleton-line {
@@ -26,9 +26,9 @@ import { CommonModule } from '@angular/common';
       border-radius: 8px;
       background: linear-gradient(
         90deg,
-        #e5e7eb 0%,
-        #f3f4f6 50%,
-        #e5e7eb 100%
+        color-mix(in srgb, var(--app-text-primary, #0f172a) 6%, var(--app-bg-page, #fafafa)) 0%,
+        color-mix(in srgb, var(--app-text-primary, #0f172a) 12%, var(--app-bg-card, #fff)) 50%,
+        color-mix(in srgb, var(--app-text-primary, #0f172a) 6%, var(--app-bg-page, #fafafa)) 100%
       );
       background-size: 200% 100%;
       animation: skeleton-shimmer 1.2s ease-in-out infinite;
