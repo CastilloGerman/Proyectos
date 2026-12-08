@@ -154,45 +154,46 @@ const ESTADO_LABEL_ID: Record<string, EstadoTipoId> = {
       outline-offset: 2px;
     }
 
-    .badge-pagada {
-      background: #dcfce7;
+    .badge-pagada,
+    .badge-aceptado {
+      background: color-mix(in srgb, #166534 12%, transparent);
       color: #166534;
     }
-    .badge-no-pagada {
-      background: #ffedd5;
+    .badge-no-pagada,
+    .badge-ejecucion {
+      background: color-mix(in srgb, #c2410c 12%, transparent);
       color: #c2410c;
     }
-    .badge-parcial {
-      background: #fef9c3;
+    .badge-parcial,
+    .badge-caducado {
+      background: color-mix(in srgb, #a16207 12%, transparent);
       color: #a16207;
     }
-    .badge-pendiente {
-      background: #e0e7ff;
+    .badge-pendiente,
+    .badge-enviado {
+      background: color-mix(in srgb, #3730a3 12%, transparent);
       color: #3730a3;
-    }
-    .badge-aceptado {
-      background: #dcfce7;
-      color: #166534;
     }
     .badge-rechazado {
-      background: #fee2e2;
+      background: color-mix(in srgb, #b91c1c 12%, transparent);
       color: #b91c1c;
     }
-    .badge-ejecucion {
-      background: #ffedd5;
-      color: #c2410c;
-    }
-    .badge-enviado {
-      background: #e0e7ff;
-      color: #3730a3;
-    }
     .badge-visto {
-      background: #dbeafe;
+      background: color-mix(in srgb, #1e40af 12%, transparent);
       color: #1e40af;
     }
-    .badge-caducado {
-      background: #fef3c7;
-      color: #92400e;
+
+    :host-context(html.app-dark-theme) {
+      .badge-pagada,
+      .badge-aceptado { color: #4ade80; background: color-mix(in srgb, #4ade80 16%, transparent); }
+      .badge-no-pagada,
+      .badge-ejecucion { color: #fdba74; background: color-mix(in srgb, #fdba74 16%, transparent); }
+      .badge-parcial,
+      .badge-caducado { color: #fcd34d; background: color-mix(in srgb, #fcd34d 16%, transparent); }
+      .badge-pendiente,
+      .badge-enviado,
+      .badge-visto { color: #c7d2fe; background: color-mix(in srgb, #c7d2fe 16%, transparent); }
+      .badge-rechazado { color: #fca5a5; background: color-mix(in srgb, #fca5a5 16%, transparent); }
     }
   `,
 })
