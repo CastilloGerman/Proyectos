@@ -12,6 +12,7 @@ import { Subscription } from 'rxjs';
 import { AuthService } from '../../../core/auth/auth.service';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { LegalFooterComponent } from '../../../legal/legal-footer/legal-footer.component';
+import { AnimatedBackgroundComponent } from '../../../shared/animated-background/animated-background.component';
 
 /** Client ID de Google para el botón "Iniciar con Google" (mismo que en environment). */
 const DEFAULT_GOOGLE_CLIENT_ID = '622654316729-itkgprp568mrobd3v8lgnah0cfjchog9.apps.googleusercontent.com';
@@ -54,10 +55,12 @@ function onGisCredential(response: { credential?: string }): void {
         MatSnackBarModule,
         TranslatePipe,
         LegalFooterComponent,
+        AnimatedBackgroundComponent,
     ],
     template: `
     <div class="login-page" id="login-page-top">
     <div class="login-wrapper">
+        <app-animated-background [opacity]="0.34" />
         <div class="login-container">
         <div class="login-card">
           <div class="login-logo">
