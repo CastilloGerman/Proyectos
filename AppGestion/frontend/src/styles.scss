@@ -90,13 +90,16 @@ $appgestion-dark-theme: mat.m2-define-dark-theme((
   --app-primary: #1e3a8a;
 }
 
-/* Oculta la barra de scroll horizontal del menú lateral (mat-sidenav).
-   En iOS el contenedor con overflow pinta blanco si no tiene fondo propio
-   y tapa el background del drawer (el menú móvil queda ilegible en oscuro). */
+/* El drawer móvil es position:fixed. En Safari el fondo heredado no se pinta
+   y el scrollport sale blanco; el color tiene que estar en el propio panel. */
 .saas-sidebar .mat-drawer-inner-container {
   overflow-x: hidden !important;
-  background-color: var(--app-bg-card);
+  background-color: var(--app-bg-card, #ffffff);
   color: var(--app-text-primary);
+}
+
+.brand-logo-img--dark {
+  display: none !important;
 }
 
 /* Contenido principal: evita desbordamiento horizontal (móvil + tablas anchas) */
@@ -249,12 +252,44 @@ html.app-dark-theme {
 }
 
 .app-dark-theme .saas-topbar,
-.app-dark-theme .saas-sidebar,
-.app-dark-theme .saas-sidebar .mat-drawer-inner-container,
 .app-dark-theme .mat-mdc-card,
 .app-dark-theme mat-card {
   background-color: #18181b !important;
   color: #f8fafc;
+}
+
+html.app-dark-theme mat-sidenav.saas-sidebar,
+html.app-dark-theme mat-sidenav.saas-sidebar .mat-drawer-inner-container,
+html.app-dark-theme mat-sidenav.saas-sidebar .sidebar-header,
+html.app-dark-theme mat-sidenav.saas-sidebar .sidebar-nav,
+html.app-dark-theme mat-sidenav.saas-sidebar .mdc-list {
+  --app-bg-card: #18181b;
+  --mat-sidenav-container-background-color: #18181b;
+  --mat-sidenav-container-text-color: #f8fafc;
+  --mat-list-list-item-label-text-color: #f8fafc;
+  --mat-list-list-item-hover-label-text-color: #f8fafc;
+  --mat-list-list-item-focus-label-text-color: #f8fafc;
+  --mat-list-list-item-leading-icon-color: #cbd5e1;
+  --mat-list-list-item-container-color: transparent;
+  background-color: #18181b !important;
+  background-image: linear-gradient(#18181b, #18181b) !important;
+  color: #f8fafc !important;
+}
+
+html.app-dark-theme mat-sidenav.saas-sidebar .mdc-list-item__primary-text {
+  color: #f8fafc !important;
+}
+
+html.app-dark-theme mat-sidenav.saas-sidebar .mat-icon {
+  color: #cbd5e1 !important;
+}
+
+html.app-dark-theme .brand-logo-img--light {
+  display: none !important;
+}
+
+html.app-dark-theme .brand-logo-img--dark {
+  display: block !important;
 }
 
 .app-dark-theme .mat-mdc-raised-button.mat-primary:not(:disabled) {
@@ -297,12 +332,6 @@ html.app-dark-theme {
 
 .app-dark-theme .mat-drawer-container {
   background: var(--app-bg-page);
-}
-
-html.app-dark-theme .saas-sidebar,
-html.app-dark-theme .saas-sidebar .mat-drawer-inner-container {
-  background-color: var(--app-bg-card) !important;
-  color: var(--app-text-primary);
 }
 
 html.app-dark-theme .mat-mdc-dialog-container,

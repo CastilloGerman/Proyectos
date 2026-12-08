@@ -9,7 +9,7 @@
 .saas-sidebar {
   width: min(260px, 85vw);
   max-width: 100%;
-  background: var(--app-bg-card) !important;
+  background-color: var(--app-bg-card, #ffffff);
   border-right: 1px solid var(--app-border, rgba(0, 0, 0, 0.06));
   box-shadow: none;
   overflow-x: hidden;
