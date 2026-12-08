@@ -1,4 +1,14 @@
 {
+  "legalNav": {
+    "aria": "Legal",
+    "privacy": "Política de privacidad",
+    "terms": "Términos y condiciones",
+    "cookies": "Política de cookies",
+    "notice": "Aviso legal",
+    "refunds": "Reembolsos",
+    "contact": "Contacto",
+    "backHome": "Volver al inicio"
+  },
   "publicBudget": {
     "loading": "Cargando presupuesto…",
     "unavailable": "Este enlace no está disponible",
@@ -484,6 +494,27 @@
       "ctaText": "Devolvamos juntos tus tardes, un presupuesto a la vez.",
       "ctaRegister": "Crear cuenta",
       "ctaBackToTop": "Volver arriba"
+    },
+    "landing": {
+      "homeAria": "Noemí, inicio",
+      "ctaPrimary": "Probar 90 días gratis",
+      "ctaSecondary": "Entrar",
+      "noCard": "Sin tarjeta. Solo pagas si decides suscribirte.",
+      "example": "Ejemplo",
+      "demoAria": "Ejemplo del panel en el móvil, con datos ficticios",
+      "benefitsTitle": "Para el día a día",
+      "pricingTitle": "Precio",
+      "planName": "Plan profesional",
+      "monthly": "9,99 € al mes",
+      "yearly": "90 € al año",
+      "trial": "90 días de prueba",
+      "faqTitle": "Preguntas frecuentes",
+      "faq1q": "Olvidé la contraseña",
+      "faq1a": "En el acceso, usa «¿Olvidaste tu contraseña?». Revisa también el spam. Si entras con Google, recupera el acceso desde el correo.",
+      "faq2q": "IVA en presupuestos y facturas",
+      "faq2a": "Puedes activar o desactivar el IVA en cada documento. Si tienes dudas fiscales, consúltalas con tu gestor.",
+      "faq3q": "Error al pagar o con Stripe",
+      "faq3a": "Usa una tarjeta válida y con fondos. Prueba otro navegador o el modo incógnito. Si sigue, anota el mensaje y la hora y contacta con soporte."
     }
   },
   "search": {

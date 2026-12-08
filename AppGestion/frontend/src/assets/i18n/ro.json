@@ -1,4 +1,14 @@
 {
+  "legalNav": {
+    "aria": "Legal",
+    "privacy": "Politica de confidențialitate",
+    "terms": "Termeni și condiții",
+    "cookies": "Politica de cookie-uri",
+    "notice": "Informații legale",
+    "refunds": "Rambursări",
+    "contact": "Contact",
+    "backHome": "Înapoi la început"
+  },
   "publicBudget": {
     "loading": "Se încarcă oferta…",
     "unavailable": "Acest link nu este disponibil",
@@ -276,6 +286,27 @@
       "ctaText": "Să îți redobândim serile împreună, câte un deviz o dată.",
       "ctaRegister": "Creează cont",
       "ctaBackToTop": "Înapoi sus"
+    },
+    "landing": {
+      "homeAria": "Noemí, pagina principală",
+      "ctaPrimary": "Încearcă 90 de zile gratis",
+      "ctaSecondary": "Intră",
+      "noCard": "Fără card. Plătești doar dacă decizi să te abonezi.",
+      "example": "Exemplu",
+      "demoAria": "Exemplu de panou pe mobil, cu date fictive",
+      "benefitsTitle": "Pentru ziua de lucru",
+      "pricingTitle": "Preț",
+      "planName": "Plan profesional",
+      "monthly": "9,99 € pe lună",
+      "yearly": "90 € pe an",
+      "trial": "90 de zile de probă",
+      "faqTitle": "Întrebări frecvente",
+      "faq1q": "Am uitat parola",
+      "faq1a": "La acces, folosește «Ai uitat parola?». Verifică și spamul. Dacă intri cu Google, recuperează accesul din e-mail.",
+      "faq2q": "TVA în devize și facturi",
+      "faq2a": "Poți activa sau dezactiva TVA pe fiecare document. Pentru întrebări fiscale, întreabă contabilul.",
+      "faq3q": "Eroare la plată sau cu Stripe",
+      "faq3a": "Folosește un card valid și cu fonduri. Încearcă alt browser sau modul incognito. Dacă persistă, notează mesajul și ora și contactează suportul."
     },
     "forgot": {
       "requestError": "Nu am putut finaliza solicitarea. Verifică conexiunea și încearcă din nou."

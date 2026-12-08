@@ -30,16 +30,13 @@ import { isLegalPath } from './legal/legal-paths';
     @if (!auth.isAuthenticated() || isPublicBudgetRoute()) {
       <div class="app-public-shell">
         @if (!isPublicBudgetRoute()) {
-          <header class="app-public-topbar" [class.app-public-topbar--login]="isLoginRoute()">
-            @if (isLegalRoute()) {
-            <a routerLink="/login" class="app-topbar-logo" aria-label="Volver al inicio de sesión">
-              <img src="assets/noemi-logo.png" alt="Noemi" />
+          <header class="app-public-topbar" [class.app-public-topbar--login]="isLoginRoute() || isHomeRoute()">
+            <a routerLink="/" class="app-topbar-logo" [attr.aria-label]="'auth.landing.homeAria' | translate">
+              <img src="assets/noemi-logo.png" alt="Noemí" />
             </a>
-            }
             <span class="app-public-topbar__spacer"></span>
             <div class="app-public-topbar__tools">
-              @if (isLoginRoute()) {
-                <button
+              <button
                   type="button"
                   class="app-theme-toggle"
                   (click)="theme.toggle()"
@@ -54,7 +51,6 @@ import { isLegalPath } from './legal/legal-paths';
                     }
                   </svg>
                 </button>
-              }
               <app-language-switcher />
             </div>
           </header>
@@ -114,7 +110,7 @@ import { isLegalPath } from './legal/legal-paths';
       }
       /* En login la barra sigue el fondo de la página, no una franja clara aparte. */
       .app-public-topbar--login {
-        background: #eceef4;
+        background: var(--app-bg-page, #f6f4f1);
         border-bottom-color: transparent;
         box-shadow: none;
       }
@@ -205,6 +201,10 @@ export class AppComponent implements OnInit {
   readonly isLegalRoute = computed(() => isLegalPath(this.currentUrl()));
   readonly isPublicBudgetRoute = computed(() => this.currentUrl().startsWith('/p/'));
   readonly isLoginRoute = computed(() => this.currentUrl().split(/[?#]/)[0] === '/login');
+  readonly isHomeRoute = computed(() => {
+    const path = this.currentUrl().split(/[?#]/)[0];
+    return path === '/' || path === '';
+  });
 
   private readonly cookieConsent = inject(CookieConsentService);
   private analyticsLoaded = false;

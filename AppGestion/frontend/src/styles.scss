@@ -262,7 +262,12 @@ html.app-dark-theme .banner-readonly {
 
 html.app-dark-theme .banner-trial {
   background: #422006;
-  color: #fed7aa;
+  color: #ffedd5;
+}
+
+html.app-dark-theme .banner-trial-quiet {
+  background: #172554;
+  color: #dbeafe;
 }
 
 html.app-dark-theme .mat-mdc-card-title {
@@ -424,21 +429,34 @@ html.app-dark-theme .legal-page {
   font-size: 0.8rem;
 
   a {
-    color: var(--app-text-secondary, #64748b);
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 4px 2px;
+    color: #334155;
     text-decoration: none;
 
     &:hover {
       text-decoration: underline;
       color: var(--app-text-primary, #0f172a);
     }
+
+    &:focus-visible {
+      outline: 3px solid #1e3a8a;
+      outline-offset: 2px;
+    }
   }
 }
 
 html.app-dark-theme .footer-legal a {
-  color: var(--app-text-secondary);
+  color: #e2e8f0;
 
   &:hover {
     color: var(--app-text-primary);
+  }
+
+  &:focus-visible {
+    outline-color: #93c5fd;
   }
 }
 

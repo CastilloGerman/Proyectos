@@ -2,7 +2,6 @@ import { AfterViewInit, Component, OnInit, ViewChild, ElementRef, signal, comput
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
-import { AboutComponent } from '../about/about.component';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators, FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -12,7 +11,6 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { Subscription } from 'rxjs';
 import { AuthService } from '../../../core/auth/auth.service';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { AnimatedBackgroundComponent } from '../../../shared/animated-background/animated-background.component';
 import { LegalFooterComponent } from '../../../legal/legal-footer/legal-footer.component';
 
 /** Client ID de Google para el botón "Iniciar con Google" (mismo que en environment). */
@@ -54,23 +52,12 @@ function onGisCredential(response: { credential?: string }): void {
         MatButtonModule,
         MatProgressSpinnerModule,
         MatSnackBarModule,
-        AboutComponent,
         TranslatePipe,
-        AnimatedBackgroundComponent,
         LegalFooterComponent,
     ],
     template: `
     <div class="login-page" id="login-page-top">
     <div class="login-wrapper">
-      <app-animated-background [opacity]="0.45" />
-      <div class="login-layout">
-        <section class="hero-section" aria-labelledby="login-hero-title">
-          <div class="hero-content">
-            <h1 id="login-hero-title" class="hero-headline">{{ 'auth.login.heroTitle' | translate }}</h1>
-            <div class="hero-accent-line" aria-hidden="true"></div>
-            <p class="hero-lead">{{ 'auth.login.subtitle' | translate }}</p>
-          </div>
-        </section>
         <div class="login-container">
         <div class="login-card">
           <div class="login-logo">
@@ -190,21 +177,6 @@ function onGisCredential(response: { credential?: string }): void {
           <a [routerLink]="['/register']" [queryParams]="registerLinkQueryParams()" class="register-link">{{ 'auth.login.register' | translate }}</a>
         </div>
       </div>
-      </div>
-      <button
-        type="button"
-        class="scroll-down-btn"
-        [attr.aria-label]="'auth.login.scrollAria' | translate"
-        (click)="scrollToAbout()"
-      >
-        <span class="scroll-down-btn-label">{{ 'auth.login.scrollLabel' | translate }}</span>
-        <svg class="scroll-down-btn-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path fill="currentColor" d="M12 15.5l-6-6 1.4-1.4L12 12.7l4.6-4.6L18 9.5l-6 6z"/>
-        </svg>
-      </button>
-    </div>
-    <div #aboutAnchor class="login-about-anchor">
-      <app-about />
     </div>
     <app-legal-footer />
     </div>
@@ -218,15 +190,14 @@ function onGisCredential(response: { credential?: string }): void {
     }
 
     .login-wrapper {
-      min-height: 100vh;
+      flex: 1;
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: stretch;
       justify-content: center;
       padding: 24px;
-      padding-bottom: 80px;
-      background: #eceef4;
+      background: var(--app-bg-page, #f6f4f1);
       overflow: hidden;
       transition: background 0.4s ease;
     }
@@ -399,19 +370,9 @@ function onGisCredential(response: { credential?: string }): void {
       position: relative;
       z-index: 1;
       width: 100%;
+      max-width: 420px;
       min-width: 0;
-      animation: loginFadeIn 0.5s ease-out;
-    }
-
-    @keyframes loginFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      margin: 0 auto;
     }
 
     .login-card {
@@ -596,8 +557,35 @@ function onGisCredential(response: { credential?: string }): void {
       border-radius: 14px;
     }
 
-    .full-width ::ng-deep .mdc-notched-outline__notch {
-      min-width: 64px;
+    .login-card .mat-mdc-form-field {
+      --mdc-outlined-text-field-input-text-color: #0f172a;
+      --mdc-outlined-text-field-label-text-color: #1e293b;
+      --mdc-outlined-text-field-hover-label-text-color: #0f172a;
+      --mdc-outlined-text-field-focus-label-text-color: #1e3a8a;
+      --mdc-outlined-text-field-outline-color: #475569;
+      --mdc-outlined-text-field-hover-outline-color: #1e3a8a;
+      --mdc-outlined-text-field-focus-outline-color: #1e3a8a;
+      --mat-form-field-outlined-label-text-color: #1e293b;
+      --mat-form-field-outlined-label-text-populated-color: #1e293b;
+      --mat-form-field-hint-text-color: #334155;
+    }
+
+    .full-width ::ng-deep .mdc-floating-label {
+      width: auto;
+      max-width: none;
+      overflow: visible;
+      white-space: nowrap;
+    }
+
+    .login-card ::ng-deep .mdc-notched-outline__leading,
+    .login-card ::ng-deep .mdc-notched-outline__trailing {
+      border-color: #475569 !important;
+    }
+
+    .login-card ::ng-deep .mat-mdc-form-field:focus-within .mdc-notched-outline__leading,
+    .login-card ::ng-deep .mat-mdc-form-field:focus-within .mdc-notched-outline__trailing {
+      border-color: #1e3a8a !important;
+      border-width: 2px !important;
     }
 
     .login-email-hint {
@@ -629,7 +617,7 @@ function onGisCredential(response: { credential?: string }): void {
       display: block;
       text-align: center;
       padding-top: 12px;
-      color: #64748b;
+      color: #334155;
       text-decoration: none;
       font-size: 0.875rem;
       transition: color 0.25s ease;
@@ -643,7 +631,8 @@ function onGisCredential(response: { credential?: string }): void {
       display: block;
       text-align: center;
       padding: 16px 0 0;
-      color: #64748b;
+      color: #1e3a8a;
+      font-weight: 600;
       text-decoration: none;
       font-size: 0.9rem;
       transition: color 0.25s ease;
@@ -662,8 +651,15 @@ function onGisCredential(response: { credential?: string }): void {
     .login-totp-hint {
       margin: -4px 0 12px;
       font-size: 0.85rem;
-      color: #64748b;
+      color: #334155;
       line-height: 1.4;
+    }
+
+    .forgot-link:focus-visible,
+    .register-link:focus-visible,
+    .submit-btn:focus-visible {
+      outline: 3px solid #1e3a8a;
+      outline-offset: 3px;
     }
 
     .google-totp-box {
@@ -707,7 +703,20 @@ function onGisCredential(response: { credential?: string }): void {
       --mat-form-field-outlined-label-text-color: var(--app-text-secondary);
       --mat-form-field-outlined-label-text-populated-color: var(--app-text-secondary);
       --mat-form-field-error-text-color: #fca5a5;
-      --mat-form-field-hint-text-color: var(--app-text-muted);
+      --mat-form-field-hint-text-color: #e2e8f0;
+      --mdc-outlined-text-field-label-text-color: #e2e8f0;
+      --mat-form-field-outlined-label-text-color: #e2e8f0;
+    }
+
+    :host-context(html.app-dark-theme) .login-card ::ng-deep .mdc-notched-outline__leading,
+    :host-context(html.app-dark-theme) .login-card ::ng-deep .mdc-notched-outline__trailing {
+      border-color: #cbd5e1 !important;
+    }
+
+    :host-context(html.app-dark-theme) .login-card ::ng-deep .mat-mdc-form-field:focus-within .mdc-notched-outline__leading,
+    :host-context(html.app-dark-theme) .login-card ::ng-deep .mat-mdc-form-field:focus-within .mdc-notched-outline__trailing {
+      border-color: #93c5fd !important;
+      border-width: 2px !important;
     }
 
     :host-context(html.app-dark-theme) .login-title {
@@ -788,7 +797,6 @@ function onGisCredential(response: { credential?: string }): void {
 })
 export class LoginComponent implements OnInit, AfterViewInit {
   @ViewChild('googleButtonRef') googleButtonRef!: ElementRef<HTMLDivElement>;
-  @ViewChild('aboutAnchor') aboutAnchor!: ElementRef<HTMLElement>;
   form: FormGroup;
   loading = false;
   /** Petición a la API en curso tras elegir una cuenta de Google. */
@@ -881,10 +889,6 @@ export class LoginComponent implements OnInit, AfterViewInit {
     if (this.auth.isAuthenticated()) {
       this.router.navigate(['/dashboard']);
     }
-  }
-
-  scrollToAbout(): void {
-    this.aboutAnchor?.nativeElement?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   ngAfterViewInit(): void {

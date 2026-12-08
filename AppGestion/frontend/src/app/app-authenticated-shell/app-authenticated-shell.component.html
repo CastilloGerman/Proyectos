@@ -195,19 +195,23 @@
         </button>
       </div>
     }
-    @if (
-      auth.canWrite() &&
-      auth.user()?.subscriptionStatus === 'TRIAL_ACTIVE' &&
-      daysLeftInTrial() <= trialBannerWarningDays &&
-      daysLeftInTrial() >= 0
-    ) {
-      <div class="banner-trial">
-        <mat-icon>schedule</mat-icon>
-        <span>{{ 'shell.trialEndsIn' | translate: { days: daysLeftInTrial() } }}</span>
-        <button mat-stroked-button (click)="activarSuscripcion()">
-          {{ 'shell.activateSubscription' | translate }}
-        </button>
-      </div>
+    @if (trialDaysKnown(); as days) {
+      @if (days > trialBannerWarningDays) {
+        <div class="banner-trial-quiet">
+          <mat-icon>schedule</mat-icon>
+          <span>{{ 'shell.trialEndsIn' | translate: { days: days } }}</span>
+          <a routerLink="/cuenta/suscripcion">{{ 'shell.subscription' | translate }}</a>
+        </div>
+      } @else {
+        <div class="banner-trial">
+          <mat-icon>schedule</mat-icon>
+          <span>{{ 'shell.trialEndsIn' | translate: { days: days } }}</span>
+          <a routerLink="/cuenta/suscripcion">{{ 'shell.subscription' | translate }}</a>
+          <button mat-stroked-button (click)="activarSuscripcion()">
+            {{ 'shell.activateSubscription' | translate }}
+          </button>
+        </div>
+      }
     }
     <main class="saas-content">
       <router-outlet></router-outlet>

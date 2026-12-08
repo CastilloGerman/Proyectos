@@ -35,7 +35,7 @@ export const appConfig: ApplicationConfig = {
     /* Async puede dejar chips/botones sin pintar hasta interacción; sync evita estados de animación colgados */
     provideAnimations(),
     importProvidersFrom(MatSnackBarModule),
-    ...provideTranslateService({ fallbackLang: 'es' }),
+    ...provideTranslateService(),
     ...provideTranslateHttpLoader({
       prefix: 'assets/i18n/',
       suffix: '.json',

@@ -1,5 +1,6 @@
+import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { Injectable, NgZone, inject } from '@angular/core';
+import { Injectable, NgZone, PLATFORM_ID, inject } from '@angular/core';
 import { TranslateService, TranslationObject } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
 
@@ -20,6 +21,7 @@ export class LanguageService {
   private readonly http = inject(HttpClient);
   private readonly translate = inject(TranslateService);
   private readonly ngZone = inject(NgZone);
+  private readonly platformId = inject(PLATFORM_ID);
 
   /** Resolve language without DI — used by tests and `init`. */
   static resolveInitialLanguage(
@@ -58,6 +60,9 @@ export class LanguageService {
    * de ngx-translate (changeLang con HTTP raw antes de setTranslations → claves sin traducir en pantalla).
    */
   init(): Promise<void> {
+    if (!isPlatformBrowser(this.platformId)) {
+      return this.initForPrerender();
+    }
     const initial = LanguageService.resolveInitialLanguage(
       typeof localStorage !== 'undefined' ? localStorage : null,
       typeof navigator !== 'undefined' ? navigator.languages : null,
@@ -76,8 +81,27 @@ export class LanguageService {
         return firstValueFrom(this.translate.use(initial));
       })
       .then(() => {
+        this.applyDocumentLang(initial);
         this.ngZone.run(() => undefined);
       });
+  }
+
+  /** El prerender no tiene HTTP de assets ni idioma del navegador: el HTML público sale en español. */
+  private async initForPrerender(): Promise<void> {
+    const mod = await import('../../../assets/i18n/es.json');
+    const data = (mod.default ?? mod) as TranslationObject;
+    this.translate.addLangs(['es']);
+    this.translate.setTranslation('es', data);
+    this.translate.setFallbackLang('es');
+    await firstValueFrom(this.translate.use('es'));
+    this.applyDocumentLang('es');
+  }
+
+  private applyDocumentLang(code: SupportedUiLanguage): void {
+    if (typeof document === 'undefined') {
+      return;
+    }
+    document.documentElement.lang = code;
   }
 
   /**
@@ -92,7 +116,10 @@ export class LanguageService {
       localStorage.setItem(APP_LANGUAGE_STORAGE_KEY, code);
     }
     void firstValueFrom(this.translate.use(code))
-      .then(() => this.ngZone.run(() => undefined))
+      .then(() => {
+        this.applyDocumentLang(code);
+        this.ngZone.run(() => undefined);
+      })
       .catch((err: unknown) => console.warn('[i18n] Failed to switch language', code, err));
   }
 }

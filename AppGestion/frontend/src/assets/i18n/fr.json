@@ -1,4 +1,14 @@
 {
+  "legalNav": {
+    "aria": "Mentions",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions générales",
+    "cookies": "Politique de cookies",
+    "notice": "Mentions légales",
+    "refunds": "Remboursements",
+    "contact": "Contact",
+    "backHome": "Retour à l’accueil"
+  },
   "publicBudget": {
     "loading": "Chargement du devis…",
     "unavailable": "Ce lien n’est pas disponible",
@@ -276,6 +286,27 @@
       "ctaText": "Récupérons ensemble tes soirées, un devis après l’autre.",
       "ctaRegister": "Créer un compte",
       "ctaBackToTop": "Retour en haut"
+    },
+    "landing": {
+      "homeAria": "Noemí, accueil",
+      "ctaPrimary": "Essayer 90 jours gratuits",
+      "ctaSecondary": "Entrer",
+      "noCard": "Sans carte. Vous ne payez que si vous décidez de vous abonner.",
+      "example": "Exemple",
+      "demoAria": "Exemple du tableau de bord sur mobile, avec des données fictives",
+      "benefitsTitle": "Pour le quotidien",
+      "pricingTitle": "Prix",
+      "planName": "Offre professionnelle",
+      "monthly": "9,99 € par mois",
+      "yearly": "90 € par an",
+      "trial": "90 jours d’essai",
+      "faqTitle": "Questions fréquentes",
+      "faq1q": "J’ai oublié le mot de passe",
+      "faq1a": "Sur l’accès, utilisez « Mot de passe oublié ? ». Vérifiez aussi les indésirables. Avec Google, récupérez l’accès depuis l’e-mail.",
+      "faq2q": "TVA sur les devis et les factures",
+      "faq2a": "Vous pouvez activer ou désactiver la TVA sur chaque document. Pour une question fiscale, demandez à votre conseiller.",
+      "faq3q": "Erreur de paiement ou Stripe",
+      "faq3a": "Utilisez une carte valide et approvisionnée. Essayez un autre navigateur ou la navigation privée. Si cela continue, notez le message et l’heure et contactez le support."
     },
     "forgot": {
       "requestError": "Impossible de traiter la demande. Vérifiez la connexion et réessayez."
