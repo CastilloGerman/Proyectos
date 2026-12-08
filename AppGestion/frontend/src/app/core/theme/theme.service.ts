@@ -46,5 +46,6 @@ export class ThemeService {
       return;
     }
     document.documentElement.classList.toggle('app-dark-theme', dark);
+    document.body?.classList.toggle('app-dark-theme', dark);
   }
 }
