@@ -1,9 +1,15 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/auth/auth.guard';
+import { homeGuard } from './core/auth/home.guard';
 import { roleMutateGuard } from './core/auth/role-mutate.guard';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+  {
+    path: '',
+    pathMatch: 'full',
+    canActivate: [homeGuard],
+    loadComponent: () => import('./features/auth/landing/landing.component').then((m) => m.LandingComponent),
+  },
   { path: 'invite/:token', loadComponent: () => import('./features/auth/invite-accept/invite-accept.component').then(m => m.InviteAcceptComponent) },
   { path: 'p/:token', loadComponent: () => import('./features/presupuestos/presupuesto-publico/presupuesto-publico.component').then(m => m.PresupuestoPublicoComponent) },
   { path: 'login', loadComponent: () => import('./features/auth/login/login.component').then(m => m.LoginComponent) },

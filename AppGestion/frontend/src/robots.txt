@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /cuenta
+Disallow: /presupuestos
+Disallow: /facturas
+Disallow: /clientes
+Disallow: /materiales
+Disallow: /gastos
+Disallow: /declaraciones-hacienda
+Disallow: /subscription
+
+Sitemap: https://noemiweb.com/sitemap.xml

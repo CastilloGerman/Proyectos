@@ -384,10 +384,16 @@ export class AuthService {
   }
 
   private getStoredToken(): string | null {
+    if (typeof localStorage === 'undefined') {
+      return null;
+    }
     return localStorage.getItem(TOKEN_KEY);
   }
 
   private getStoredUser(): AuthResponse | null {
+    if (typeof localStorage === 'undefined') {
+      return null;
+    }
     const stored = localStorage.getItem(USER_KEY);
     if (!stored) {
       return null;

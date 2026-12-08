@@ -1,0 +1,126 @@
+<main class="landing">
+  <section class="hero" aria-labelledby="landing-title">
+    <span class="brand-line" aria-hidden="true"></span>
+    <h1 id="landing-title">{{ 'auth.login.heroTitle' | translate }}</h1>
+    <p class="lead">{{ 'auth.login.subtitle' | translate }}</p>
+    <div class="actions">
+      <a class="btn btn-primary" routerLink="/register" [queryParams]="registerQuery()">{{
+        'auth.landing.ctaPrimary' | translate
+      }}</a>
+      <a class="btn btn-secondary" routerLink="/login">{{ 'auth.landing.ctaSecondary' | translate }}</a>
+    </div>
+    <p class="note">{{ 'auth.landing.noCard' | translate }}</p>
+  </section>
+
+  <section class="demo" [attr.aria-label]="'auth.landing.demoAria' | translate">
+    <div class="phone">
+      <p class="example">{{ 'auth.landing.example' | translate }}</p>
+      <div class="phone-bar" aria-hidden="true"><span></span></div>
+      <div class="screen">
+        <p class="screen-title">{{ 'nav.dashboard' | translate }}</p>
+        <p class="screen-sub">{{ 'dashboard.subtitle' | translate }}</p>
+        <ul class="kpis">
+          <li>
+            <span class="kpi-n">2</span>
+            <span>{{ 'nav.budgets' | translate }}</span>
+          </li>
+          <li>
+            <span class="kpi-n">1</span>
+            <span>{{ 'nav.invoices' | translate }}</span>
+          </li>
+          <li>
+            <span class="kpi-n">120,00 €</span>
+            <span>{{ 'dashboard.totalInvoiced' | translate }}</span>
+          </li>
+          <li>
+            <span class="kpi-n">40,00 €</span>
+            <span>{{ 'dashboard.toCollect' | translate }}</span>
+          </li>
+        </ul>
+        <p class="screen-caption">{{ 'dashboard.budgetsByStatus' | translate }}</p>
+        <div class="bars" aria-hidden="true">
+          <span class="seg a"></span>
+          <span class="seg b"></span>
+          <span class="seg c"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" aria-labelledby="landing-story">
+    <h2 id="landing-story">{{ 'auth.about.founderSectionTitle' | translate }}</h2>
+    <img
+      src="assets/about/founder.jpg"
+      [attr.alt]="'auth.about.slide0Alt' | translate"
+      width="800"
+      height="1000"
+      loading="lazy"
+    />
+    <p>{{ 'auth.about.heroLead' | translate }}</p>
+    <blockquote>
+      <p>{{ 'auth.about.founderQuote' | translate }}</p>
+      <footer>{{ 'auth.about.heroByline' | translate }}</footer>
+    </blockquote>
+  </section>
+
+  <section class="benefits" aria-labelledby="landing-benefits">
+    <h2 id="landing-benefits">{{ 'auth.landing.benefitsTitle' | translate }}</h2>
+    <ul>
+      <li>
+        <h3>{{ 'auth.about.preview.benefit1Title' | translate }}</h3>
+        <p>{{ 'auth.about.preview.benefit1Desc' | translate }}</p>
+      </li>
+      <li>
+        <h3>{{ 'auth.about.preview.benefit2Title' | translate }}</h3>
+        <p>{{ 'auth.about.preview.benefit2Desc' | translate }}</p>
+      </li>
+      <li>
+        <h3>{{ 'auth.about.pillar3Title' | translate }}</h3>
+        <p>{{ 'auth.about.pillar3Body' | translate }}</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pricing" aria-labelledby="landing-pricing">
+    <h2 id="landing-pricing">{{ 'auth.landing.pricingTitle' | translate }}</h2>
+    <article class="plan">
+      <h3>{{ 'auth.landing.planName' | translate }}</h3>
+      <p class="trial">{{ 'auth.landing.trial' | translate }}</p>
+      <p class="price">{{ 'auth.landing.monthly' | translate }}</p>
+      <p class="price-year">{{ 'auth.landing.yearly' | translate }}</p>
+      <a class="btn btn-primary" routerLink="/register" [queryParams]="registerQuery()">{{
+        'auth.landing.ctaPrimary' | translate
+      }}</a>
+      <p class="note">{{ 'auth.landing.noCard' | translate }}</p>
+    </article>
+  </section>
+
+  <section class="faq" aria-labelledby="landing-faq">
+    <h2 id="landing-faq">{{ 'auth.landing.faqTitle' | translate }}</h2>
+    <details>
+      <summary>{{ 'auth.landing.faq1q' | translate }}</summary>
+      <p>{{ 'auth.landing.faq1a' | translate }}</p>
+    </details>
+    <details>
+      <summary>{{ 'auth.landing.faq2q' | translate }}</summary>
+      <p>{{ 'auth.landing.faq2a' | translate }}</p>
+    </details>
+    <details>
+      <summary>{{ 'auth.landing.faq3q' | translate }}</summary>
+      <p>{{ 'auth.landing.faq3a' | translate }}</p>
+    </details>
+  </section>
+
+  <section class="closing" aria-labelledby="landing-close">
+    <h2 id="landing-close">{{ 'auth.about.ctaTitle' | translate }}</h2>
+    <p>{{ 'auth.about.ctaText' | translate }}</p>
+    <div class="actions">
+      <a class="btn btn-primary" routerLink="/register" [queryParams]="registerQuery()">{{
+        'auth.landing.ctaPrimary' | translate
+      }}</a>
+      <a class="btn btn-secondary" routerLink="/login">{{ 'auth.landing.ctaSecondary' | translate }}</a>
+    </div>
+    <p class="note">{{ 'auth.landing.noCard' | translate }}</p>
+  </section>
+</main>
+<app-legal-footer />

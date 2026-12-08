@@ -195,10 +195,19 @@ export class AppAuthenticatedShellComponent implements OnInit {
   }
 
   daysLeftInTrial(): number {
-    const end = this.auth.user()?.trialEndDate;
-    if (!end) return TRIAL_DAYS_LEFT_FALLBACK;
-    const d = daysFromTodayToDateEnd(end);
-    return d ?? TRIAL_DAYS_LEFT_FALLBACK;
+    return this.trialDaysKnown() ?? TRIAL_DAYS_LEFT_FALLBACK;
+  }
+
+  /** Días reales de la prueba activa. Sin fecha no se muestra un número de relleno. */
+  trialDaysKnown(): number | null {
+    if (this.auth.user()?.subscriptionStatus !== 'TRIAL_ACTIVE') {
+      return null;
+    }
+    const days = daysFromTodayToDateEnd(this.auth.user()?.trialEndDate);
+    if (days == null || days < 0) {
+      return null;
+    }
+    return days;
   }
 
   private snackHttpPresets() {

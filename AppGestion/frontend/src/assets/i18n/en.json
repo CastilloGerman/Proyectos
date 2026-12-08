@@ -1,4 +1,14 @@
 {
+  "legalNav": {
+    "aria": "Legal",
+    "privacy": "Privacy policy",
+    "terms": "Terms and conditions",
+    "cookies": "Cookie policy",
+    "notice": "Legal notice",
+    "refunds": "Refunds",
+    "contact": "Contact",
+    "backHome": "Back to home"
+  },
   "publicBudget": {
     "loading": "Loading estimate…",
     "unavailable": "This link is not available",
@@ -276,6 +286,27 @@
       "ctaText": "Let’s win back your evenings together—one quote at a time.",
       "ctaRegister": "Create account",
       "ctaBackToTop": "Back to top"
+    },
+    "landing": {
+      "homeAria": "Noemí, home",
+      "ctaPrimary": "Try 90 days free",
+      "ctaSecondary": "Sign in",
+      "noCard": "No card. You only pay if you choose to subscribe.",
+      "example": "Example",
+      "demoAria": "Example of the mobile dashboard, with fictional data",
+      "benefitsTitle": "For the working day",
+      "pricingTitle": "Price",
+      "planName": "Professional plan",
+      "monthly": "€9.99 per month",
+      "yearly": "€90 per year",
+      "trial": "90-day trial",
+      "faqTitle": "Questions",
+      "faq1q": "I forgot my password",
+      "faq1a": "On the sign-in screen, use “Forgot your password?”. Also check spam. If you use Google, recover access from your email.",
+      "faq2q": "VAT on estimates and invoices",
+      "faq2a": "You can turn VAT on or off on each document. For tax questions, ask your adviser.",
+      "faq3q": "Payment or Stripe error",
+      "faq3a": "Use a valid card with funds. Try another browser or private mode. If it continues, note the message and the time and contact support."
     },
     "forgot": {
       "requestError": "We couldn’t complete your request. Check your connection and try again."

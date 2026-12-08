@@ -2,7 +2,35 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>Noemí - Web de Gestión</title>
+  <title>Noemí — Gestión para autónomos</title>
+  <meta name="description" content="Gestión de presupuestos, facturas y clientes para autónomos.">
+  <style>html.boot-pending, html.boot-pending body { visibility: hidden !important; }</style>
+  <script>
+    (function () {
+      try {
+        var path = location.pathname || '/';
+        if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
+        var token = localStorage.getItem('appgestion_token');
+        if (!token || path !== '/') return;
+        var expired = false;
+        var dot = token.indexOf('.');
+        if (dot > 0) {
+          try {
+            var part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+            while (part.length % 4) part += '=';
+            var payload = JSON.parse(atob(part));
+            expired = !!(payload && typeof payload.exp === 'number' && payload.exp * 1000 <= Date.now());
+          } catch (parseError) {
+            expired = false;
+          }
+        }
+        if (!expired) {
+          document.documentElement.classList.add('boot-pending');
+          location.replace('/dashboard');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1e3a8a">
