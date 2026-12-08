@@ -41,6 +41,13 @@ describe('LandingComponent', () => {
     expect(text).toContain('9,99 € al mes');
     expect(text).toContain('90 € al año');
     expect(text).toContain('Soporte directo');
+    expect(text).toContain('Cómo funciona');
+    expect(text).toContain('PDF de ejemplo');
+    expect(text).toContain('Para quién es');
+    expect(text).toContain('Qué incluye');
+    expect(text).toContain('Qué pasa al terminar la prueba');
+    expect(text).toContain('Se puede usar en el móvil');
+    expect(text).toContain('Cómo se protege la cuenta');
     expect(text).not.toContain('auth.landing.');
   });
 

@@ -12,7 +12,25 @@
     <p class="note">{{ 'auth.landing.noCard' | translate }}</p>
   </section>
 
-  <section class="demo" [attr.aria-label]="'auth.landing.demoAria' | translate">
+  <section class="how" aria-labelledby="landing-how">
+    <h2 id="landing-how" class="reveal">{{ 'auth.landing.howTitle' | translate }}</h2>
+    <ol class="steps">
+      <li class="reveal">
+        <h3>{{ 'auth.landing.step1Title' | translate }}</h3>
+        <p>{{ 'auth.landing.step1Body' | translate }}</p>
+      </li>
+      <li class="reveal">
+        <h3>{{ 'auth.landing.step2Title' | translate }}</h3>
+        <p>{{ 'auth.landing.step2Body' | translate }}</p>
+      </li>
+      <li class="reveal">
+        <h3>{{ 'auth.landing.step3Title' | translate }}</h3>
+        <p>{{ 'auth.landing.step3Body' | translate }}</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="demo reveal" [attr.aria-label]="'auth.landing.demoAria' | translate">
     <div class="phone">
       <p class="example">{{ 'auth.landing.example' | translate }}</p>
       <div class="phone-bar" aria-hidden="true"><span></span></div>
@@ -47,7 +65,45 @@
     </div>
   </section>
 
-  <section class="story" aria-labelledby="landing-story">
+  <section class="sample" aria-labelledby="landing-pdf">
+    <h2 id="landing-pdf" class="reveal">{{ 'auth.landing.pdfTitle' | translate }}</h2>
+    <p class="pdf-lead reveal">{{ 'auth.landing.pdfLead' | translate }}</p>
+    <figure class="sheet reveal">
+      <p class="example">{{ 'auth.landing.example' | translate }}</p>
+      <figcaption class="sheet-title">PRESUPUESTO</figcaption>
+      <p class="sheet-issuer">Empresa de ejemplo<br />NIF/CIF: 00000000T</p>
+      <p class="sheet-meta">Cliente: Cliente de ejemplo &nbsp;|&nbsp; Fecha: 01/01/2026 09:00</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Descripción</th>
+            <th>Cantidad</th>
+            <th>P. Unit.</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Concepto de ejemplo</td>
+            <td>1</td>
+            <td>100,00 €</td>
+            <td>100,00 €</td>
+          </tr>
+        </tbody>
+      </table>
+      <dl class="totals">
+        <div><dt>Subtotal:</dt><dd>100,00 €</dd></div>
+        <div><dt>IVA (21%):</dt><dd>21,00 €</dd></div>
+        <div><dt>TOTAL:</dt><dd>121,00 €</dd></div>
+      </dl>
+      <p class="sheet-section">Condiciones</p>
+      <p class="sheet-clause">Validez del presupuesto: 30 días desde la fecha de emisión.</p>
+    </figure>
+    <p class="pdf-note reveal">{{ 'auth.landing.pdfNote' | translate }}</p>
+    <p class="pdf-note reveal">{{ 'auth.landing.pdfLang' | translate }}</p>
+  </section>
+
+  <section class="story reveal" aria-labelledby="landing-story">
     <h2 id="landing-story">{{ 'auth.about.founderSectionTitle' | translate }}</h2>
     <img
       src="assets/about/founder.jpg"
@@ -63,31 +119,58 @@
     </blockquote>
   </section>
 
-  <section class="benefits" aria-labelledby="landing-benefits">
-    <h2 id="landing-benefits">{{ 'auth.landing.benefitsTitle' | translate }}</h2>
+  <section class="audience" aria-labelledby="landing-audience">
+    <h2 id="landing-audience" class="reveal">{{ 'auth.landing.audTitle' | translate }}</h2>
+    <p class="reveal">{{ 'auth.landing.audLead' | translate }}</p>
     <ul>
-      <li>
+      <li class="reveal">{{ 'auth.landing.aud1' | translate }}</li>
+      <li class="reveal">{{ 'auth.landing.aud2' | translate }}</li>
+      <li class="reveal">{{ 'auth.landing.aud3' | translate }}</li>
+    </ul>
+  </section>
+
+  <section class="benefits" aria-labelledby="landing-benefits">
+    <h2 id="landing-benefits" class="reveal">{{ 'auth.landing.benefitsTitle' | translate }}</h2>
+    <ul>
+      <li class="reveal">
         <h3>{{ 'auth.about.preview.benefit1Title' | translate }}</h3>
         <p>{{ 'auth.about.preview.benefit1Desc' | translate }}</p>
       </li>
-      <li>
+      <li class="reveal">
         <h3>{{ 'auth.about.preview.benefit2Title' | translate }}</h3>
         <p>{{ 'auth.about.preview.benefit2Desc' | translate }}</p>
       </li>
-      <li>
+      <li class="reveal">
         <h3>{{ 'auth.about.pillar3Title' | translate }}</h3>
         <p>{{ 'auth.about.pillar3Body' | translate }}</p>
       </li>
     </ul>
   </section>
 
+  <section class="features" aria-labelledby="landing-features">
+    <h2 id="landing-features" class="reveal">{{ 'auth.landing.featTitle' | translate }}</h2>
+    <ul>
+      <li class="reveal">{{ 'auth.landing.feat1' | translate }}</li>
+      <li class="reveal">{{ 'auth.landing.feat2' | translate }}</li>
+      <li class="reveal">{{ 'auth.landing.feat3' | translate }}</li>
+      <li class="reveal">{{ 'auth.landing.feat4' | translate }}</li>
+      <li class="reveal">{{ 'auth.landing.feat5' | translate }}</li>
+      <li class="reveal">{{ 'auth.landing.feat6' | translate }}</li>
+      <li class="reveal">{{ 'auth.landing.feat7' | translate }}</li>
+      <li class="reveal">{{ 'auth.landing.feat8' | translate }}</li>
+      <li class="reveal">{{ 'auth.landing.feat9' | translate }}</li>
+    </ul>
+  </section>
+
   <section class="pricing" aria-labelledby="landing-pricing">
-    <h2 id="landing-pricing">{{ 'auth.landing.pricingTitle' | translate }}</h2>
+    <h2 id="landing-pricing" class="reveal">{{ 'auth.landing.pricingTitle' | translate }}</h2>
     <article class="plan">
-      <h3>{{ 'auth.landing.planName' | translate }}</h3>
-      <p class="trial">{{ 'auth.landing.trial' | translate }}</p>
-      <p class="price">{{ 'auth.landing.monthly' | translate }}</p>
-      <p class="price-year">{{ 'auth.landing.yearly' | translate }}</p>
+      <div class="reveal">
+        <h3>{{ 'auth.landing.planName' | translate }}</h3>
+        <p class="trial">{{ 'auth.landing.trial' | translate }}</p>
+        <p class="price">{{ 'auth.landing.monthly' | translate }}</p>
+        <p class="price-year">{{ 'auth.landing.yearly' | translate }}</p>
+      </div>
       <a class="btn btn-primary" routerLink="/register" [queryParams]="registerQuery()">{{
         'auth.landing.ctaPrimary' | translate
       }}</a>
@@ -95,7 +178,7 @@
     </article>
   </section>
 
-  <section class="faq" aria-labelledby="landing-faq">
+  <section class="faq reveal" aria-labelledby="landing-faq">
     <h2 id="landing-faq">{{ 'auth.landing.faqTitle' | translate }}</h2>
     <details>
       <summary>{{ 'auth.landing.faq1q' | translate }}</summary>
@@ -109,11 +192,25 @@
       <summary>{{ 'auth.landing.faq3q' | translate }}</summary>
       <p>{{ 'auth.landing.faq3a' | translate }}</p>
     </details>
+    <details>
+      <summary>{{ 'auth.landing.faq4q' | translate }}</summary>
+      <p>{{ 'auth.landing.faq4a' | translate }}</p>
+    </details>
+    <details>
+      <summary>{{ 'auth.landing.faq5q' | translate }}</summary>
+      <p>{{ 'auth.landing.faq5a' | translate }}</p>
+    </details>
+    <details>
+      <summary>{{ 'auth.landing.faq6q' | translate }}</summary>
+      <p>{{ 'auth.landing.faq6a' | translate }}</p>
+    </details>
   </section>
 
   <section class="closing" aria-labelledby="landing-close">
-    <h2 id="landing-close">{{ 'auth.about.ctaTitle' | translate }}</h2>
-    <p>{{ 'auth.about.ctaText' | translate }}</p>
+    <div class="reveal">
+      <h2 id="landing-close">{{ 'auth.about.ctaTitle' | translate }}</h2>
+      <p>{{ 'auth.about.ctaText' | translate }}</p>
+    </div>
     <div class="actions">
       <a class="btn btn-primary" routerLink="/register" [queryParams]="registerQuery()">{{
         'auth.landing.ctaPrimary' | translate

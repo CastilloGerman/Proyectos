@@ -22,7 +22,11 @@
 .pricing,
 .faq,
 .closing,
-.demo {
+.demo,
+.how,
+.sample,
+.audience,
+.features {
   margin: 0 0 3rem;
 }
 
@@ -59,7 +63,12 @@ h3 {
 .closing p,
 .note,
 .price-year,
-.trial {
+.trial,
+.how p,
+.audience p,
+.pdf-lead,
+.pdf-note,
+.steps p {
   color: #334155;
   line-height: 1.55;
 }
@@ -295,6 +304,140 @@ summary {
   padding: 0 0 0.9rem;
 }
 
+.steps,
+.audience ul,
+.features ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.steps {
+  counter-reset: step;
+}
+
+.steps li,
+.audience li,
+.features li {
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--app-bg-card, #fff);
+  border: 1px solid var(--app-border, rgba(15, 23, 42, 0.08));
+}
+
+.steps li {
+  counter-increment: step;
+}
+
+.steps h3::before {
+  content: counter(step) ". ";
+  color: #1e3a8a;
+}
+
+.steps p,
+.audience p,
+.pdf-lead {
+  margin-top: 0.35rem;
+}
+
+.pdf-note + .pdf-note {
+  margin-top: 0.35rem;
+}
+
+.sheet {
+  position: relative;
+  margin: 1rem 0 0;
+  padding: 1rem 0.85rem 1.1rem;
+  overflow-x: auto;
+  background: #fff;
+  color: #1e293b;
+  border-radius: 0.35rem;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: var(--app-shadow-md, 0 8px 24px rgba(15, 23, 42, 0.08));
+}
+
+.sheet-title {
+  margin: 0;
+  padding-right: 5.5rem;
+  font-style: normal;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.sheet-issuer,
+.sheet-meta,
+.sheet-clause {
+  color: #475569;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.sheet-issuer,
+.sheet-meta {
+  margin-top: 0.45rem;
+}
+
+.sheet table {
+  width: 100%;
+  margin-top: 0.85rem;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.sheet th,
+.sheet td {
+  padding: 0.4rem 0.35rem;
+  border: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.sheet th {
+  background: #2d3748;
+  color: #fff;
+  font-weight: 650;
+}
+
+.sheet td:not(:first-child),
+.sheet th:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.totals {
+  width: min(14rem, 100%);
+  margin: 0.75rem 0 0 auto;
+}
+
+.totals div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.15rem 0;
+}
+
+.totals dt,
+.totals dd {
+  margin: 0;
+}
+
+.totals div:last-child {
+  font-weight: 700;
+}
+
+.sheet-section {
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.sheet-clause {
+  margin-top: 0.25rem;
+}
+
 @media (min-width: 720px) {
   .landing {
     width: min(64rem, calc(100% - 3rem));
@@ -310,8 +453,13 @@ summary {
     width: auto;
   }
 
-  .benefits ul {
+  .benefits ul,
+  .steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .features ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .story {
@@ -355,11 +503,20 @@ summary {
   .note,
   .price-year,
   .trial,
+  .how p,
+  .audience p,
+  .pdf-lead,
+  .pdf-note,
+  .steps p,
   .screen-sub,
   .screen-caption,
   .kpis span:last-child,
   blockquote footer {
     color: #e2e8f0;
+  }
+
+  .steps h3::before {
+    color: #93c5fd;
   }
 
   .btn-secondary {
@@ -374,5 +531,37 @@ summary {
 
   .price {
     color: #bfdbfe;
+  }
+}
+
+@keyframes landing-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation-name: landing-rise;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }

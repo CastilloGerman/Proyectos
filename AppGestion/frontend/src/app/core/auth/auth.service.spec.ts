@@ -82,6 +82,23 @@ describe('AuthService expired token at startup', () => {
     expect(fresh.consumeSessionExpiredOnLoad()).toBe(false);
     http.verify();
   });
+
+  it('drops an unreadable token without treating it as an expired session', () => {
+    storage.setItem(TOKEN_KEY, 'not-a-jwt');
+    storage.setItem(USER_KEY, JSON.stringify({ email: 'user@test.com' }));
+
+    TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
+      providers: [{ provide: Router, useValue: { navigate: vi.fn() } }],
+    });
+    const fresh = TestBed.inject(AuthService);
+
+    expect(fresh.isAuthenticated()).toBe(false);
+    expect(storage.getItem(TOKEN_KEY)).toBeNull();
+    expect(storage.getItem(USER_KEY)).toBeNull();
+    expect(fresh.consumeSessionExpiredOnLoad()).toBe(false);
+    TestBed.inject(HttpTestingController).verify();
+  });
 });
 
 describe('AuthService', () => {

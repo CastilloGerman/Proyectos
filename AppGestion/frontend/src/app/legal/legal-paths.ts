@@ -4,6 +4,7 @@ export const LEGAL_PATHS = [
   '/cookies',
   '/aviso-legal',
   '/reembolsos',
+  '/contacto',
 ] as const;
 
 export function isLegalPath(url: string): boolean {

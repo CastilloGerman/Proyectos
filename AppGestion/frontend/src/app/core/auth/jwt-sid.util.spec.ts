@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { isJwtExpired, readJwtExpSeconds, readJwtSessionId } from './jwt-sid.util';
+import { isJwtExpired, isJwtUnreadable, readJwtExpSeconds, readJwtSessionId } from './jwt-sid.util';
 
 function makeJwt(payload: Record<string, unknown>): string {
   const header = btoa(JSON.stringify({ alg: 'HS256' }))
@@ -63,6 +63,14 @@ describe('isJwtExpired', () => {
   it('is false for malformed tokens', () => {
     expect(isJwtExpired(null)).toBe(false);
     expect(isJwtExpired('not-a-jwt')).toBe(false);
+  });
+
+  it('treats a stored non-JWT as unreadable and a missing token as absent', () => {
+    expect(isJwtUnreadable(null)).toBe(false);
+    expect(isJwtUnreadable('')).toBe(false);
+    expect(isJwtUnreadable('not-a-jwt')).toBe(true);
+    expect(isJwtUnreadable('a.!!!invalid!!!.b')).toBe(true);
+    expect(isJwtUnreadable(makeJwt({ sid: 's' }))).toBe(false);
   });
 
   it('is true when exp is in the past', () => {

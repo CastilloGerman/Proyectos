@@ -26,7 +26,7 @@ import { isLegalPath } from '../legal-paths';
         <a routerLink="/terminos">{{ 'legalNav.terms' | translate }}</a>
         <a routerLink="/cookies">{{ 'legalNav.cookies' | translate }}</a>
         <a routerLink="/reembolsos">{{ 'legalNav.refunds' | translate }}</a>
-        <a routerLink="/cuenta/contactar-soporte">{{ 'legalNav.contact' | translate }}</a>
+        <a routerLink="/contacto">{{ 'legalNav.contact' | translate }}</a>
       </nav>
     </footer>
   `,

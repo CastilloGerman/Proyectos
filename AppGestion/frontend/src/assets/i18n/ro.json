@@ -9,6 +9,10 @@
     "contact": "Contact",
     "backHome": "Înapoi la început"
   },
+  "contactPage": {
+    "title": "Contact",
+    "lead": "Scrie-ne la"
+  },
   "publicBudget": {
     "loading": "Se încarcă oferta…",
     "unavailable": "Acest link nu este disponibil",
@@ -306,7 +310,39 @@
       "faq2q": "TVA în devize și facturi",
       "faq2a": "Poți activa sau dezactiva TVA pe fiecare document. Pentru întrebări fiscale, întreabă contabilul.",
       "faq3q": "Eroare la plată sau cu Stripe",
-      "faq3a": "Folosește un card valid și cu fonduri. Încearcă alt browser sau modul incognito. Dacă persistă, notează mesajul și ora și contactează suportul."
+      "faq3a": "Folosește un card valid și cu fonduri. Încearcă alt browser sau modul incognito. Dacă persistă, notează mesajul și ora și contactează suportul.",
+      "howTitle": "Cum funcționează",
+      "step1Title": "Creezi contul",
+      "step1Body": "Înregistrarea deschide 90 de zile de probă. Nu cerem cardul.",
+      "step2Title": "Pregătești devizul",
+      "step2Body": "Adaugi clientul, liniile și TVA dacă o activezi. Descarci PDF-ul, îl trimiți pe e-mail sau trimiți un link ca să poată fi deschis.",
+      "step3Title": "Treci la factură",
+      "step3Body": "Creezi factura din deviz. Clienții, materialele, cheltuielile și panoul rămân în același cont.",
+      "pdfTitle": "PDF exemplu",
+      "pdfLead": "Un deviz de exemplu, cu aceleași secțiuni ca PDF-ul generat de Noemí.",
+      "pdfNote": "Date fictive. În documentul real, numele, NIF-ul și subsolul vin din datele firmei tale.",
+      "pdfLang": "Etichetele documentului sunt în spaniolă, ca în PDF-ul generat.",
+      "audTitle": "Pentru cine este",
+      "audLead": "Pentru cine face lucrarea și tot el face devizul.",
+      "aud1": "Liber-profesioniști care pregătesc devize și facturi.",
+      "aud2": "Meserii, renovări și ateliere, când calculatorul nu stă într-un birou.",
+      "aud3": "Cine vrea PDF-ul în browserul telefonului, cu același cont.",
+      "featTitle": "Ce include",
+      "feat1": "Devize, inclusiv devizul rapid.",
+      "feat2": "Facturi, inclusiv dintr-un deviz.",
+      "feat3": "PDF pentru deviz și pentru factură.",
+      "feat4": "Trimitere pe e-mail și link: clientul deschide devizul, descarcă PDF-ul și poate spune dacă îl interesează sau dacă are întrebări.",
+      "feat5": "Clienți, materiale și cheltuieli.",
+      "feat6": "Panou cu rezumatul devizelor, facturilor și încasărilor.",
+      "feat7": "TVA activată sau dezactivată pe fiecare document.",
+      "feat8": "Rezumat fiscal (Modelo 303) din facturi și cheltuieli.",
+      "feat9": "Acces cu parolă sau cu Google și securitate în doi pași cu o aplicație de coduri, dacă o activezi.",
+      "faq4q": "Ce se întâmplă la sfârșitul probei",
+      "faq4a": "După 90 de zile contul rămâne doar pentru citire: continui să vezi datele, descarci PDF-urile și poți trimite pe e-mail un deviz sau o factură deja create. Crearea sau modificarea rămâne blocată până activezi abonamentul.",
+      "faq5q": "Se poate folosi pe telefon",
+      "faq5a": "Da. Deschizi Noemí în browserul telefonului, cu același cont: devize, facturi, clienți, materiale și panoul.",
+      "faq6q": "Cum este protejat contul",
+      "faq6a": "Intri cu parolă sau cu Google. Poți activa securitatea în doi pași cu o aplicație de coduri. În cont vezi sesiunile deschise și istoricul accesărilor."
     },
     "forgot": {
       "requestError": "Nu am putut finaliza solicitarea. Verifică conexiunea și încearcă din nou."

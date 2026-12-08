@@ -24,9 +24,17 @@ export function readJwtExpSeconds(token: string | null | undefined): number | un
   return typeof exp === 'number' && Number.isFinite(exp) ? exp : undefined;
 }
 
+/** Hay texto guardado, pero no es un JWT con un payload JSON. */
+export function isJwtUnreadable(token: string | null | undefined): boolean {
+  if (!token) {
+    return false;
+  }
+  return readJwtPayload(token) === undefined;
+}
+
 /**
  * Caducado solo cuando hay `exp` y ya pasó. Sin ese claim se deja que lo decida el servidor:
- * un token antiguo no debe cerrar la sesión en el cliente por no poder leerse.
+ * un token antiguo no debe cerrar la sesión en el cliente por no traer `exp`.
  */
 export function isJwtExpired(token: string | null | undefined, nowMs = Date.now()): boolean {
   const exp = readJwtExpSeconds(token);
