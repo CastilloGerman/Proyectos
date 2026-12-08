@@ -1456,7 +1456,7 @@
     "tileSubscription": "Suscripción",
     "tileCompany": "Datos de empresa",
     "faq_email_pdf_q": "No me llega el email con el PDF",
-    "faq_email_pdf_a": "Mira spam, comprueba correo del cliente; con SMTP revisa credenciales. Reenvía desde el documento.",
+    "faq_email_pdf_a": "Mira spam y comprueba el correo del cliente. El mensaje lo envía la aplicación; puedes reenviarlo desde el documento.",
     "faq_stripe_q": "Error al pagar o con Stripe",
     "faq_stripe_a": "Asegúrate de usar una tarjeta válida y con fondos. Prueba otro navegador o modo incógnito. Si el error continúa, anota el mensaje y la hora aproximada y contacta con soporte.",
     "faq_pdf_empty_q": "PDF vacío o sin datos",

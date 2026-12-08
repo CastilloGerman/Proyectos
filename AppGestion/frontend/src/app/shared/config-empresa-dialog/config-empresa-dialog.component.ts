@@ -13,7 +13,7 @@ import { Empresa } from '../../core/models/empresa.model';
 import { dataUrlFromStoredBase64 } from '../utils/image-data-url';
 import { TranslateService } from '@ngx-translate/core';
 
-export type ConfigContext = 'presupuesto' | 'factura' | 'mail';
+export type ConfigContext = 'presupuesto' | 'factura';
 
 @Component({
     selector: 'app-config-empresa-dialog',
@@ -101,29 +101,6 @@ export type ConfigContext = 'presupuesto' | 'factura' | 'mail';
               </mat-form-field>
             </div>
           </mat-tab>
-          <mat-tab label="Correo de envío">
-            <div class="tab-content">
-              <p class="hint">Correo desde el que se enviarán presupuestos y facturas por email.</p>
-              <mat-form-field appearance="outline" class="full-width">
-                <mat-label>Servidor SMTP</mat-label>
-                <input matInput formControlName="mailHost" placeholder="smtp.gmail.com">
-              </mat-form-field>
-              <mat-form-field appearance="outline" class="full-width">
-                <mat-label>Puerto</mat-label>
-                <input matInput formControlName="mailPort" type="number" placeholder="587">
-              </mat-form-field>
-              <mat-form-field appearance="outline" class="full-width">
-                <mat-label>Email (usuario)</mat-label>
-                <input matInput formControlName="mailUsername" type="email" placeholder="tu@email.com">
-              </mat-form-field>
-              <mat-form-field appearance="outline" class="full-width">
-                <mat-label>Contraseña</mat-label>
-                <input matInput formControlName="mailPassword" type="password"
-                  placeholder="{{ mailConfigurado ? 'Dejar vacío para no cambiar' : 'Contraseña de aplicación' }}">
-                <mat-hint>Gmail: use contraseña de aplicación si tiene 2FA</mat-hint>
-              </mat-form-field>
-            </div>
-          </mat-tab>
         </mat-tab-group>
       </form>
     </mat-dialog-content>
@@ -157,7 +134,6 @@ export class ConfigEmpresaDialogComponent implements OnInit {
   form: FormGroup;
   saving = false;
   initialTab = 0;
-  mailConfigurado = false;
   logoPreviewSrc: string | null = null;
   logoCambiada: 'none' | 'set' | 'clear' = 'none';
   nuevaLogoBase64: string | null = null;
@@ -185,20 +161,14 @@ export class ConfigEmpresaDialogComponent implements OnInit {
       email: [''],
       notasPiePresupuesto: [''],
       notasPieFactura: [''],
-      mailHost: [''],
-      mailPort: [587],
-      mailUsername: [''],
-      mailPassword: [''],
     });
     if (data?.context === 'factura') this.initialTab = 0;
     else if (data?.context === 'presupuesto') this.initialTab = 1;
-    else if (data?.context === 'mail') this.initialTab = 3;
   }
 
   ngOnInit(): void {
     this.configService.getEmpresa().subscribe({
       next: (e: Empresa) => {
-        this.mailConfigurado = e.mailConfigurado ?? false;
         this.tieneLogoGuardada = !!(e.tieneLogo && e.logoImagenBase64);
         this.logoPreviewSrc = dataUrlFromStoredBase64(e.logoImagenBase64 ?? null);
         this.logoCambiada = 'none';
@@ -216,10 +186,6 @@ export class ConfigEmpresaDialogComponent implements OnInit {
           email: e.email ?? '',
           notasPiePresupuesto: e.notasPiePresupuesto ?? '',
           notasPieFactura: e.notasPieFactura ?? '',
-          mailHost: e.mailHost ?? '',
-          mailPort: e.mailPort ?? 587,
-          mailUsername: e.mailUsername ?? '',
-          mailPassword: '',
         });
       },
       error: () =>
@@ -270,7 +236,6 @@ export class ConfigEmpresaDialogComponent implements OnInit {
     this.saving = true;
     const val = this.form.value;
     const payload: Record<string, unknown> = { ...val };
-    if (!val.mailPassword?.trim()) delete payload['mailPassword'];
     if (this.logoCambiada === 'clear') {
       payload['logoImagenBase64'] = '';
     } else if (this.logoCambiada === 'set' && this.nuevaLogoBase64) {

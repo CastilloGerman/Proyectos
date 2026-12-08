@@ -87,9 +87,13 @@ $appgestion-dark-theme: mat.m2-define-dark-theme((
   --app-primary: #1e3a8a;
 }
 
-/* Oculta la barra de scroll horizontal del menú lateral (mat-sidenav) */
+/* Oculta la barra de scroll horizontal del menú lateral (mat-sidenav).
+   En iOS el contenedor con overflow pinta blanco si no tiene fondo propio
+   y tapa el background del drawer (el menú móvil queda ilegible en oscuro). */
 .saas-sidebar .mat-drawer-inner-container {
   overflow-x: hidden !important;
+  background-color: var(--app-bg-card);
+  color: var(--app-text-primary);
 }
 
 /* Contenido principal: evita desbordamiento horizontal (móvil + tablas anchas) */
@@ -225,6 +229,12 @@ html.app-dark-theme .mat-mdc-row:hover .mat-mdc-cell {
 
 html.app-dark-theme .mat-drawer-container {
   background: var(--app-bg-page);
+}
+
+html.app-dark-theme .saas-sidebar,
+html.app-dark-theme .saas-sidebar .mat-drawer-inner-container {
+  background-color: var(--app-bg-card) !important;
+  color: var(--app-text-primary);
 }
 
 html.app-dark-theme .mat-mdc-dialog-container,

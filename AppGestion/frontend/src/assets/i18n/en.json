@@ -1255,7 +1255,7 @@
     "tileSubscription": "Subscription",
     "tileCompany": "Company details",
     "faq_email_pdf_q": "Not receiving invoice/estimate emails",
-    "faq_email_pdf_a": "Check spam. Verify customer email. If using SMTP verify credentials. Resend from the document.",
+    "faq_email_pdf_a": "Check spam and verify the customer email. The app sends the message; you can resend it from the document.",
     "faq_stripe_q": "Stripe or subscription checkout issue",
     "faq_stripe_a": "Valid card/funds and try incognito if needed. Share the gateway message/time with support.",
     "faq_pdf_empty_q": "PDF empty or blank",

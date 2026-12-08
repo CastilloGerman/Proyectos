@@ -415,10 +415,6 @@ export class FacturaListComponent implements OnInit {
     return this.translate.instant('common.close');
   }
 
-  private snackConfigure(): string {
-    return this.translate.instant('common.configure');
-  }
-
   private readonly estadosPagoFacturaCatalogo = ['No Pagada', 'Parcial', 'Pagada'];
   displayedColumns = ['numeroFactura', 'tipoFactura', 'clienteNombre', 'fechaCreacion', 'fechaVencimiento', 'estadoPago', 'total', 'actions'];
   dataSource = new MatTableDataSource<Factura>([]);
@@ -758,19 +754,7 @@ export class FacturaListComponent implements OnInit {
           err.error?.message || err.error?.detail || err.error?.error || '';
         const fallback = this.translate.instant('snack.invoiceSendReminderFail');
         const msg = typeof msgRaw === 'string' && msgRaw.trim() ? msgRaw.trim() : fallback;
-        const needsConfig =
-          typeof msg === 'string' &&
-          (msg.toLowerCase().includes('correo') ||
-            msg.toLowerCase().includes('smtp') ||
-            msg.includes('Configure') ||
-            msg.toLowerCase().includes('configur'));
-        this.snackBar.open(msg, needsConfig ? this.snackConfigure() : this.snackClose(), {
-          duration: needsConfig ? 8000 : 5000,
-        }).onAction().subscribe(() => {
-          if (needsConfig) {
-            this.dialog.open(ConfigEmpresaDialogComponent, { width: '500px', data: { context: 'mail' } });
-          }
-        });
+        this.snackBar.open(msg, this.snackClose(), { duration: 5000 });
       },
     });
   }
@@ -859,16 +843,7 @@ export class FacturaListComponent implements OnInit {
               typeof msgRaw === 'string' && msgRaw.trim()
                 ? msgRaw.trim()
                 : this.translate.instant('snack.invoiceEmailFail');
-            const needsConfig =
-              msg.includes('Configure') || msg.toLowerCase().includes('correo de envío');
-            this.snackBar.open(msg, needsConfig ? this.snackConfigure() : this.snackClose(), {
-              duration: needsConfig ? 8000 : 5000,
-            })
-              .onAction().subscribe(() => {
-                if (needsConfig) {
-                  this.dialog.open(ConfigEmpresaDialogComponent, { width: '500px', data: { context: 'mail' } });
-                }
-              });
+            this.snackBar.open(msg, this.snackClose(), { duration: 5000 });
           },
         });
       }
