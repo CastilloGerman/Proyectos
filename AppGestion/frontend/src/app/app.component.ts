@@ -31,7 +31,8 @@ import { isLegalPath } from './legal/legal-paths';
         @if (!isPublicBudgetRoute()) {
           <header class="app-public-topbar" [class.app-public-topbar--login]="isLoginRoute() || isHomeRoute()">
             <a routerLink="/" class="app-topbar-logo" [attr.aria-label]="'auth.landing.homeAria' | translate">
-              <img src="assets/noemi-logo.png" alt="Noemí" />
+              <img src="assets/noemi-logo.png" alt="Noemí" class="brand-logo-img brand-logo-img--light" />
+              <img src="assets/noemi-logo-dark.png" alt="" class="brand-logo-img brand-logo-img--dark" />
             </a>
             <span class="app-public-topbar__spacer"></span>
             <div class="app-public-topbar__tools">
@@ -187,6 +188,18 @@ import { isLegalPath } from './legal/legal-paths';
         max-height: 100%;
         object-fit: contain;
         display: block;
+      }
+      .app-public-topbar .app-topbar-logo {
+        height: 44px;
+        overflow: hidden;
+      }
+      .app-public-topbar .app-topbar-logo img {
+        height: 128px;
+        max-height: none;
+        width: auto;
+      }
+      .app-public-topbar .brand-logo-img--light {
+        mix-blend-mode: multiply;
       }
     `,
   ],

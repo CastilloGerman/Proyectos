@@ -37,7 +37,8 @@ describe('LandingComponent', () => {
     const text = fixture.nativeElement.textContent as string;
     expect(text).toContain('Probar 90 días gratis');
     expect(text).toContain('Sin tarjeta. Solo pagas si decides suscribirte.');
-    expect(text).toContain('Ejemplo');
+    expect(text).toContain('Datos ficticios');
+    expect(text).not.toContain('Ejemplo');
     expect(text).toContain('9,99 € al mes');
     expect(text).toContain('90 € al año');
     expect(text).toContain('Soporte directo');
@@ -45,6 +46,8 @@ describe('LandingComponent', () => {
     expect(text).toContain('PDF de ejemplo');
     expect(text).toContain('Para quién es');
     expect(text).toContain('Qué incluye');
+    expect(text).toContain('Documentos');
+    expect(text).toContain('De la obra al código');
     expect(text).toContain('Qué pasa al terminar la prueba');
     expect(text).toContain('Se puede usar en el móvil');
     expect(text).toContain('Cómo se protege la cuenta');
@@ -55,6 +58,8 @@ describe('LandingComponent', () => {
     const links = [...fixture.nativeElement.querySelectorAll('a')].map((a: HTMLAnchorElement) => a.getAttribute('href'));
     expect(links).toContain('/register');
     expect(links).toContain('/login');
+    expect(links).toContain('https://www.linkedin.com/in/germancastillo-tuc1998');
+    expect(fixture.nativeElement.querySelector('.example')).toBeNull();
   });
 
   it('sets the canonical URL on the home page', () => {
