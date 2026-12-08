@@ -28,7 +28,7 @@ const FAQ_META: readonly { questionKey: string; answerKey: string; keywords: str
   {
     questionKey: 'acctHelp.faq_email_pdf_q',
     answerKey: 'acctHelp.faq_email_pdf_a',
-    keywords: ['email', 'correo', 'pdf', 'enviar', 'smtp', 'spam'],
+    keywords: ['email', 'correo', 'pdf', 'enviar', 'spam'],
   },
   {
     questionKey: 'acctHelp.faq_stripe_q',

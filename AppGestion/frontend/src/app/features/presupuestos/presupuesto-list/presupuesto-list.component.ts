@@ -282,10 +282,6 @@ export class PresupuestoListComponent implements OnInit, AfterViewInit {
     return this.translate.instant('common.close');
   }
 
-  private cfgLbl(): string {
-    return this.translate.instant('common.configure');
-  }
-
   private readonly estadosPresupuestoCatalogo = ['Pendiente', 'Aceptado', 'Rechazado', 'En ejecución'];
   displayedColumns = ['clienteNombre', 'fechaCreacion', 'estado', 'anticipo', 'total', 'actions'];
   dataSource = new MatTableDataSource<Presupuesto>([]);
@@ -532,16 +528,7 @@ export class PresupuestoListComponent implements OnInit, AfterViewInit {
               typeof msgRaw === 'string' && msgRaw.trim()
                 ? msgRaw.trim()
                 : this.translate.instant('snack.estimateEmailFailGeneric');
-            const needsConfig =
-              msg.includes('Configure') || msg.toLowerCase().includes('correo de envío');
-            this.snackBar.open(msg, needsConfig ? this.cfgLbl() : this.closeLbl(), {
-              duration: needsConfig ? 8000 : 5000,
-            })
-              .onAction().subscribe(() => {
-                if (needsConfig) {
-                  this.dialog.open(ConfigEmpresaDialogComponent, { width: '500px', data: { context: 'mail' } });
-                }
-              });
+            this.snackBar.open(msg, this.closeLbl(), { duration: 5000 });
           },
         });
       }

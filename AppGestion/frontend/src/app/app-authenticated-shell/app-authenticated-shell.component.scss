@@ -63,6 +63,15 @@
   font-weight: 500;
 }
 
+:host-context(html.app-dark-theme) .sidebar-nav a:hover {
+  background: rgba(129, 140, 248, 0.12);
+}
+
+:host-context(html.app-dark-theme) .sidebar-nav a.active {
+  background: rgba(99, 102, 241, 0.2);
+  color: #c7d2fe;
+}
+
 .saas-main {
   display: flex;
   flex-direction: column;
