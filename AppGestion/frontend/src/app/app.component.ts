@@ -6,11 +6,17 @@ import { AuthService } from './core/auth/auth.service';
 import { NotificacionesService } from './core/services/notificaciones.service';
 import { CookieConsentService } from './core/consent/cookie-consent.service';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AppAuthenticatedShellComponent } from './app-authenticated-shell/app-authenticated-shell.component';
 import { LanguageSwitcherComponent } from './shared/language-switcher/language-switcher.component';
 import { CookieBannerComponent } from './legal/cookie-banner/cookie-banner.component';
 import { ThemeService } from './core/theme/theme.service';
 import { isLegalPath } from './legal/legal-paths';
+
+/** Rutas que se pintan con la barra pública (logo, tema, idioma), sin el menú de la app. */
+function isLoggedOutChromePath(url: string): boolean {
+  const path = url.split(/[?#]/)[0] || '/';
+  if (path === '/' || isLegalPath(path)) return true;
+  return /^\/(login|register|verify-email|forgot-password|reset-password|invite)(\/|$)/.test(path);
+}
 
 @Component({
   selector: 'app-root',
@@ -18,18 +24,17 @@ import { isLegalPath } from './legal/legal-paths';
     RouterOutlet,
     RouterLink,
     TranslatePipe,
-    AppAuthenticatedShellComponent,
     LanguageSwitcherComponent,
     CookieBannerComponent,
   ],
   template: `
-    @defer (when auth.isAuthenticated() && !isLegalRoute() && !isPublicBudgetRoute()) {
-      <app-authenticated-shell />
-    }
-    @if (!auth.isAuthenticated() || isPublicBudgetRoute()) {
-      <div class="app-public-shell">
-        @if (!isPublicBudgetRoute()) {
-          <header class="app-public-topbar" [class.app-public-topbar--login]="isLoginRoute() || isHomeRoute()">
+    <div
+      class="app-frame"
+      [class.app-public-shell]="showPublicShell()"
+      [class.app-legal-shell]="showLegalShell()"
+    >
+      @if (showPublicShell() && !isPublicBudgetRoute()) {
+        <header class="app-public-topbar" [class.app-public-topbar--login]="isLoginRoute() || isHomeRoute()">
             <a routerLink="/" class="app-topbar-logo" [attr.aria-label]="'auth.landing.homeAria' | translate">
               <img src="assets/noemi-logo.png" alt="Noemí" class="brand-logo-img brand-logo-img--light" />
               <img src="assets/noemi-logo-dark.png" alt="" class="brand-logo-img brand-logo-img--dark" />
@@ -54,12 +59,8 @@ import { isLegalPath } from './legal/legal-paths';
               <app-language-switcher />
             </div>
           </header>
-        }
-        <router-outlet></router-outlet>
-      </div>
-    }
-    @if (auth.isAuthenticated() && isLegalRoute()) {
-      <div class="app-legal-shell">
+      }
+      @if (showLegalShell()) {
         <header class="app-legal-topbar">
           <a routerLink="/dashboard" class="app-topbar-logo" aria-label="Volver a la aplicación">
             <img src="assets/noemi-logo.png" alt="Noemi" />
@@ -67,11 +68,13 @@ import { isLegalPath } from './legal/legal-paths';
           <span class="app-public-topbar__spacer"></span>
           <app-language-switcher />
         </header>
-        <main class="app-legal-main">
-          <router-outlet></router-outlet>
-        </main>
+      }
+      <!-- Un solo outlet, siempre en el DOM: si se crea y se destruye al cerrar sesión,
+           el login se activa en el outlet del shell y se queda dentro del área de contenido. -->
+      <div class="app-frame__outlet" [class.app-legal-main]="showLegalShell()">
+        <router-outlet></router-outlet>
       </div>
-    }
+    </div>
     <app-cookie-banner />
   `,
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -87,6 +90,12 @@ import { isLegalPath } from './legal/legal-paths';
         display: flex;
         flex-direction: column;
         background: var(--app-bg-page, #f8fafc);
+      }
+      .app-frame__outlet {
+        display: contents;
+      }
+      .app-legal-shell .app-frame__outlet {
+        display: block;
       }
       .app-public-topbar,
       .app-legal-topbar {
@@ -215,6 +224,19 @@ export class AppComponent implements OnInit {
   private readonly currentUrl = signal(this.router.url);
   readonly isLegalRoute = computed(() => isLegalPath(this.currentUrl()));
   readonly isPublicBudgetRoute = computed(() => this.currentUrl().startsWith('/p/'));
+  /** Páginas legales con sesión: barra propia, sin el menú de la app. */
+  readonly showLegalShell = computed(() => this.auth.isAuthenticated() && this.isLegalRoute());
+  /**
+   * Landing, login y presupuesto público. Tras cerrar sesión la barra pública
+   * espera a que la URL ya sea una ruta pública: si no, se monta un instante
+   * encima del shell mientras el router sigue en /dashboard.
+   */
+  readonly showPublicShell = computed(() => {
+    if (this.showLegalShell()) return false;
+    if (this.isPublicBudgetRoute()) return true;
+    if (this.auth.isAuthenticated()) return false;
+    return isLoggedOutChromePath(this.currentUrl());
+  });
   readonly isLoginRoute = computed(() => this.currentUrl().split(/[?#]/)[0] === '/login');
   readonly isHomeRoute = computed(() => {
     const path = this.currentUrl().split(/[?#]/)[0];

@@ -44,6 +44,10 @@ export const routes: Routes = [
   {
     path: '',
     canActivate: [authGuard],
+    loadComponent: () =>
+      import('./app-authenticated-shell/app-authenticated-shell.component').then(
+        (m) => m.AppAuthenticatedShellComponent,
+      ),
     children: [
       { path: 'subscription/success', loadComponent: () => import('./features/subscription/subscription-success/subscription-success.component').then(m => m.SubscriptionSuccessComponent) },
       { path: 'subscription/cancel', loadComponent: () => import('./features/subscription/subscription-cancel/subscription-cancel.component').then(m => m.SubscriptionCancelComponent) },

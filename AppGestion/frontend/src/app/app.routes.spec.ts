@@ -9,3 +9,12 @@ describe('public budget route', () => {
     expect(route?.loadComponent).toBeTypeOf('function');
   });
 });
+
+describe('authenticated shell route', () => {
+  it('renders the app shell as the parent of dashboard and the other private pages', () => {
+    const shell = routes.find(candidate => candidate.canActivate?.length && candidate.children?.length);
+    expect(shell?.loadComponent).toBeTypeOf('function');
+    expect(shell?.children?.some(child => child.path === 'dashboard')).toBe(true);
+    expect(shell?.children?.some(child => child.path === 'login')).toBe(false);
+  });
+});
