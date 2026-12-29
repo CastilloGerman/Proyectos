@@ -100,12 +100,12 @@
         <dependency>
             <groupId>com.google.zxing</groupId>
             <artifactId>core</artifactId>
-            <version>3.5.4</version>
+            <version>3.6.0</version>
         </dependency>
         <dependency>
             <groupId>com.google.zxing</groupId>
             <artifactId>javase</artifactId>
-            <version>3.5.4</version>
+            <version>3.6.0</version>
         </dependency>
 
         <!-- TOTP / Google Authenticator (RFC 6238) -->
@@ -143,7 +143,7 @@
         <dependency>
             <groupId>com.github.librepdf</groupId>
             <artifactId>openpdf</artifactId>
-            <version>3.0.7</version>
+            <version>3.0.8</version>
         </dependency>
 
         <!-- Lombok (opcional, para reducir boilerplate) -->
